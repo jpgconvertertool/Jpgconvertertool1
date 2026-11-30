@@ -49,16 +49,38 @@ function AppContent() {
       let langCandidate = '';
       let remaining = rawHash;
 
-      // Check pathname prefix first (/fr/, /de/, etc.)
-      if (pathParts.length > 0 && KNOWN_LANGUAGES.includes(pathParts[0].toLowerCase())) {
-        langCandidate = pathParts[0].toLowerCase();
-        remaining = pathParts.slice(1).join('/') || rawHash;
-      } else if (rawHash) {
+      // Hash wins when present: in-app navigation sets #lang/format while
+      // the pathname stays whatever the page was loaded at.
+      if (rawHash) {
         // Check hash prefix (#fr, #fr/png-to-jpg, etc.)
         const hashParts = rawHash.split('/');
         if (KNOWN_LANGUAGES.includes(hashParts[0].toLowerCase())) {
           langCandidate = hashParts[0].toLowerCase();
           remaining = hashParts.slice(1).join('/');
+        }
+      } else if (pathParts.length > 0) {
+        // No hash: this is a direct visit (or a shared link) to a clean
+        // path such as /tiff-to-pdf or /ru/png-to-jpg. Read the tool from
+        // the path instead of falling back to Universal. Previously the
+        // path was only consulted for its language prefix, so every
+        // English clean-path URL landed on Universal.
+        if (KNOWN_LANGUAGES.includes(pathParts[0].toLowerCase())) {
+          langCandidate = pathParts[0].toLowerCase();
+          remaining = pathParts.slice(1).join('/');
+        } else {
+          remaining = pathParts.join('/');
+        }
+        // Ignore unknown path segments (e.g. a mistyped URL) rather than
+        // treating them as a tool id.
+        const POLICY_PAGES = ['about', 'privacy', 'terms', 'contact', 'cookies'];
+        if (
+          remaining &&
+          remaining !== 'seo' &&
+          remaining !== 'formats' &&
+          !POLICY_PAGES.includes(remaining) &&
+          !(remaining in FORMAT_SEO_MAP)
+        ) {
+          remaining = '';
         }
       }
 
@@ -158,7 +180,11 @@ function AppContent() {
 
     handleHash();
     window.addEventListener('hashchange', handleHash);
-    return () => window.removeEventListener('hashchange', handleHash);
+    window.addEventListener('popstate', handleHash);
+    return () => {
+      window.removeEventListener('hashchange', handleHash);
+      window.removeEventListener('popstate', handleHash);
+    };
   }, []);
 
   // Primary WebApplication JSON-LD (dynamically reflects the active tool spoke)
