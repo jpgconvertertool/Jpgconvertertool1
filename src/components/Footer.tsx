@@ -104,6 +104,7 @@ export const Footer: React.FC<FooterProps> = ({
                 { id: 'webp-to-jpg', label: 'WebP to JPG' },
                 { id: 'heic-to-jpg', label: 'Apple HEIC to JPG' },
                 { id: 'avif-to-jpg', label: 'AVIF to JPG' },
+                { id: 'gif-to-jpg', label: 'GIF to JPG' },
                 { id: 'raw-to-jpg', label: 'Camera RAW to JPG' },
                 { id: 'psd-to-jpg', label: 'Photoshop PSD to JPG' },
                 { id: 'svg-to-jpg', label: 'Vector SVG to JPG' },

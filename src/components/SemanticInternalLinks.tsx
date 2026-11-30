@@ -58,6 +58,14 @@ export const ALL_TOOL_PAGES: ToolLink[] = [
     intent: 'Modern photo conversion',
   },
   {
+    id: 'gif-to-jpg',
+    title: 'GIF to JPG Converter',
+    anchorText: 'Convert GIF images to JPG, first frame for animated GIFs',
+    description: 'Turns GIF images into standard JPG stills. Animated GIFs save as a JPG of the first frame.',
+    category: 'images',
+    intent: 'Animated image conversion',
+  },
+  {
     id: 'raw-to-jpg',
     title: 'Camera RAW to JPG',
     anchorText: 'Convert DSLR RAW photos (CR2, NEF) to JPG',
@@ -238,6 +246,7 @@ const SIBLING_MAP: Record<string, string[]> = {
   'webp-to-jpg': ['avif-to-jpg', 'png-to-jpg', 'compress-jpg', 'universal'],
   'heic-to-jpg': ['avif-to-jpg', 'batch-jpg-converter', 'png-to-jpg', 'passport-photo-to-jpg'],
   'avif-to-jpg': ['webp-to-jpg', 'heic-to-jpg', 'png-to-jpg', 'universal'],
+  'gif-to-jpg': ['png-to-jpg', 'webp-to-jpg', 'avif-to-jpg', 'universal'],
   'pdf-to-jpg': ['word-to-jpg', 'tiff-to-pdf', 'tiff-to-jpg', 'jpg-to-word'],
   'tiff-to-pdf': ['tiff-to-jpg', 'pdf-to-jpg', 'word-to-jpg', 'jpg-to-word'],
   'tiff-to-jpg': ['tiff-to-pdf', 'raw-to-jpg', 'pdf-to-jpg', 'psd-to-jpg'],

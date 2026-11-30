@@ -129,6 +129,7 @@ export const Header: React.FC<HeaderProps> = ({
         { id: 'webp-to-jpg', label: 'WebP to JPG', desc: 'Modern Google WebP images to JPG' },
         { id: 'tiff-to-jpg', label: 'TIFF to JPG', desc: 'High-res scans and photography' },
         { id: 'psd-to-jpg', label: 'PSD to JPG', desc: 'Adobe Photoshop layers to JPG' },
+        { id: 'gif-to-jpg', label: 'GIF to JPG', desc: 'Animated GIF to still JPG' },
       ],
     },
     {
