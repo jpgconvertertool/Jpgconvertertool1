@@ -62,3 +62,11 @@ test('getFormatSeoMetadata falls back cleanly to universal for unknown format', 
   const fallback = getFormatSeoMetadata('unknown-format-xyz');
   assert.equal(fallback.id, 'universal');
 });
+
+test('gif-to-jpg has dedicated SEO metadata (not the universal fallback)', () => {
+  const gif = getFormatSeoMetadata('gif-to-jpg');
+  assert.equal(gif.id, 'gif-to-jpg');
+  assert.ok(gif.gscQueries.includes('gif to jpg'));
+  assert.ok(gif.title.includes('GIF to JPG'));
+  assert.equal(gif.canonicalUrl, 'https://jpgconvertertool.com/gif-to-jpg');
+});

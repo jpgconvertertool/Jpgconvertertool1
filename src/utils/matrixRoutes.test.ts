@@ -36,3 +36,10 @@ test('getMatrixRoute returns correct route and falls back cleanly for unknown ro
   const fallback = getMatrixRoute('non-existent-route');
   assert.equal(fallback.id, 'universal');
 });
+
+test('gif-to-jpg route exists with GIF-only accept types', () => {
+  const gifRoute = getMatrixRoute('gif-to-jpg');
+  assert.equal(gifRoute.id, 'gif-to-jpg');
+  assert.ok(gifRoute.acceptTypes.includes('image/gif'));
+  assert.ok(gifRoute.microLabel.length > 10);
+});
