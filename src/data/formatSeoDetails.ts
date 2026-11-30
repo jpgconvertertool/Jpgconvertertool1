@@ -294,6 +294,19 @@ export const FORMAT_SEO_MAP: Record<string, FormatSeoMetadata> = {
     canonicalUrl: 'https://jpgconvertertool.com/bmp-to-jpg',
     category: 'images'
   },
+  'gif-to-jpg': {
+    id: 'gif-to-jpg',
+    title: 'GIF to JPG Converter - Convert GIF to JPG Online Free',
+    description:
+      'Convert GIF images to JPG in your browser. Animated GIFs save as a still JPG of the first frame. Free, private, no uploads.',
+    h1: 'Convert GIF to JPG Online Free',
+    subtitle:
+      'Turn GIF images, including animated ones, into clean JPG stills, right in your browser.',
+    primaryKeyword: 'gif to jpg',
+    gscQueries: ['gif to jpg', 'gif to jpg converter', 'convert gif to jpg', 'gif to jpeg'],
+    canonicalUrl: 'https://jpgconvertertool.com/gif-to-jpg',
+    category: 'images'
+  },
   'jfif-to-jpg': {
     id: 'jfif-to-jpg',
     title: 'JFIF to JPG Converter - Fix & Convert JFIF to Standard JPG',

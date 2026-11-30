@@ -122,6 +122,15 @@ export const MATRIX_ROUTES: MatrixRoute[] = [
     acceptTypes: 'image/bmp,.bmp',
   },
   {
+    id: 'gif-to-jpg',
+    label: 'GIF to JPG',
+    category: 'Image Converters',
+    targetQuery: 'gif to jpg converter',
+    microLabel: 'Convert Animated GIFs to Still JPG Images (First Frame)',
+    accentColor: 'text-rose-500',
+    acceptTypes: 'image/gif,.gif',
+  },
+  {
     id: 'universal',
     label: 'Universal (Any to JPG)',
     category: 'Image Converters',
@@ -198,5 +207,5 @@ export const MATRIX_ROUTES: MatrixRoute[] = [
 ];
 
 export function getMatrixRoute(routeId: string): MatrixRoute {
-  return MATRIX_ROUTES.find((r) => r.id === routeId) || MATRIX_ROUTES[10]; // fallback to universal
+  return MATRIX_ROUTES.find((r) => r.id === routeId) || MATRIX_ROUTES.find((r) => r.id === 'universal')!;
 }

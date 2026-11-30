@@ -450,6 +450,20 @@ export const KEYWORD_CLUSTERS: KeywordCluster[] = [
     priority: 'P1',
     description: 'Shrinks modern Google WebP files by up to 80% for fast website loading and email sharing.',
     features: ['Up to 80% compression ratio', 'Lossy and lossless WebP tuning', 'Batch ZIP download', 'Zero data storage']
+  },
+  {
+    id: 'CL-27',
+    name: 'GIF to JPG Converter',
+    primaryKeyword: 'gif to jpg converter',
+    supportingKeywords: ['gif to jpg', 'convert gif to jpg', 'gif to jpeg', 'gif to jpg converter free'],
+    searchIntent: 'Transactional / Tool',
+    recommendedPageType: 'Dedicated Tool Spoke',
+    proposedUrl: 'https://jpgconvertertool.com/gif-to-jpg',
+    volumeTier: '<100 / mo',
+    kd: 'Easy (15)',
+    priority: 'P3',
+    description: 'Converts GIF images to JPG stills in the browser. Animated GIFs save as a JPG of the first frame; already receiving GSC impressions with no dedicated page.',
+    features: ['GIF first-frame to JPG', 'Batch ZIP download', 'Zero server storage']
   }
 ];
 
