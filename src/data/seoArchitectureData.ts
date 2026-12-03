@@ -464,6 +464,34 @@ export const KEYWORD_CLUSTERS: KeywordCluster[] = [
     priority: 'P3',
     description: 'Converts GIF images to JPG stills in the browser. Animated GIFs save as a JPG of the first frame; already receiving GSC impressions with no dedicated page.',
     features: ['GIF first-frame to JPG', 'Batch ZIP download', 'Zero server storage']
+  },
+  {
+    id: 'CL-28',
+    name: 'JPG to Text OCR Extractor',
+    primaryKeyword: 'jpg to text',
+    supportingKeywords: ['jpg to text converter', 'jpeg to text', 'jpg to txt', 'convert jpg to text', 'jpg text extractor'],
+    searchIntent: 'Transactional / Tool',
+    recommendedPageType: 'Dedicated Tool Spoke',
+    proposedUrl: 'https://jpgconvertertool.com/jpg-to-text',
+    volumeTier: '>1,000 / mo',
+    kd: 'Easy (16)',
+    priority: 'P1',
+    description: 'Extracts editable text from JPG and JPEG images with in-browser OCR. Part of the OCR cluster, the largest impression cluster in GSC (about 490 impressions, Sep to Dec 2026) with zero clicks because localized pages are shown for English queries.',
+    features: ['In-browser OCR, no uploads', 'Editable extracted text', 'Copy or download as TXT', 'Batch image support']
+  },
+  {
+    id: 'CL-29',
+    name: 'Image to Text OCR Converter',
+    primaryKeyword: 'image to text',
+    supportingKeywords: ['image to text converter', 'convert image to text', 'picture to text', 'image text extractor'],
+    searchIntent: 'Transactional / Tool',
+    recommendedPageType: 'Pillar Tool Page',
+    proposedUrl: 'https://jpgconvertertool.com/image-to-text',
+    volumeTier: '>1,000 / mo',
+    kd: 'Easy (18)',
+    priority: 'P1',
+    description: 'Pillar page for the OCR cluster. Extracts text from JPG, PNG and scanned images with OCR that runs 100% in the browser, and anchors internal links for jpg-to-text and jpg-to-word.',
+    features: ['In-browser OCR, no uploads', 'JPG, PNG and scan support', 'Editable extracted text', 'Copy or download as TXT']
   }
 ];
 
