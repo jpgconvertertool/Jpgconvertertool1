@@ -148,6 +148,22 @@ export const ALL_TOOL_PAGES: ToolLink[] = [
     intent: 'Extract text to Word document',
   },
   {
+    id: 'jpg-to-text',
+    title: 'JPG to Text OCR Extractor',
+    anchorText: 'Extract editable text from JPG images with OCR',
+    description: 'Reads printed text from JPG photos and scans and returns editable text, processed 100% in your browser.',
+    category: 'documents',
+    intent: 'OCR text extraction',
+  },
+  {
+    id: 'image-to-text',
+    title: 'Image to Text Converter',
+    anchorText: 'Convert any image to editable text online',
+    description: 'Extracts text from JPG, PNG, and scanned images with in-browser OCR. No uploads, no sign-up.',
+    category: 'documents',
+    intent: 'Image OCR conversion',
+  },
+  {
     id: 'video-to-jpg',
     title: 'Video Frame to JPG Extractor',
     anchorText: 'Extract HD video frames to JPG photos',
@@ -241,26 +257,28 @@ export const ALL_TOOL_PAGES: ToolLink[] = [
 
 // Mapping of format IDs to their most relevant semantic siblings
 const SIBLING_MAP: Record<string, string[]> = {
-  universal: ['png-to-jpg', 'heic-to-jpg', 'pdf-to-jpg', 'compress-jpg'],
-  'png-to-jpg': ['webp-to-jpg', 'heic-to-jpg', 'compress-jpg', 'universal'],
+  universal: ['png-to-jpg', 'image-to-text', 'jpg-to-word', 'psd-to-jpg'],
+  'png-to-jpg': ['webp-to-jpg', 'heic-to-jpg', 'psd-to-jpg', 'compress-jpg'],
   'webp-to-jpg': ['avif-to-jpg', 'png-to-jpg', 'compress-jpg', 'universal'],
   'heic-to-jpg': ['avif-to-jpg', 'batch-jpg-converter', 'png-to-jpg', 'passport-photo-to-jpg'],
   'avif-to-jpg': ['webp-to-jpg', 'heic-to-jpg', 'png-to-jpg', 'universal'],
   'gif-to-jpg': ['png-to-jpg', 'webp-to-jpg', 'avif-to-jpg', 'universal'],
-  'pdf-to-jpg': ['word-to-jpg', 'tiff-to-pdf', 'tiff-to-jpg', 'jpg-to-word'],
-  'tiff-to-pdf': ['tiff-to-jpg', 'pdf-to-jpg', 'word-to-jpg', 'jpg-to-word'],
+  'pdf-to-jpg': ['tiff-to-pdf', 'heic-to-pdf', 'png-to-pdf', 'jpg-to-word'],
+  'tiff-to-pdf': ['pdf-to-jpg', 'heic-to-pdf', 'png-to-pdf', 'tiff-to-jpg'],
   'tiff-to-jpg': ['tiff-to-pdf', 'raw-to-jpg', 'pdf-to-jpg', 'psd-to-jpg'],
-  'word-to-jpg': ['jpg-to-word', 'pdf-to-jpg', 'tiff-to-pdf', 'universal'],
-  'jpg-to-word': ['word-to-jpg', 'pdf-to-jpg', 'tiff-to-jpg', 'universal'],
+  'word-to-jpg': ['jpg-to-word', 'jpg-to-text', 'pdf-to-jpg', 'tiff-to-pdf'],
+  'jpg-to-word': ['jpg-to-text', 'image-to-text', 'word-to-jpg', 'pdf-to-jpg'],
+  'jpg-to-text': ['image-to-text', 'jpg-to-word', 'word-to-jpg', 'pdf-to-jpg'],
+  'image-to-text': ['jpg-to-text', 'jpg-to-word', 'word-to-jpg', 'pdf-to-jpg'],
   'video-to-jpg': ['png-to-jpg', 'batch-jpg-converter', 'compress-jpg', 'universal'],
-  'jpeg-to-jpg': ['compress-jpg', 'passport-photo-to-jpg', 'batch-jpg-converter', 'png-to-jpg'],
+  'jpeg-to-jpg': ['jfif-to-jpg', 'compress-jpg', 'png-to-jpg', 'passport-photo-to-jpg'],
   'compress-jpg': ['passport-photo-to-jpg', 'jpeg-to-jpg', 'batch-jpg-converter', 'png-to-jpg'],
   'passport-photo-to-jpg': ['compress-jpg', 'jpeg-to-jpg', 'png-to-jpg', 'batch-jpg-converter'],
   'batch-jpg-converter': ['heic-to-jpg', 'compress-jpg', 'png-to-jpg', 'universal'],
   'raw-to-jpg': ['tiff-to-jpg', 'psd-to-jpg', 'heic-to-jpg', 'compress-jpg'],
   'psd-to-jpg': ['raw-to-jpg', 'svg-to-jpg', 'png-to-jpg', 'universal'],
   'svg-to-jpg': ['psd-to-jpg', 'png-to-jpg', 'webp-to-jpg', 'universal'],
-  'jfif-to-jpg': ['png-to-jpg', 'compress-jpg', 'webp-to-jpg', 'universal'],
+  'jfif-to-jpg': ['jpeg-to-jpg', 'png-to-jpg', 'compress-jpg', 'universal'],
   'jpf-to-jpg': ['jfif-to-jpg', 'tiff-to-jpg', 'png-to-jpg', 'universal'],
   'whatsapp-image-to-jpg': ['webp-to-jpg', 'heic-to-jpg', 'compress-jpg', 'png-to-jpg'],
   'heic-to-pdf': ['heic-to-jpg', 'pdf-to-jpg', 'png-to-pdf', 'tiff-to-pdf'],
@@ -274,6 +292,12 @@ export const SemanticInternalLinks: React.FC<SemanticInternalLinksProps> = ({
   activeFormat,
   onSelectFormat,
 }) => {
+  const toolHref = (id: string) => (id === 'universal' ? '/' : `/${id}`);
+  const handleSelect = (e: React.MouseEvent, id: string) => {
+    e.preventDefault();
+    onSelectFormat(id);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
   const currentTool = ALL_TOOL_PAGES.find((t) => t.id === activeFormat) || ALL_TOOL_PAGES[0];
   const siblingIds = SIBLING_MAP[activeFormat] || SIBLING_MAP.universal;
   const siblingTools = siblingIds
@@ -284,12 +308,13 @@ export const SemanticInternalLinks: React.FC<SemanticInternalLinksProps> = ({
     <section aria-label="Related Conversion Tools" className="mt-12 space-y-8 pt-8 border-t border-neutral-200 dark:border-neutral-800">
       {/* Semantic Breadcrumbs for Navigation & Crawlers */}
       <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-neutral-500 font-mono">
-        <button
-          onClick={() => onSelectFormat('universal')}
+        <a
+          href="/"
+          onClick={(e) => handleSelect(e, 'universal')}
           className="hover:text-red-600 dark:hover:text-white transition-colors"
         >
           Home
-        </button>
+        </a>
         <ChevronRight className="w-3.5 h-3.5 text-neutral-400" />
         <span className="text-neutral-400">Converters</span>
         <ChevronRight className="w-3.5 h-3.5 text-neutral-400" />
@@ -314,12 +339,10 @@ export const SemanticInternalLinks: React.FC<SemanticInternalLinksProps> = ({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {siblingTools.map((tool) => (
-            <button
+            <a
               key={tool.id}
-              onClick={() => {
-                onSelectFormat(tool.id);
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
+              href={toolHref(tool.id)}
+              onClick={(e) => handleSelect(e, tool.id)}
               className="text-left p-3.5 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#09090b] hover:border-red-500 dark:hover:border-red-500/70 transition-all group flex flex-col justify-between shadow-xs"
             >
               <div>
@@ -335,7 +358,7 @@ export const SemanticInternalLinks: React.FC<SemanticInternalLinksProps> = ({
                 <span>{tool.intent}</span>
                 <span className="text-red-500 font-semibold">Open →</span>
               </div>
-            </button>
+            </a>
           ))}
         </div>
       </div>
@@ -351,16 +374,14 @@ export const SemanticInternalLinks: React.FC<SemanticInternalLinksProps> = ({
               All tools run privately in your browser with zero file uploads or account requirements.
             </p>
           </div>
-          <button
-            onClick={() => {
-              onSelectFormat('universal');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
+          <a
+            href="/"
+            onClick={(e) => handleSelect(e, 'universal')}
             className="text-xs text-red-600 dark:text-red-400 hover:underline font-medium inline-flex items-center gap-1 self-start sm:self-auto cursor-pointer"
           >
             <span>Convert Images Now</span>
             <ArrowRight className="w-3 h-3" />
-          </button>
+          </a>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -373,12 +394,10 @@ export const SemanticInternalLinks: React.FC<SemanticInternalLinksProps> = ({
             <ul className="space-y-1.5 text-xs">
               {ALL_TOOL_PAGES.filter((t) => t.category === 'images').map((t) => (
                 <li key={t.id}>
-                  <button
-                    onClick={() => {
-                      onSelectFormat(t.id);
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    className={`w-full text-left px-2 py-1 rounded transition-colors text-xs flex items-center justify-between group ${
+                  <a
+                    href={toolHref(t.id)}
+                    onClick={(e) => handleSelect(e, t.id)}
+                    className={`block w-full text-left px-2 py-1 rounded transition-colors text-xs flex items-center justify-between group ${
                       activeFormat === t.id
                         ? 'bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400 font-semibold'
                         : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-200/50 dark:hover:bg-neutral-900'
@@ -388,7 +407,7 @@ export const SemanticInternalLinks: React.FC<SemanticInternalLinksProps> = ({
                     <span className="text-[10px] text-neutral-400 group-hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity">
                       →
                     </span>
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -403,12 +422,10 @@ export const SemanticInternalLinks: React.FC<SemanticInternalLinksProps> = ({
             <ul className="space-y-1.5 text-xs">
               {ALL_TOOL_PAGES.filter((t) => t.category === 'documents').map((t) => (
                 <li key={t.id}>
-                  <button
-                    onClick={() => {
-                      onSelectFormat(t.id);
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    className={`w-full text-left px-2 py-1 rounded transition-colors text-xs flex items-center justify-between group ${
+                  <a
+                    href={toolHref(t.id)}
+                    onClick={(e) => handleSelect(e, t.id)}
+                    className={`block w-full text-left px-2 py-1 rounded transition-colors text-xs flex items-center justify-between group ${
                       activeFormat === t.id
                         ? 'bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400 font-semibold'
                         : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-200/50 dark:hover:bg-neutral-900'
@@ -418,7 +435,7 @@ export const SemanticInternalLinks: React.FC<SemanticInternalLinksProps> = ({
                     <span className="text-[10px] text-neutral-400 group-hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity">
                       →
                     </span>
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -433,12 +450,10 @@ export const SemanticInternalLinks: React.FC<SemanticInternalLinksProps> = ({
             <ul className="space-y-1.5 text-xs">
               {ALL_TOOL_PAGES.filter((t) => t.category === 'optimization').map((t) => (
                 <li key={t.id}>
-                  <button
-                    onClick={() => {
-                      onSelectFormat(t.id);
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    className={`w-full text-left px-2 py-1 rounded transition-colors text-xs flex items-center justify-between group ${
+                  <a
+                    href={toolHref(t.id)}
+                    onClick={(e) => handleSelect(e, t.id)}
+                    className={`block w-full text-left px-2 py-1 rounded transition-colors text-xs flex items-center justify-between group ${
                       activeFormat === t.id
                         ? 'bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400 font-semibold'
                         : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-200/50 dark:hover:bg-neutral-900'
@@ -448,7 +463,7 @@ export const SemanticInternalLinks: React.FC<SemanticInternalLinksProps> = ({
                     <span className="text-[10px] text-neutral-400 group-hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity">
                       →
                     </span>
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>

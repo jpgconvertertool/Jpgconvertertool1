@@ -112,15 +112,17 @@ export const Footer: React.FC<FooterProps> = ({
                 { id: 'jpf-to-jpg', label: 'JPF to JPG' },
               ].map((s) => (
                 <li key={s.id}>
-                  <button
-                    onClick={() => {
+                  <a
+                    href={`/${s.id}`}
+                    onClick={(e) => {
+                      e.preventDefault();
                       onSelectFormat(s.id);
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
                     className="hover:text-red-600 dark:hover:text-white transition-colors text-left"
                   >
                     {s.label}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -141,18 +143,22 @@ export const Footer: React.FC<FooterProps> = ({
                 { id: 'tiff-to-jpg', label: 'TIFF to JPG Image' },
                 { id: 'word-to-jpg', label: 'Word DOCX to JPG' },
                 { id: 'jpg-to-word', label: 'JPG to Word OCR' },
+                { id: 'jpg-to-text', label: 'JPG to Text OCR' },
+                { id: 'image-to-text', label: 'Image to Text OCR' },
                 { id: 'video-to-jpg', label: 'Video Frame to JPG' },
               ].map((s) => (
                 <li key={s.id}>
-                  <button
-                    onClick={() => {
+                  <a
+                    href={`/${s.id}`}
+                    onClick={(e) => {
+                      e.preventDefault();
                       onSelectFormat(s.id);
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
                     className="hover:text-red-600 dark:hover:text-white transition-colors text-left"
                   >
                     {s.label}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -174,15 +180,17 @@ export const Footer: React.FC<FooterProps> = ({
                 { id: 'whatsapp-image-to-jpg', label: 'WhatsApp Media to JPG' },
               ].map((s) => (
                 <li key={s.id}>
-                  <button
-                    onClick={() => {
+                  <a
+                    href={`/${s.id}`}
+                    onClick={(e) => {
+                      e.preventDefault();
                       onSelectFormat(s.id);
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
                     className="hover:text-red-600 dark:hover:text-white transition-colors text-left"
                   >
                     {s.label}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -278,41 +286,46 @@ export const Footer: React.FC<FooterProps> = ({
             </span>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 text-xs text-neutral-600 dark:text-neutral-400">
-            <button
-              onClick={() => onNavigatePolicy && onNavigatePolicy('about')}
+            <a
+              href="/about"
+              onClick={(e) => { e.preventDefault(); onNavigatePolicy && onNavigatePolicy('about'); }}
               className="hover:text-neutral-900 dark:hover:text-white transition-colors"
             >
               About
-            </button>
+            </a>
             <span>·</span>
-            <button
-              onClick={() => onNavigatePolicy && onNavigatePolicy('privacy')}
+            <a
+              href="/privacy"
+              onClick={(e) => { e.preventDefault(); onNavigatePolicy && onNavigatePolicy('privacy'); }}
               className="hover:text-neutral-900 dark:hover:text-white transition-colors"
             >
               Privacy
-            </button>
+            </a>
             <span>·</span>
-            <button
-              onClick={() => onNavigatePolicy && onNavigatePolicy('terms')}
+            <a
+              href="/terms"
+              onClick={(e) => { e.preventDefault(); onNavigatePolicy && onNavigatePolicy('terms'); }}
               className="hover:text-neutral-900 dark:hover:text-white transition-colors"
             >
               Terms
-            </button>
+            </a>
             <span>·</span>
-            <button
-              onClick={() => onNavigatePolicy && onNavigatePolicy('cookies')}
+            <a
+              href="/cookies"
+              onClick={(e) => { e.preventDefault(); onNavigatePolicy && onNavigatePolicy('cookies'); }}
               className="hover:text-neutral-900 dark:hover:text-white transition-colors"
             >
               Cookies
-            </button>
+            </a>
             <span>·</span>
-            <button
-              onClick={() => onNavigatePolicy && onNavigatePolicy('contact')}
+            <a
+              href="/contact"
+              onClick={(e) => { e.preventDefault(); onNavigatePolicy && onNavigatePolicy('contact'); }}
               className="hover:text-red-600 dark:text-red-400 font-medium transition-colors flex items-center gap-1"
             >
               <Mail className="w-3 h-3" />
               <span>Contact</span>
-            </button>
+            </a>
           </div>
         </div>
       </div>
