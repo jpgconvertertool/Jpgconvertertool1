@@ -29,7 +29,7 @@ test('generateHierarchyExportData calculates correct summary metrics', () => {
   const data = generateHierarchyExportData(KEYWORD_CLUSTERS);
   assert.equal(data.summary.totalClusters, KEYWORD_CLUSTERS.length);
   assert.equal(data.summary.totalSpokes, KEYWORD_CLUSTERS.length - 1);
-  assert.equal(data.summary.totalTargetKeywords, 251);
+  assert.equal(data.summary.totalTargetKeywords, 262);
   assert.equal(data.summary.preservedGscImpressions, 379);
   assert.equal(data.summary.rootHubUrl, 'https://jpgconvertertool.com/');
 });
@@ -40,7 +40,7 @@ test('generateHierarchyJson returns valid parseable JSON with expected schema', 
 
   assert.equal(parsed.site, 'https://jpgconvertertool.com');
   assert.equal(parsed.summary.totalClusters, KEYWORD_CLUSTERS.length);
-  assert.equal(parsed.summary.totalTargetKeywords, 251);
+  assert.equal(parsed.summary.totalTargetKeywords, 262);
   assert.ok(Array.isArray(parsed.hierarchy));
   assert.equal(parsed.hierarchy.length, KEYWORD_CLUSTERS.length + 5);
   assert.equal(parsed.hierarchy[0].clusterId, 'CL-01');

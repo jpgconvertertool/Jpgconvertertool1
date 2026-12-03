@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import { KEYWORD_CLUSTERS } from '../data/seoArchitectureData.ts';
 import { ALL_TOOL_PAGES } from '../components/SemanticInternalLinks.tsx';
 
-test('ALL_TOOL_PAGES covers all 27 keyword clusters with zero orphan pages', () => {
-  assert.equal(ALL_TOOL_PAGES.length, 27);
-  assert.equal(KEYWORD_CLUSTERS.length, 27);
+test('ALL_TOOL_PAGES covers all 29 keyword clusters with zero orphan pages', () => {
+  assert.equal(ALL_TOOL_PAGES.length, 29);
+  assert.equal(KEYWORD_CLUSTERS.length, 29);
 
   // Every tool has non-empty title, anchor text, description, and intent
   for (const tool of ALL_TOOL_PAGES) {
@@ -33,6 +33,8 @@ test('Every format page has semantic internal links preventing orphan pages', ()
   assert.ok(ids.includes('tiff-to-jpg'));
   assert.ok(ids.includes('word-to-jpg'));
   assert.ok(ids.includes('jpg-to-word'));
+  assert.ok(ids.includes('jpg-to-text'));
+  assert.ok(ids.includes('image-to-text'));
   assert.ok(ids.includes('batch-jpg-converter'));
   assert.ok(ids.includes('passport-photo-to-jpg'));
   assert.ok(ids.includes('compress-jpg'));
