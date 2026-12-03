@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebP to GIF - Free Online Converter | JPGConverterTool</title>
+  <meta name="description" content="Convert WebP to GIF online for free with no signup. Turn still or animated WebP files into GIFs in your browser with zero uploads.">
+  <link rel="canonical" href="https://jpgconvertertool.com/webp-to-gif/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JPGConverterTool">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="WebP to GIF - Free Online Converter | JPGConverterTool">
+  <meta property="og:description" content="Convert WebP to GIF online for free with no signup. Turn still or animated WebP files into GIFs in your browser with zero uploads.">
+  <meta property="og:url" content="https://jpgconvertertool.com/webp-to-gif/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "WebP to GIF Converter",
+        "url": "https://jpgconvertertool.com/webp-to-gif/",
+        "description": "Convert still and animated WebP images to GIF directly in your web browser with frame preservation and zero server uploads.",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript, Web Workers, and HTML5 Canvas support",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://jpgconvertertool.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "WebP Conversions",
+            "item": "https://jpgconvertertool.com/webp-to-jpg/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "WebP to GIF",
+            "item": "https://jpgconvertertool.com/webp-to-gif/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does this tool support animated WebP files?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, in modern browsers such as Chrome, Edge, and Firefox, the converter decodes every frame and frame delay from an animated WebP and builds an animated GIF. Still WebP images are converted into single-frame GIF files as well."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will the converted GIF file be bigger than the WebP?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, GIF files are almost always larger than WebP files, especially for animations. WebP uses modern compression, while GIF uses an older format from the 1980s. Expect an animated GIF to be two to six times bigger than the original animated WebP."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does conversion affect image quality?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "GIF supports up to 256 colors per frame, whereas WebP supports millions of colors. Smooth gradients and detailed photos may show slight color banding after conversion, while cartoons, icons, and text graphics usually stay very clean."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my WebP files uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No, your images are never uploaded anywhere. Frame decoding and GIF encoding run locally inside your browser on your own device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this WebP to GIF converter free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, the tool is completely free with no signup, no login, and no watermark added to your GIFs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I convert a batch of animated WebP files at once?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can queue multiple files at once and download them one by one or together. Because animated WebP files decode every frame into memory inside your browser, converting one to five short animations per batch keeps performance smooth without slowing down your tab."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background-color: #ffffff;
+      color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    a { color: #2563eb; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { width: 100%; max-width: 920px; margin: 0 auto; padding: 0 16px; }
+    .site-header { border-bottom: 1px solid #e2e8f0; background-color: #ffffff; }
+    .header-inner { display: flex; flex-direction: column; gap: 10px; padding: 12px 0; }
+    .brand { display: inline-flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 700; color: #0f172a; }
+    .brand:hover { text-decoration: none; }
+    .brand-mark {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 7px;
+      background-color: #2563eb; color: #ffffff; font-size: 13px; font-weight: 700;
+    }
+    .main-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    .main-nav a {
+      display: inline-flex; align-items: center; min-height: 36px; padding: 6px 10px;
+      border-radius: 8px; font-size: 14px; font-weight: 500; color: #334155;
+    }
+    .main-nav a:hover { background-color: #f1f5f9; color: #0f172a; text-decoration: none; }
+    main { padding: 16px 0 40px; }
+    .breadcrumb {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+      margin: 0 0 10px; font-size: 13px; color: #64748b;
+    }
+    .breadcrumb a { color: #475569; }
+    .breadcrumb span[aria-current="page"] { color: #0f172a; font-weight: 500; }
+    h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.2; font-weight: 700; color: #0f172a; }
+    .intro { margin: 0 0 18px; font-size: 15px; color: #334155; max-width: 72ch; }
+    .tool-box {
+      background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .dropzone {
+      border: 2px dashed #cbd5e1; border-radius: 12px; background-color: #f8fafc;
+      padding: 24px 16px; text-align: center; cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .dropzone.drag-over { border-color: #2563eb; background-color: #eff6ff; }
+    .dropzone-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 44px; height: 44px; margin-bottom: 10px; border-radius: 10px;
+      background-color: #eff6ff; color: #2563eb;
+    }
+    .dropzone-title { margin: 0 0 4px; font-size: 16px; font-weight: 600; color: #0f172a; }
+    .dropzone-hint { margin: 0 0 14px; font-size: 14px; color: #475569; }
+    .file-input {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 48px; padding: 12px 20px; border-radius: 10px;
+      border: 1px solid transparent; font-family: inherit; font-size: 15px; font-weight: 600;
+      cursor: pointer; text-decoration: none; transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { text-decoration: none; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background-color: #2563eb; color: #ffffff; }
+    .btn-primary:hover:not(:disabled) { background-color: #1d4ed8; }
+    .btn-secondary { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+    .btn-secondary:hover:not(:disabled) { background-color: #f8fafc; border-color: #94a3b8; }
+    .btn-ghost { background-color: #f1f5f9; color: #334155; }
+    .btn-ghost:hover:not(:disabled) { background-color: #e2e8f0; }
+    .tool-actions { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 14px; }
+    .tool-actions .btn { width: 100%; }
+    .privacy-note {
+      display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 10px 12px;
+      border-radius: 8px; background-color: #f8fafc; border: 1px solid #e2e8f0;
+      font-size: 13px; color: #334155;
+    }
+    .privacy-note svg { flex-shrink: 0; color: #2563eb; }
+    .error-banner {
+      display: none; margin-top: 12px; padding: 12px 14px; border-radius: 10px;
+      background-color: #fef2f2; border: 1px solid #fecaca; color: #991b1b; font-size: 14px;
+    }
+    .error-banner.visible { display: block; }
+    .status-bar {
+      display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      margin-top: 16px; padding-top: 14px; border-top: 1px solid #e2e8f0;
+      font-size: 14px; color: #334155; font-weight: 500;
+    }
+    .status-bar.visible { display: flex; }
+    .file-list { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+    .file-item {
+      display: flex; flex-direction: column; gap: 12px; padding: 12px;
+      border: 1px solid #e2e8f0; border-radius: 10px; background-color: #ffffff;
+    }
+    .file-main { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .file-thumb {
+      width: 56px; height: 56px; border-radius: 8px; object-fit: cover;
+      background-color: #f1f5f9; border: 1px solid #e2e8f0; flex-shrink: 0;
+    }
+    .file-meta { min-width: 0; flex: 1; }
+    .file-name { margin: 0 0 4px; font-size: 14px; font-weight: 600; color: #0f172a; word-break: break-word; }
+    .file-sizes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 13px; color: #475569; }
+    .file-badge {
+      display: inline-block; padding: 2px 8px; border-radius: 6px;
+      font-size: 12px; font-weight: 600; background-color: #eff6ff; color: #2563eb;
+    }
+    .file-badge.error { background-color: #fef2f2; color: #991b1b; }
+    .file-actions { display: flex; gap: 8px; }
+    .file-actions .btn { flex: 1; min-height: 44px; padding: 10px 14px; font-size: 14px; }
+    .ad-slot { margin: 24px 0; min-height: 0; }
+    .content-section { margin-top: 32px; }
+    .content-section h2 { margin: 0 0 14px; font-size: 22px; line-height: 1.3; font-weight: 700; color: #0f172a; }
+    .steps-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .step-card {
+      display: flex; align-items: flex-start; gap: 12px; padding: 14px;
+      border: 1px solid #e2e8f0; border-radius: 10px; background-color: #f8fafc;
+    }
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 8px;
+      background-color: #2563eb; color: #ffffff; font-size: 14px; font-weight: 700; flex-shrink: 0;
+    }
+    .step-text { margin: 2px 0 0; font-size: 15px; color: #1e293b; }
+    .features-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .feature-item {
+      display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px;
+      border: 1px solid #e2e8f0; border-radius: 10px; background-color: #ffffff;
+      font-size: 15px; color: #1e293b;
+    }
+    .feature-item svg { flex-shrink: 0; margin-top: 3px; color: #2563eb; }
+    .compare-box {
+      padding: 18px; border: 1px solid #e2e8f0; border-radius: 12px; background-color: #f8fafc;
+      display: grid; grid-template-columns: 1fr; gap: 12px;
+    }
+    .compare-item { padding: 14px; border: 1px solid #e2e8f0; border-radius: 10px; background-color: #ffffff; }
+    .compare-item h3 { margin: 0 0 6px; font-size: 17px; font-weight: 600; color: #0f172a; }
+    .compare-item p { margin: 0; font-size: 14px; color: #334155; }
+    .related-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .related-card {
+      display: flex; flex-direction: column; gap: 4px; padding: 16px;
+      border: 1px solid #e2e8f0; border-radius: 10px; background-color: #ffffff;
+    }
+    .related-card:hover { border-color: #2563eb; }
+    .related-card a { font-size: 16px; font-weight: 600; color: #2563eb; text-transform: uppercase; }
+    .related-card p { margin: 0; font-size: 14px; color: #475569; }
+    .pillar-note { margin: 0 0 12px; font-size: 15px; color: #334155; }
+    .faq-list { display: flex; flex-direction: column; gap: 12px; }
+    .faq-item { padding: 16px; border: 1px solid #e2e8f0; border-radius: 10px; background-color: #ffffff; }
+    .faq-item h3 { margin: 0 0 6px; font-size: 17px; font-weight: 600; color: #0f172a; }
+    .faq-item p { margin: 0; font-size: 15px; color: #334155; }
+    .site-footer { border-top: 1px solid #e2e8f0; background-color: #f8fafc; padding: 28px 0; margin-top: 24px; }
+    .footer-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    .footer-heading { margin: 0 0 8px; font-size: 14px; font-weight: 700; color: #0f172a; }
+    .footer-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 16px; }
+    .footer-links a { display: inline-block; padding: 4px 0; font-size: 14px; color: #334155; }
+    .footer-links a:hover { color: #2563eb; }
+    .footer-copy { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid #e2e8f0; font-size: 13px; color: #64748b; }
+    @media (min-width: 640px) {
+      .header-inner { flex-direction: row; align-items: center; justify-content: space-between; }
+      h1 { font-size: 34px; }
+      .tool-box { padding: 24px; }
+      .dropzone { padding: 32px 24px; }
+      .tool-actions { grid-template-columns: 1fr 1fr auto; }
+      .tool-actions .btn { width: auto; }
+      .file-item { flex-direction: row; align-items: center; justify-content: space-between; }
+      .file-actions { flex-shrink: 0; }
+      .file-actions .btn { flex: initial; }
+      .steps-list { grid-template-columns: repeat(2, 1fr); }
+      .compare-box { grid-template-columns: repeat(3, 1fr); }
+      .related-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1.3fr 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="https://jpgconvertertool.com/" class="brand">
+        <span class="brand-mark" aria-hidden="true">JPG</span>
+        <span>JPGConverterTool</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="https://jpgconvertertool.com/jpg-to-png/">JPG to PNG</a>
+        <a href="https://jpgconvertertool.com/png-to-jpg/">PNG to JPG</a>
+        <a href="https://jpgconvertertool.com/heic-to-jpg/">HEIC to JPG</a>
+        <a href="https://jpgconvertertool.com/jpg-to-pdf/">JPG to PDF</a>
+        <a href="https://jpgconvertertool.com/compress-jpg/">Compress JPG</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="https://jpgconvertertool.com/">Home</a>
+      <span aria-hidden="true">&gt;</span>
+      <a href="https://jpgconvertertool.com/webp-to-jpg/">WebP Conversions</a>
+      <span aria-hidden="true">&gt;</span>
+      <span aria-current="page">WebP to GIF</span>
+    </nav>
+
+    <h1>WebP to GIF</h1>
+    <p class="intro">Convert still and animated WebP images into GIF files directly inside your browser. This converter is completely free, needs no signup, and keeps every frame private on your device.</p>
+
+    <section class="tool-box" aria-label="WebP to GIF Converter Tool">
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop WebP files here or select files">
+        <div class="dropzone-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+        </div>
+        <p class="dropzone-title">Drop still or animated WebP files here</p>
+        <p class="dropzone-hint">Pick one image or a small batch of WebP files from your device</p>
+        <input id="fileInput" class="file-input" type="file" accept=".webp,image/webp" multiple>
+        <button id="selectBtn" type="button" class="btn btn-primary">Select WebP Files</button>
+      </div>
+
+      <div class="tool-actions">
+        <button id="convertBtn" type="button" class="btn btn-primary" disabled>Convert to GIF</button>
+        <button id="downloadAllBtn" type="button" class="btn btn-secondary" disabled>Download All</button>
+        <button id="clearBtn" type="button" class="btn btn-ghost" disabled>Clear</button>
+      </div>
+
+      <div class="privacy-note">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span>Your files are processed on your device and never uploaded to a server.</span>
+      </div>
+
+      <div id="errorBanner" class="error-banner" role="alert"></div>
+
+      <div id="statusBar" class="status-bar">
+        <span id="statusSummary">0 files selected</span>
+      </div>
+
+      <ul id="fileList" class="file-list" aria-live="polite"></ul>
+    </section>
+
+    <!-- AD SLOT 1 -->
+    <div id="ad-slot-1" class="ad-slot" aria-label="Advertisement"></div>
+    <!-- END AD SLOT 1 -->
+
+    <section class="content-section" aria-labelledby="how-to-heading">
+      <h2 id="how-to-heading">How to Convert WebP to GIF</h2>
+      <ol class="steps-list">
+        <li class="step-card">
+          <span class="step-num">1</span>
+          <p class="step-text">Tap Select WebP Files or drop still or animated WebP files into the box.</p>
+        </li>
+        <li class="step-card">
+          <span class="step-num">2</span>
+          <p class="step-text">Click Convert to GIF to draw each frame to canvas and encode the GIF in your browser.</p>
+        </li>
+        <li class="step-card">
+          <span class="step-num">3</span>
+          <p class="step-text">Watch the preview thumbnail, original WebP size, and new GIF file size.</p>
+        </li>
+        <li class="step-card">
+          <span class="step-num">4</span>
+          <p class="step-text">Save individual files with Download, or click Download All to save a ZIP archive.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="content-section" aria-labelledby="features-heading">
+      <h2 id="features-heading">Features of This WebP to GIF Converter</h2>
+      <ul class="features-list">
+        <li class="feature-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span><strong>Animated frame support:</strong> Extracts frames and frame timing from animated WebP files in modern browsers to preserve motion.</span>
+        </li>
+        <li class="feature-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span><strong>On-device privacy:</strong> Every frame renders and encodes inside your browser with zero file uploads to external servers.</span>
+        </li>
+        <li class="feature-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span><strong>Still and batch ready:</strong> Converts single-frame WebP stickers or short batches of animations with one-click ZIP download.</span>
+        </li>
+        <li class="feature-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span><strong>Honest size expectation:</strong> GIF is an older format with larger files, so expect converted animations to weigh more than WebP.</span>
+        </li>
+        <li class="feature-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span><strong>Free with no signup:</strong> No login, no watermark on your GIFs, and no paywall.</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="content-section" aria-labelledby="compare-heading">
+      <h2 id="compare-heading">Animated WebP or GIF</h2>
+      <div class="compare-box">
+        <div class="compare-item">
+          <h3>Discord and chat apps</h3>
+          <p>Discord stickers and emoji upload forms often require GIF or PNG rather than animated WebP. Converting to GIF lets your reaction loops play cleanly in chat servers and direct messages.</p>
+        </div>
+        <div class="compare-item">
+          <h3>Forums and message boards</h3>
+          <p>Many community forums, bulletin boards, and profile avatar uploaders reject WebP uploads outright. GIF works on almost every forum built over the past twenty years.</p>
+        </div>
+        <div class="compare-item">
+          <h3>Older apps and slide decks</h3>
+          <p>Older versions of PowerPoint, email clients, and desktop viewers freeze animated WebP on the first frame or fail to open it. GIF plays automatically across desktop and mobile apps.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="related-heading">
+      <h2 id="related-heading">Related Tools</h2>
+      <p class="pillar-note">Explore the <a href="https://jpgconvertertool.com/webp-to-jpg/">webp to jpg</a> tool or pick another converter from this cluster.</p>
+      <div class="related-grid">
+        <div class="related-card">
+          <a href="https://jpgconvertertool.com/webp-to-jpg/">webp to jpg</a>
+          <p>Convert still WebP photos into lightweight JPG files for sharing and forms.</p>
+        </div>
+        <div class="related-card">
+          <a href="https://jpgconvertertool.com/webp-to-png/">webp to png</a>
+          <p>Convert WebP graphics to lossless PNG while keeping transparent backgrounds.</p>
+        </div>
+        <div class="related-card">
+          <a href="https://jpgconvertertool.com/gif-to-jpg/">gif to jpg</a>
+          <p>Extract a still JPG frame from any GIF file in your browser.</p>
+        </div>
+        <div class="related-card">
+          <a href="https://jpgconvertertool.com/jpg-to-png/">jpg to png</a>
+          <p>Turn JPG and JPEG pictures into lossless PNG images for editing.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AD SLOT 2 -->
+    <div id="ad-slot-2" class="ad-slot" aria-label="Advertisement"></div>
+    <!-- END AD SLOT 2 -->
+
+    <section class="content-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Does this tool support animated WebP files?</h3>
+          <p>Yes, in modern browsers such as Chrome, Edge, and Firefox, the converter decodes every frame and frame delay from an animated WebP and builds an animated GIF. Still WebP images are converted into single-frame GIF files as well.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Will the converted GIF file be bigger than the WebP?</h3>
+          <p>Yes, GIF files are almost always larger than WebP files, especially for animations. WebP uses modern compression, while GIF uses an older format from the 1980s. Expect an animated GIF to be two to six times bigger than the original animated WebP.</p>
+        </article>
+        <article class="faq-item">
+          <h3>How does conversion affect image quality?</h3>
+          <p>GIF supports up to 256 colors per frame, whereas WebP supports millions of colors. Smooth gradients and detailed photos may show slight color banding after conversion, while cartoons, icons, and text graphics usually stay very clean.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Are my WebP files uploaded to a server?</h3>
+          <p>No, your images are never uploaded anywhere. Frame decoding and GIF encoding run locally inside your browser on your own device.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Is this WebP to GIF converter free?</h3>
+          <p>Yes, the tool is completely free with no signup, no login, and no watermark added to your GIFs.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Can I convert a batch of animated WebP files at once?</h3>
+          <p>You can queue multiple files at once and download them one by one or together. Because animated WebP files decode every frame into memory inside your browser, converting one to five short animations per batch keeps performance smooth without slowing down your tab.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-heading">JPGConverterTool</p>
+          <p style="margin: 0; font-size: 14px; color: #475569;">Free browser image converters built for speed and privacy. No uploads and no accounts required.</p>
+        </div>
+        <div>
+          <p class="footer-heading">Main Tools</p>
+          <ul class="footer-links">
+            <li><a href="https://jpgconvertertool.com/jpg-to-png/">JPG to PNG</a></li>
+            <li><a href="https://jpgconvertertool.com/png-to-jpg/">PNG to JPG</a></li>
+            <li><a href="https://jpgconvertertool.com/heic-to-jpg/">HEIC to JPG</a></li>
+            <li><a href="https://jpgconvertertool.com/jpg-to-pdf/">JPG to PDF</a></li>
+            <li><a href="https://jpgconvertertool.com/compress-jpg/">Compress JPG</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">Company</p>
+          <ul class="footer-links">
+            <li><a href="https://jpgconvertertool.com/about/">About</a></li>
+            <li><a href="https://jpgconvertertool.com/privacy/">Privacy</a></li>
+            <li><a href="https://jpgconvertertool.com/terms/">Terms</a></li>
+            <li><a href="https://jpgconvertertool.com/contact/">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-copy">JPGConverterTool.com. All conversions run locally in your browser.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var dropzone = document.getElementById('dropzone');
+      var fileInput = document.getElementById('fileInput');
+      var selectBtn = document.getElementById('selectBtn');
+      var convertBtn = document.getElementById('convertBtn');
+      var downloadAllBtn = document.getElementById('downloadAllBtn');
+      var clearBtn = document.getElementById('clearBtn');
+      var errorBanner = document.getElementById('errorBanner');
+      var statusBar = document.getElementById('statusBar');
+      var statusSummary = document.getElementById('statusSummary');
+      var fileList = document.getElementById('fileList');
+
+      var items = [];
+      var nextId = 1;
+      var isConverting = false;
+      var cachedWorkerBlobUrl = null;
+
+      function formatBytes(bytes) {
+        if (!bytes || bytes <= 0) return '0 B';
+        if (bytes < 1024) return bytes + ' B';
+        var kb = bytes / 1024;
+        if (kb < 1024) return kb.toFixed(1) + ' KB';
+        return (kb / 1024).toFixed(2) + ' MB';
+      }
+
+      function toGifName(name) {
+        var cleaned = String(name || 'image.webp').trim();
+        return /\.webp$/i.test(cleaned) ? cleaned.replace(/\.webp$/i, '.gif') : cleaned + '.gif';
+      }
+
+      function isWebpFile(file) {
+        if (!file) return false;
+        var type = (file.type || '').toLowerCase();
+        var name = (file.name || '').toLowerCase();
+        return type === 'image/webp' || /\.webp$/i.test(name);
+      }
+
+      function showError(msg) {
+        if (!msg) {
+          errorBanner.textContent = '';
+          errorBanner.classList.remove('visible');
+          return;
+        }
+        errorBanner.textContent = msg;
+        errorBanner.classList.add('visible');
+      }
+
+      function updateControls() {
+        var readyCount = 0;
+        var doneCount = 0;
+        for (var i = 0; i < items.length; i++) {
+          if (items[i].status === 'ready') readyCount++;
+          if (items[i].status === 'done') doneCount++;
+        }
+        convertBtn.disabled = isConverting || readyCount === 0;
+        convertBtn.textContent = isConverting ? 'Converting...' : 'Convert to GIF';
+        downloadAllBtn.disabled = isConverting || doneCount === 0;
+        downloadAllBtn.textContent = doneCount > 1 ? 'Download All (ZIP)' : 'Download All';
+        clearBtn.disabled = isConverting || items.length === 0;
+
+        if (items.length === 0) {
+          statusBar.classList.remove('visible');
+          statusSummary.textContent = '';
+        } else {
+          statusBar.classList.add('visible');
+          if (doneCount === items.length) {
+            statusSummary.textContent = doneCount + (doneCount === 1 ? ' GIF ready' : ' GIFs ready');
+          } else {
+            statusSummary.textContent = items.length + (items.length === 1 ? ' file queued' : ' files queued') + ' (' + doneCount + ' converted)';
+          }
+        }
+      }
+
+      function renderList() {
+        fileList.innerHTML = '';
+        for (var i = 0; i < items.length; i++) {
+          (function (item) {
+            var li = document.createElement('li');
+            li.className = 'file-item';
+
+            var mainDiv = document.createElement('div');
+            mainDiv.className = 'file-main';
+
+            var thumb = document.createElement('img');
+            thumb.className = 'file-thumb';
+            thumb.alt = item.outputName + ' preview';
+            thumb.src = item.outputUrl || item.previewUrl;
+            mainDiv.appendChild(thumb);
+
+            var meta = document.createElement('div');
+            meta.className = 'file-meta';
+
+            var title = document.createElement('p');
+            title.className = 'file-name';
+            title.textContent = item.status === 'done' ? item.outputName : item.file.name;
+            meta.appendChild(title);
+
+            var sizes = document.createElement('div');
+            sizes.className = 'file-sizes';
+
+            var orig = document.createElement('span');
+            orig.textContent = 'Original: ' + formatBytes(item.originalSize);
+            sizes.appendChild(orig);
+
+            if (item.status === 'done') {
+              var out = document.createElement('span');
+              out.textContent = 'GIF: ' + formatBytes(item.outputSize);
+              sizes.appendChild(out);
+
+              var badge = document.createElement('span');
+              badge.className = 'file-badge';
+              badge.textContent = item.frameCount > 1 ? item.frameCount + ' frames' : 'Still GIF';
+              sizes.appendChild(badge);
+            } else if (item.status === 'error') {
+              var errBadge = document.createElement('span');
+              errBadge.className = 'file-badge error';
+              errBadge.textContent = item.errorMessage || 'Could not convert this file';
+              sizes.appendChild(errBadge);
+            } else {
+              var waitBadge = document.createElement('span');
+              waitBadge.className = 'file-badge';
+              waitBadge.textContent = item.status === 'converting' ? (item.progressText || 'Encoding GIF') : 'Ready';
+              sizes.appendChild(waitBadge);
+            }
+
+            meta.appendChild(sizes);
+            mainDiv.appendChild(meta);
+            li.appendChild(mainDiv);
+
+            var actions = document.createElement('div');
+            actions.className = 'file-actions';
+
+            if (item.status === 'done' && item.outputUrl) {
+              var dl = document.createElement('a');
+              dl.className = 'btn btn-primary';
+              dl.href = item.outputUrl;
+              dl.download = item.outputName;
+              dl.textContent = 'Download';
+              actions.appendChild(dl);
+            }
+
+            var rm = document.createElement('button');
+            rm.type = 'button';
+            rm.className = 'btn btn-ghost';
+            rm.textContent = 'Remove';
+            rm.disabled = isConverting;
+            rm.addEventListener('click', function () { removeItem(item.id); });
+            actions.appendChild(rm);
+
+            li.appendChild(actions);
+            fileList.appendChild(li);
+          })(items[i]);
+        }
+        updateControls();
+      }
+
+      function revokeUrls(item) {
+        if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
+        if (item.outputUrl) URL.revokeObjectURL(item.outputUrl);
+      }
+
+      function removeItem(id) {
+        var next = [];
+        for (var i = 0; i < items.length; i++) {
+          if (items[i].id === id) revokeUrls(items[i]);
+          else next.push(items[i]);
+        }
+        items = next;
+        if (items.length === 0) showError('');
+        renderList();
+      }
+
+      function clearAll() {
+        for (var i = 0; i < items.length; i++) revokeUrls(items[i]);
+        items = [];
+        fileInput.value = '';
+        showError('');
+        renderList();
+      }
+
+      function addFiles(files) {
+        if (!files || files.length === 0) return;
+        var rejected = [];
+        for (var i = 0; i < files.length; i++) {
+          var f = files[i];
+          if (!isWebpFile(f)) {
+            rejected.push(f.name || 'Unnamed file');
+            continue;
+          }
+          items.push({
+            id: nextId++,
+            file: f,
+            originalSize: f.size,
+            outputName: toGifName(f.name),
+            outputSize: 0,
+            outputBlob: null,
+            previewUrl: URL.createObjectURL(f),
+            outputUrl: '',
+            frameCount: 1,
+            progressText: '',
+            status: 'ready',
+            errorMessage: ''
+          });
+        }
+        if (rejected.length === 1) {
+          showError(rejected[0] + ' is not a WebP image. Please select files ending in .webp.');
+        } else if (rejected.length > 1) {
+          showError(rejected.length + ' files were skipped because they are not WebP images: ' + rejected.join(', ') + '.');
+        } else {
+          showError('');
+        }
+        renderList();
+      }
+
+      async function getGifWorkerUrl() {
+        if (cachedWorkerBlobUrl) return cachedWorkerBlobUrl;
+        var res = await fetch('https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.worker.js');
+        if (!res.ok) throw new Error('Could not load GIF worker script.');
+        var code = await res.text();
+        cachedWorkerBlobUrl = URL.createObjectURL(new Blob([code], { type: 'application/javascript' }));
+        return cachedWorkerBlobUrl;
+      }
+
+      function encodeStillCanvasToGif(img, workerUrl) {
+        return new Promise(function (resolve, reject) {
+          if (typeof window.GIF !== 'function') {
+            reject(new Error('GIF encoder library is still loading or blocked.'));
+            return;
+          }
+          var w = img.naturalWidth || img.width;
+          var h = img.naturalHeight || img.height;
+          if (!w || !h) {
+            reject(new Error('Image dimensions could not be read.'));
+            return;
+          }
+          var canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          var ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+
+          var gif = new window.GIF({
+            workers: 2,
+            quality: 10,
+            width: w,
+            height: h,
+            workerScript: workerUrl
+          });
+          gif.addFrame(ctx, { copy: true, delay: 100 });
+          gif.on('finished', function (blob) { resolve({ blob: blob, frames: 1 }); });
+          gif.on('abort', function () { reject(new Error('GIF encoding was canceled.')); });
+          gif.render();
+        });
+      }
+
+      function loadImageElement(file) {
+        return new Promise(function (resolve, reject) {
+          var srcUrl = URL.createObjectURL(file);
+          var img = new Image();
+          img.onload = function () { URL.revokeObjectURL(srcUrl); resolve(img); };
+          img.onerror = function () {
+            URL.revokeObjectURL(srcUrl);
+            reject(new Error('This file is damaged or not a valid WebP image.'));
+          };
+          img.src = srcUrl;
+        });
+      }
+
+      async function convertAnimatedOrStill(item, workerUrl) {
+        if (typeof window.GIF !== 'function') {
+          throw new Error('GIF encoder library is still loading or blocked. Please wait a moment and try again.');
+        }
+
+        if ('ImageDecoder' in window) {
+          var buffer = await item.file.arrayBuffer();
+          var decoder = new window.ImageDecoder({ data: buffer, type: 'image/webp' });
+          await decoder.tracks.ready;
+          var track = decoder.tracks.selectedTrack;
+          var frameCount = track && track.frameCount ? track.frameCount : 1;
+
+          if (frameCount > 1) {
+            var first = await decoder.decode({ frameIndex: 0 });
+            var w = first.image.displayWidth || first.image.codedWidth;
+            var h = first.image.displayHeight || first.image.codedHeight;
+            var canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            var ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+            var gif = new window.GIF({
+              workers: 2,
+              quality: 10,
+              width: w,
+              height: h,
+              workerScript: workerUrl
+            });
+
+            var firstDelay = Math.max(20, Math.round((first.image.duration || 100000) / 1000));
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(first.image, 0, 0, w, h);
+            first.image.close();
+            gif.addFrame(ctx, { copy: true, delay: firstDelay });
+
+            for (var f = 1; f < frameCount; f++) {
+              item.progressText = 'Frame ' + (f + 1) + ' of ' + frameCount;
+              renderList();
+              var decoded = await decoder.decode({ frameIndex: f });
+              var delayMs = Math.max(20, Math.round((decoded.image.duration || 100000) / 1000));
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(decoded.image, 0, 0, w, h);
+              decoded.image.close();
+              gif.addFrame(ctx, { copy: true, delay: delayMs });
+            }
+
+            decoder.close();
+            item.progressText = 'Building GIF...';
+            renderList();
+
+            var animatedBlob = await new Promise(function (resolve, reject) {
+              gif.on('finished', resolve);
+              gif.on('abort', function () { reject(new Error('GIF encoding was canceled.')); });
+              gif.render();
+            });
+            return { blob: animatedBlob, frames: frameCount };
+          }
+          decoder.close();
+        }
+
+        var img = await loadImageElement(item.file);
+        return await encodeStillCanvasToGif(img, workerUrl);
+      }
+
+      async function convertAll() {
+        if (isConverting) return;
+        isConverting = true;
+        showError('');
+        updateControls();
+
+        var workerUrl;
+        try {
+          workerUrl = await getGifWorkerUrl();
+        } catch (err) {
+          isConverting = false;
+          showError('GIF encoder worker could not load. Check your connection and try again.');
+          updateControls();
+          return;
+        }
+
+        for (var i = 0; i < items.length; i++) {
+          var item = items[i];
+          if (item.status !== 'ready') continue;
+          item.status = 'converting';
+          item.progressText = 'Reading WebP...';
+          renderList();
+          try {
+            var res = await convertAnimatedOrStill(item, workerUrl);
+            if (item.outputUrl) URL.revokeObjectURL(item.outputUrl);
+            item.outputBlob = res.blob;
+            item.outputSize = res.blob.size;
+            item.frameCount = res.frames;
+            item.outputUrl = URL.createObjectURL(res.blob);
+            item.status = 'done';
+          } catch (err) {
+            item.status = 'error';
+            item.errorMessage = err && err.message ? err.message : 'Could not convert this WebP file.';
+          }
+          renderList();
+        }
+        isConverting = false;
+        renderList();
+      }
+
+      function uniqueZipName(name, used) {
+        if (!used[name]) { used[name] = true; return name; }
+        var dot = name.lastIndexOf('.');
+        var base = dot > 0 ? name.slice(0, dot) : name;
+        var ext = dot > 0 ? name.slice(dot) : '';
+        var n = 2;
+        while (used[base + '-' + n + ext]) n++;
+        var out = base + '-' + n + ext;
+        used[out] = true;
+        return out;
+      }
+
+      async function downloadAll() {
+        var ready = [];
+        for (var i = 0; i < items.length; i++) {
+          if (items[i].status === 'done' && items[i].outputBlob) ready.push(items[i]);
+        }
+        if (ready.length === 0) return;
+
+        if (ready.length === 1) {
+          var a = document.createElement('a');
+          a.href = ready[0].outputUrl;
+          a.download = ready[0].outputName;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          return;
+        }
+
+        if (typeof window.JSZip !== 'function') {
+          showError('ZIP library could not load. Please download each GIF file individually.');
+          return;
+        }
+
+        downloadAllBtn.disabled = true;
+        downloadAllBtn.textContent = 'Preparing ZIP...';
+
+        try {
+          var zip = new window.JSZip();
+          var used = {};
+          for (var j = 0; j < ready.length; j++) {
+            zip.file(uniqueZipName(ready[j].outputName, used), ready[j].outputBlob);
+          }
+          var zipBlob = await zip.generateAsync({ type: 'blob' });
+          var zipUrl = URL.createObjectURL(zipBlob);
+          var link = document.createElement('a');
+          link.href = zipUrl;
+          link.download = 'webp-to-gif-converted.zip';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(function () { URL.revokeObjectURL(zipUrl); }, 5000);
+        } catch (err) {
+          showError('Could not create the ZIP file. Please download each GIF individually.');
+        } finally {
+          updateControls();
+        }
+      }
+
+      selectBtn.addEventListener('click', function (e) { e.stopPropagation(); fileInput.click(); });
+      dropzone.addEventListener('click', function () { fileInput.click(); });
+      dropzone.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); }
+      });
+      fileInput.addEventListener('change', function () {
+        if (fileInput.files && fileInput.files.length > 0) { addFiles(fileInput.files); fileInput.value = ''; }
+      });
+      dropzone.addEventListener('dragover', function (e) { e.preventDefault(); dropzone.classList.add('drag-over'); });
+      dropzone.addEventListener('dragleave', function () { dropzone.classList.remove('drag-over'); });
+      dropzone.addEventListener('drop', function (e) {
+        e.preventDefault();
+        dropzone.classList.remove('drag-over');
+        if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
+      });
+      convertBtn.addEventListener('click', convertAll);
+      downloadAllBtn.addEventListener('click', downloadAll);
+      clearBtn.addEventListener('click', clearAll);
+
+      updateControls();
+    })();
+  </script>
+</body>
+</html>
