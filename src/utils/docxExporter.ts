@@ -1,10 +1,10 @@
-import JSZip from 'jszip';
-
 /**
  * Creates a valid Microsoft Word (.docx) document from text content client-side
  * Generates OpenXML package with zero external dependencies using JSZip
+ * (loaded on demand so it stays out of the initial bundle)
  */
 export async function createDocxFromText(title: string, textContent: string): Promise<Blob> {
+  const { default: JSZip } = await import('jszip');
   const zip = new JSZip();
 
   // 1. Content Types
