@@ -537,7 +537,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
           </div>
 
           {/* Visual Weight Inheritance: Route Action Pills inside/adjacent to Dropzone */}
-          <div className="pt-2 space-y-2">
+          <div className="hidden md:block pt-2 space-y-2">
             <div className="relative">
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" />
               <input
