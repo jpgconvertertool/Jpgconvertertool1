@@ -16,32 +16,47 @@ JPGConverterTool is a privacy-first web application engineered to convert any im
 ## Primary Conversion Spokes & Target URLs
 
 - Universal Hub: https://jpgconvertertool.com/
-- PNG to JPG: https://jpgconvertertool.com/#png-to-jpg (transparent backgrounds, white fill)
-- JPEG to JPG (Under 50KB): https://jpgconvertertool.com/#jpeg-to-jpg (target file size compressor)
-- HEIC to JPG: https://jpgconvertertool.com/#heic-to-jpg (Apple iPhone live photos to JPG)
-- PDF to JPG: https://jpgconvertertool.com/#pdf-to-jpg (document page extraction at 150/300 DPI)
-- TIFF to PDF: https://jpgconvertertool.com/#tiff-to-pdf (scanner TIFF files merged into PDF)
-- TIFF to JPG: https://jpgconvertertool.com/#tiff-to-jpg (high-resolution photo scans)
-- Compress JPG: https://jpgconvertertool.com/#compress-jpg (lossless and perceptual size reduction)
-- WebP to JPG: https://jpgconvertertool.com/#webp-to-jpg (Google modern web images)
-- Word to JPG: https://jpgconvertertool.com/#word-to-jpg (Microsoft Word DOCX to JPG pages)
-- JPG to Word (OCR): https://jpgconvertertool.com/#jpg-to-word (text extraction from paperwork)
-- Passport Photo Resizer: https://jpgconvertertool.com/#passport-photo-to-jpg (official portal dimensions)
-- HEIC to PDF: https://jpgconvertertool.com/#heic-to-pdf
-- PNG to PDF: https://jpgconvertertool.com/#png-to-pdf
-- PSD to JPG: https://jpgconvertertool.com/#psd-to-jpg (Adobe Photoshop files)
-- HTML to JPG: https://jpgconvertertool.com/#html-to-jpg
-- Merge JPGs: https://jpgconvertertool.com/#merge-jpg
-- Compress WebP: https://jpgconvertertool.com/#compress-webp
-- Video to JPG: https://jpgconvertertool.com/#video-to-jpg (frame capture from MP4 / WebM)
+- PNG to JPG: https://jpgconvertertool.com/png-to-jpg (transparent backgrounds, white fill)
+- JPEG to JPG (Under 50KB): https://jpgconvertertool.com/jpeg-to-jpg (target file size compressor)
+- HEIC to JPG: https://jpgconvertertool.com/heic-to-jpg (Apple iPhone live photos to JPG)
+- PDF to JPG: https://jpgconvertertool.com/pdf-to-jpg (document page extraction at 150/300 DPI)
+- TIFF to PDF: https://jpgconvertertool.com/tiff-to-pdf (scanner TIFF files merged into PDF)
+- TIFF to JPG: https://jpgconvertertool.com/tiff-to-jpg (high-resolution photo scans)
+- Compress JPG: https://jpgconvertertool.com/compress-jpg (lossless and perceptual size reduction)
+- WebP to JPG: https://jpgconvertertool.com/webp-to-jpg (Google modern web images)
+- Word to JPG: https://jpgconvertertool.com/word-to-jpg (Microsoft Word DOCX to JPG pages)
+- JPG to Word (OCR): https://jpgconvertertool.com/jpg-to-word (text extraction from paperwork)
+- Passport Photo Resizer: https://jpgconvertertool.com/passport-photo-to-jpg (official portal dimensions)
+- HEIC to PDF: https://jpgconvertertool.com/heic-to-pdf
+- PNG to PDF: https://jpgconvertertool.com/png-to-pdf
+- PSD to JPG: https://jpgconvertertool.com/psd-to-jpg (Adobe Photoshop files)
+- HTML to JPG: https://jpgconvertertool.com/html-to-jpg
+- Merge JPGs: https://jpgconvertertool.com/merge-jpg
+- Compress WebP: https://jpgconvertertool.com/compress-webp
+- Video to JPG: https://jpgconvertertool.com/video-to-jpg (frame capture from MP4 / WebM)
+
+## Standalone PNG Converters & Hub
+
+- PNG Converter Hub: https://jpgconvertertool.com/png-converter/ (PNG to JPG with quality control, plus links to all PNG tools)
+- JPG to PNG: https://jpgconvertertool.com/jpg-to-png/
+- WebP to PNG: https://jpgconvertertool.com/webp-to-png/
+- HEIC to PNG: https://jpgconvertertool.com/heic-to-png/
+- PDF to PNG: https://jpgconvertertool.com/pdf-to-png/
+- AVIF to PNG: https://jpgconvertertool.com/avif-to-png/
+- WebP to GIF: https://jpgconvertertool.com/webp-to-gif/
+
+## Text Extraction (OCR)
+
+- Image to Text: https://jpgconvertertool.com/image-to-text
+- JPG to Text: https://jpgconvertertool.com/jpg-to-text
 
 ## Trust, Methodology & Policies
 
-- About Us: https://jpgconvertertool.com/#about
-- Privacy Policy: https://jpgconvertertool.com/#privacy
-- Terms of Service: https://jpgconvertertool.com/#terms
-- Cookie Policy: https://jpgconvertertool.com/#cookies
-- Contact & Support: https://jpgconvertertool.com/#contact (support.jpgconverter@gmail.com)
-- HTML Sitemap: https://jpgconvertertool.com/#sitemap
+- About Us: https://jpgconvertertool.com/about
+- Privacy Policy: https://jpgconvertertool.com/privacy
+- Terms of Service: https://jpgconvertertool.com/terms
+- Cookie Policy: https://jpgconvertertool.com/cookies
+- Contact & Support: https://jpgconvertertool.com/contact (support.jpgconverter@gmail.com)
+- HTML Sitemap: https://jpgconvertertool.com/sitemap
 - XML Sitemap: https://jpgconvertertool.com/sitemap.xml
 - Robots Directives: https://jpgconvertertool.com/robots.txt

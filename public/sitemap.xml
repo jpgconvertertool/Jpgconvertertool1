@@ -196,51 +196,51 @@
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
-  <url>
-    <loc>https://jpgconvertertool.com/llm.txt</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://jpgconvertertool.com/robots.txt</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
 
   <!-- PNG Pillar Standalone Pages (added 2026-12-04) -->
   <url>
-    <loc>https://jpgconvertertool.com/png-converter</loc>
+    <loc>https://jpgconvertertool.com/png-converter/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://jpgconvertertool.com/jpg-to-png</loc>
+    <loc>https://jpgconvertertool.com/jpg-to-png/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://jpgconvertertool.com/webp-to-png</loc>
+    <loc>https://jpgconvertertool.com/webp-to-png/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://jpgconvertertool.com/heic-to-png</loc>
+    <loc>https://jpgconvertertool.com/heic-to-png/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://jpgconvertertool.com/pdf-to-png</loc>
+    <loc>https://jpgconvertertool.com/pdf-to-png/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://jpgconvertertool.com/avif-to-png</loc>
+    <loc>https://jpgconvertertool.com/avif-to-png/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://jpgconvertertool.com/webp-to-gif</loc>
+    <loc>https://jpgconvertertool.com/webp-to-gif/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://jpgconvertertool.com/image-to-text</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://jpgconvertertool.com/jpg-to-text</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>
