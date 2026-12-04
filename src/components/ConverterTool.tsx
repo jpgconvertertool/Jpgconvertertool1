@@ -1,5 +1,4 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
-import JSZip from 'jszip';
 import {
   UploadCloud,
   Download,
@@ -329,6 +328,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
     const doneFiles = files.filter((f) => f.status === 'done' && f.convertedBlob);
     if (doneFiles.length === 0) return;
 
+    const { default: JSZip } = await import('jszip');
     const zip = new JSZip();
     doneFiles.forEach((file) => {
       const filename = getOutputJpgFilename(file.name);
@@ -542,6 +542,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" />
               <input
                 type="text"
+                aria-label="Search tools and formats"
                 value={intentSearchQuery}
                 onChange={(e) => setIntentSearchQuery(e.target.value)}
                 placeholder={t.langCode === 'fr' ? "Rechercher un format (ex: 'JPG en Word', 'HEIC en PDF', 'moins de 50Ko')..." : t.langCode === 'es' ? "Buscar formato (ej: 'JPG a Word', 'HEIC a PDF', 'menos de 50KB')..." : t.langCode === 'pt' ? "Buscar ferramenta (ex: 'JPG para Word', 'HEIC para PDF', 'menos de 50KB')..." : t.langCode === 'de' ? "Format suchen (z.B. 'JPG in Word', 'HEIC in PDF', 'unter 50KB')..." : "Search tools — try 'PNG to JPG' or 'under 50KB'"}
@@ -570,7 +571,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
                     setActiveFormat(route.id);
                     setIntentSearchQuery('');
                   }}
-                  className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all min-h-[34px] cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all min-h-[34px] max-md:min-h-[44px] cursor-pointer ${
                     activeFormat === route.id
                       ? 'bg-red-600 text-white shadow-xs font-bold scale-102'
                       : 'bg-neutral-200/80 hover:bg-neutral-300 dark:bg-neutral-800 dark:hover:bg-neutral-750 text-neutral-800 dark:text-neutral-200'
@@ -598,6 +599,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
           >
             <input
               type="file"
+              aria-label="Select files to convert"
               ref={fileInputRef}
               onChange={(e) => {
                 if (e.target.files) {
@@ -682,6 +684,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
               </div>
               <input
                 type="range"
+                aria-label="Video frame timestamp"
                 min="0"
                 max={videoDuration}
                 step="0.1"
@@ -724,6 +727,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
               </div>
               <input
                 type="range"
+                aria-label="Output JPG quality"
                 min="10"
                 max="100"
                 value={quality}
@@ -773,6 +777,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
                 <span className="text-xs sm:text-sm font-mono text-neutral-500">Custom:</span>
                 <input
                   type="number"
+                  aria-label="Custom maximum file size in kilobytes"
                   min="5"
                   max="5000"
                   placeholder="e.g. 45"
@@ -787,7 +792,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
                       setTargetKb(null);
                     }
                   }}
-                  className="w-24 px-2.5 py-1.5 text-xs sm:text-sm font-mono font-semibold bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded-md text-neutral-900 dark:text-white focus:outline-none focus:border-red-500"
+                  className="w-24 px-2.5 py-1.5 text-xs sm:text-sm font-mono font-semibold bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded-md text-neutral-900 dark:text-white focus:outline-none focus:border-red-500 max-md:min-h-[44px]"
                 />
                 <span className="text-xs sm:text-sm font-mono text-neutral-500">KB max</span>
               </div>
@@ -800,18 +805,20 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
                 <div className="flex items-center gap-1.5">
                   <input
                     type="number"
+                    aria-label="Custom width in pixels"
                     placeholder="W (px)"
                     value={customWidth}
                     onChange={(e) => setCustomWidth(e.target.value ? parseInt(e.target.value, 10) : '')}
-                    className="w-24 px-2.5 py-1.5 text-xs sm:text-sm font-mono font-semibold bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded-md text-neutral-900 dark:text-white focus:outline-none focus:border-red-500"
+                    className="w-24 px-2.5 py-1.5 text-xs sm:text-sm font-mono font-semibold bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded-md text-neutral-900 dark:text-white focus:outline-none focus:border-red-500 max-md:min-h-[44px]"
                   />
                   <span className="text-sm text-neutral-500 font-mono">×</span>
                   <input
                     type="number"
+                    aria-label="Custom height in pixels"
                     placeholder="H (px)"
                     value={customHeight}
                     onChange={(e) => setCustomHeight(e.target.value ? parseInt(e.target.value, 10) : '')}
-                    className="w-24 px-2.5 py-1.5 text-xs sm:text-sm font-mono font-semibold bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded-md text-neutral-900 dark:text-white focus:outline-none focus:border-red-500"
+                    className="w-24 px-2.5 py-1.5 text-xs sm:text-sm font-mono font-semibold bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded-md text-neutral-900 dark:text-white focus:outline-none focus:border-red-500 max-md:min-h-[44px]"
                   />
                   {(customWidth !== '' || customHeight !== '') && (
                     <button
@@ -820,7 +827,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
                         setCustomWidth('');
                         setCustomHeight('');
                       }}
-                      className="text-xs font-mono text-red-500 hover:underline px-1 font-semibold"
+                      className="text-xs font-mono text-red-500 hover:underline px-1 font-semibold max-md:min-h-[44px] max-md:min-w-[44px]"
                     >
                       Clear
                     </button>
@@ -834,9 +841,10 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
                   <div className="flex items-center gap-2">
                     <input
                       type="color"
+                      aria-label="Background fill colour for transparent images"
                       value={pngBgColor}
                       onChange={(e) => setPngBgColor(e.target.value)}
-                      className="w-8 h-8 rounded cursor-pointer border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 p-0.5"
+                      className="w-8 h-8 max-md:w-11 max-md:h-11 rounded cursor-pointer border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 p-0.5"
                     />
                     <span className="text-xs sm:text-sm font-mono font-semibold text-neutral-700 dark:text-neutral-300">{pngBgColor.toUpperCase()}</span>
                   </div>
@@ -854,7 +862,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
                       <button
                         key={opt.dpi}
                         onClick={() => setPdfDpi(opt.dpi)}
-                        className={`px-3 py-1.5 rounded-md font-bold min-h-[38px] ${
+                        className={`px-3 py-1.5 rounded-md font-bold min-h-[38px] max-md:min-h-[44px] ${
                           pdfDpi === opt.dpi
                             ? 'bg-neutral-900 text-white dark:bg-white dark:text-black'
                             : 'bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 border border-neutral-300 dark:border-neutral-800'
@@ -900,15 +908,16 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
                 <div className="flex items-center gap-2">
                   <button
                     onClick={handleDownloadZip}
-                    className="px-4 py-2 bg-red-600 hover:bg-red-500 text-white rounded-lg text-xs sm:text-sm font-bold transition-colors flex items-center gap-2 min-h-[42px] shadow-xs cursor-pointer"
+                    className="px-4 py-2 bg-red-600 hover:bg-red-500 text-white rounded-lg text-xs sm:text-sm font-bold transition-colors flex items-center gap-2 min-h-[42px] max-md:min-h-[44px] shadow-xs cursor-pointer"
                   >
                     <FileArchive className="w-4 h-4" />
                     <span>{t.tool.downloadZip}</span>
                   </button>
                   <button
                     onClick={handleClearAll}
-                    className="p-2 text-neutral-400 hover:text-red-500 transition-colors"
+                    className="p-2 text-neutral-400 hover:text-red-500 transition-colors max-md:min-h-[44px] max-md:min-w-[44px] flex items-center justify-center"
                     title="Clear queue"
+                    aria-label="Clear queue"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -959,7 +968,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
                         {item.status === 'done' && (
                           <button
                             onClick={() => handleDownloadSingle(item)}
-                            className="px-4 py-2 bg-neutral-900 dark:bg-white hover:bg-neutral-800 dark:hover:bg-neutral-200 text-white dark:text-black rounded-md text-xs sm:text-sm font-bold transition-colors flex items-center gap-1.5 min-h-[40px] shadow-2xs cursor-pointer"
+                            className="px-4 py-2 bg-neutral-900 dark:bg-white hover:bg-neutral-800 dark:hover:bg-neutral-200 text-white dark:text-black rounded-md text-xs sm:text-sm font-bold transition-colors flex items-center gap-1.5 min-h-[40px] max-md:min-h-[44px] shadow-2xs cursor-pointer"
                           >
                             <Download className="w-4 h-4 text-red-500" />
                             <span>{t.tool.downloadSingle}</span>
@@ -975,8 +984,9 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
 
                         <button
                           onClick={() => handleRemoveSingle(item.id)}
-                          className="p-2 text-neutral-400 hover:text-red-500 transition-colors min-h-[40px] min-w-[40px] flex items-center justify-center rounded"
+                          className="p-2 text-neutral-400 hover:text-red-500 transition-colors min-h-[40px] min-w-[40px] max-md:min-h-[44px] max-md:min-w-[44px] flex items-center justify-center rounded"
                           title="Remove"
+                          aria-label="Remove file"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -995,7 +1005,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
                             <button
                               type="button"
                               onClick={() => handleCopyOcrText(item)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 font-mono text-[11px] font-semibold hover:bg-neutral-200 dark:hover:bg-neutral-750 transition-colors cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 font-mono text-[11px] font-semibold hover:bg-neutral-200 dark:hover:bg-neutral-750 transition-colors cursor-pointer max-md:min-h-[44px]"
                             >
                               {copiedOcrId === item.id ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
                               <span>{copiedOcrId === item.id ? 'Copied!' : 'Copy Text'}</span>
@@ -1003,7 +1013,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
                             <button
                               type="button"
                               onClick={() => handleDownloadWordDocx(item)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-blue-600 hover:bg-blue-500 text-white font-mono text-[11px] font-semibold transition-colors cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-blue-600 hover:bg-blue-500 text-white font-mono text-[11px] font-semibold transition-colors cursor-pointer max-md:min-h-[44px]"
                             >
                               <FileCode className="w-3 h-3" />
                               <span>Export DOCX</span>

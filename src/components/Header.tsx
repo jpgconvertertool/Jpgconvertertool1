@@ -229,7 +229,6 @@ export const Header: React.FC<HeaderProps> = ({
                 {toolsMenuOpen && (
                   <div
                     className="absolute left-0 mt-2 w-[720px] rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#0c0c0e] shadow-2xl p-5 z-50 text-neutral-900 dark:text-neutral-100 animate-fadeIn"
-                    role="menu"
                   >
                     <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-neutral-100 dark:border-neutral-800">
                       <div className="flex items-center gap-2">
@@ -351,7 +350,7 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 type="button"
                 onClick={() => setLangMenuOpen(!langMenuOpen)}
-                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-800 border border-neutral-200 dark:border-neutral-800 text-xs font-medium text-neutral-700 dark:text-neutral-300 transition-colors min-h-[36px]"
+                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-800 border border-neutral-200 dark:border-neutral-800 text-xs font-medium text-neutral-700 dark:text-neutral-300 transition-colors min-h-[36px] max-lg:min-h-[44px]"
                 aria-label="Select display language"
                 aria-expanded={langMenuOpen}
               >
@@ -365,7 +364,6 @@ export const Header: React.FC<HeaderProps> = ({
               {langMenuOpen && (
                 <div
                   className="absolute right-0 mt-2 w-56 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#0c0c0e] shadow-xl py-1.5 z-50 text-xs max-h-80 overflow-y-auto animate-fadeIn"
-                  role="menu"
                 >
                   <div className="px-3 py-1 text-[10px] font-mono uppercase tracking-wider text-neutral-600 dark:text-neutral-300 border-b border-neutral-100 dark:border-neutral-800 mb-1">
                     Select Language ({languages.length})
@@ -379,7 +377,7 @@ export const Header: React.FC<HeaderProps> = ({
                         window.location.hash = `${l.code}/${currentFmt}`;
                         setCurrentLang(l.code);
                       }}
-                      className={`w-full flex items-center justify-between px-3 py-2 text-left hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors ${
+                      className={`w-full flex items-center justify-between px-3 py-2 text-left hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors min-h-[44px] lg:min-h-0 ${
                         currentLang === l.code
                           ? 'text-red-600 dark:text-red-400 font-semibold bg-red-50/50 dark:bg-red-950/20'
                           : 'text-neutral-700 dark:text-neutral-300'
@@ -404,7 +402,7 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={toggleTheme}
               aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
               title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-800 border border-neutral-200 dark:border-neutral-800 text-xs text-neutral-700 dark:text-neutral-300 transition-colors min-h-[36px] min-w-[36px] flex items-center justify-center focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-red-500"
+              className="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-800 border border-neutral-200 dark:border-neutral-800 text-xs text-neutral-700 dark:text-neutral-300 transition-colors min-h-[36px] min-w-[36px] max-lg:min-h-[44px] max-lg:min-w-[44px] flex items-center justify-center focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-red-500"
             >
               {theme === 'dark' ? (
                 <Sun className="w-4 h-4 text-amber-400" />
@@ -417,7 +415,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-lg bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-800 border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300 min-h-[36px] min-w-[36px] flex items-center justify-center focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-red-500"
+              className="lg:hidden p-2 rounded-lg bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-800 border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300 min-h-[44px] min-w-[44px] flex items-center justify-center focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-red-500"
               aria-label="Toggle navigation menu"
               aria-expanded={mobileMenuOpen}
             >
@@ -438,7 +436,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <div className="flex rounded-md p-0.5 bg-neutral-100 dark:bg-neutral-900 text-xs">
                   <button
                     onClick={() => setMobileActiveCategory('images')}
-                    className={`px-2 py-0.5 rounded text-[11px] font-medium transition-colors ${
+                    className={`px-2 py-0.5 rounded text-[11px] font-medium transition-colors min-h-[44px] flex items-center ${
                       mobileActiveCategory === 'images'
                         ? 'bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white shadow-2xs'
                         : 'text-neutral-600 dark:text-neutral-300'
@@ -448,7 +446,7 @@ export const Header: React.FC<HeaderProps> = ({
                   </button>
                   <button
                     onClick={() => setMobileActiveCategory('documents')}
-                    className={`px-2 py-0.5 rounded text-[11px] font-medium transition-colors ${
+                    className={`px-2 py-0.5 rounded text-[11px] font-medium transition-colors min-h-[44px] flex items-center ${
                       mobileActiveCategory === 'documents'
                         ? 'bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white shadow-2xs'
                         : 'text-neutral-600 dark:text-neutral-300'
@@ -458,7 +456,7 @@ export const Header: React.FC<HeaderProps> = ({
                   </button>
                   <button
                     onClick={() => setMobileActiveCategory('utilities')}
-                    className={`px-2 py-0.5 rounded text-[11px] font-medium transition-colors ${
+                    className={`px-2 py-0.5 rounded text-[11px] font-medium transition-colors min-h-[44px] flex items-center ${
                       mobileActiveCategory === 'utilities'
                         ? 'bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white shadow-2xs'
                         : 'text-neutral-600 dark:text-neutral-300'
@@ -482,7 +480,7 @@ export const Header: React.FC<HeaderProps> = ({
                     <button
                       key={tool.id}
                       onClick={() => handleSelectTool(tool.id)}
-                      className={`w-full text-left p-2 rounded-lg border transition-colors flex items-center justify-between min-h-[40px] ${
+                      className={`w-full text-left p-2 rounded-lg border transition-colors flex items-center justify-between min-h-[44px] ${
                         isSelected
                           ? 'border-red-500 bg-red-50/70 dark:bg-red-950/40 text-red-600 dark:text-red-400 font-semibold'
                           : 'border-neutral-200/60 dark:border-neutral-800/60 bg-neutral-50 dark:bg-neutral-900/40 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-850'
@@ -517,7 +515,7 @@ export const Header: React.FC<HeaderProps> = ({
                       window.location.hash = `${l.code}/${currentFmt}`;
                       setCurrentLang(l.code);
                     }}
-                    className={`py-1.5 px-2 rounded text-xs font-medium flex items-center justify-between gap-1 transition-colors ${
+                    className={`py-1.5 px-2 rounded text-xs font-medium flex items-center justify-between gap-1 transition-colors min-h-[44px] ${
                       currentLang === l.code
                         ? 'bg-red-600 text-white font-bold shadow-xs'
                         : 'bg-white dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-750'
@@ -542,7 +540,7 @@ export const Header: React.FC<HeaderProps> = ({
                     onNavigatePolicy && onNavigatePolicy('about');
                     setMobileMenuOpen(false);
                   }}
-                  className="py-2 px-1 rounded-md bg-neutral-100 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-800"
+                  className="py-2 px-1 rounded-md bg-neutral-100 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-800 min-h-[44px]"
                 >
                   About
                 </button>
@@ -551,7 +549,7 @@ export const Header: React.FC<HeaderProps> = ({
                     onNavigatePolicy && onNavigatePolicy('privacy');
                     setMobileMenuOpen(false);
                   }}
-                  className="py-2 px-1 rounded-md bg-neutral-100 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-800"
+                  className="py-2 px-1 rounded-md bg-neutral-100 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-800 min-h-[44px]"
                 >
                   Privacy
                 </button>
@@ -560,7 +558,7 @@ export const Header: React.FC<HeaderProps> = ({
                     onNavigatePolicy && onNavigatePolicy('terms');
                     setMobileMenuOpen(false);
                   }}
-                  className="py-2 px-1 rounded-md bg-neutral-100 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-800"
+                  className="py-2 px-1 rounded-md bg-neutral-100 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-800 min-h-[44px]"
                 >
                   Terms
                 </button>
@@ -569,7 +567,7 @@ export const Header: React.FC<HeaderProps> = ({
                     onNavigatePolicy && onNavigatePolicy('contact');
                     setMobileMenuOpen(false);
                   }}
-                  className="py-2 px-1 rounded-md bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/50"
+                  className="py-2 px-1 rounded-md bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/50 min-h-[44px]"
                 >
                   Contact
                 </button>

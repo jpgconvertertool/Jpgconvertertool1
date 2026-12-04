@@ -530,35 +530,38 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({
               <form onSubmit={handleContactSubmit} className="space-y-4 text-xs font-mono">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1">
-                    <label className="text-neutral-600 dark:text-neutral-400 block font-medium">Your Name</label>
+                    <label htmlFor="contact-name" className="text-neutral-600 dark:text-neutral-400 block font-medium">Your Name</label>
                     <input
+                      id="contact-name"
                       type="text"
                       required
                       placeholder="Jane Doe"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-3 py-2 rounded bg-neutral-50 dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-800 text-neutral-900 dark:text-white focus:outline-none focus:border-red-600 min-h-[38px]"
+                      className="w-full px-3 py-2 rounded bg-neutral-50 dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-800 text-neutral-900 dark:text-white focus:outline-none focus:border-red-600 min-h-[38px] max-md:min-h-[44px]"
                     />
                   </div>
                   <div className="space-y-1">
-                    <label className="text-neutral-600 dark:text-neutral-400 block font-medium">Your Email Address</label>
+                    <label htmlFor="contact-email" className="text-neutral-600 dark:text-neutral-400 block font-medium">Your Email Address</label>
                     <input
+                      id="contact-email"
                       type="email"
                       required
                       placeholder="jane@example.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-3 py-2 rounded bg-neutral-50 dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-800 text-neutral-900 dark:text-white focus:outline-none focus:border-red-600 min-h-[38px]"
+                      className="w-full px-3 py-2 rounded bg-neutral-50 dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-800 text-neutral-900 dark:text-white focus:outline-none focus:border-red-600 min-h-[38px] max-md:min-h-[44px]"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-neutral-600 dark:text-neutral-400 block font-medium">Subject / Category</label>
+                  <label htmlFor="contact-subject" className="text-neutral-600 dark:text-neutral-400 block font-medium">Subject / Category</label>
                   <select
+                    id="contact-subject"
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    className="w-full px-3 py-2 rounded bg-neutral-50 dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-800 text-neutral-900 dark:text-white focus:outline-none focus:border-red-600 min-h-[38px]"
+                    className="w-full px-3 py-2 rounded bg-neutral-50 dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-800 text-neutral-900 dark:text-white focus:outline-none focus:border-red-600 min-h-[38px] max-md:min-h-[44px]"
                   >
                     <option value="General Inquiry">General Inquiry</option>
                     <option value="Bug Report">Bug Report</option>
@@ -569,8 +572,9 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-neutral-600 dark:text-neutral-400 block font-medium">Message</label>
+                  <label htmlFor="contact-message" className="text-neutral-600 dark:text-neutral-400 block font-medium">Message</label>
                   <textarea
+                    id="contact-message"
                     required
                     rows={4}
                     placeholder="Describe your inquiry, request, or issue in detail..."
@@ -582,7 +586,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({
 
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-red-600 hover:bg-red-500 text-white rounded-md text-xs font-semibold shadow-xs transition-colors min-h-[40px]"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-red-600 hover:bg-red-500 text-white rounded-md text-xs font-semibold shadow-xs transition-colors min-h-[40px] max-md:min-h-[44px]"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>Submit Message to Support</span>

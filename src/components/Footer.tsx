@@ -209,7 +209,7 @@ export const Footer: React.FC<FooterProps> = ({
                   aria-haspopup="listbox"
                   aria-expanded={langMenuOpen}
                   aria-label="Select display language"
-                  className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-800 text-xs text-neutral-800 dark:text-neutral-200 hover:border-neutral-400 dark:hover:border-neutral-700 transition-colors shadow-2xs focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-red-500 cursor-pointer"
+                  className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-800 text-xs text-neutral-800 dark:text-neutral-200 hover:border-neutral-400 dark:hover:border-neutral-700 transition-colors shadow-2xs focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-red-500 cursor-pointer max-lg:min-h-[44px]"
                 >
                   <span className="flex items-center gap-2 truncate">
                     <span className="text-sm">{currentLangObj.flag}</span>
@@ -245,7 +245,7 @@ export const Footer: React.FC<FooterProps> = ({
                             window.location.hash = `${l.code}/${currentFmt}`;
                             onSelectLang && onSelectLang(l.code);
                           }}
-                          className={`w-full flex items-center justify-between px-3 py-2 text-left transition-colors cursor-pointer hover:bg-neutral-100 dark:hover:bg-neutral-800/80 ${
+                          className={`w-full flex items-center justify-between px-3 py-2 text-left transition-colors cursor-pointer hover:bg-neutral-100 dark:hover:bg-neutral-800/80 min-h-[44px] lg:min-h-0 ${
                             isSelected
                               ? 'text-red-600 dark:text-red-400 font-semibold bg-red-50/70 dark:bg-red-950/30'
                               : 'text-neutral-700 dark:text-neutral-300'
