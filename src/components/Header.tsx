@@ -290,6 +290,14 @@ export const Header: React.FC<HeaderProps> = ({
                         );
                       })}
                     </div>
+                    <div className="mt-4 pt-3.5 border-t border-neutral-100 dark:border-neutral-800">
+                      <a
+                        href="/png-converter/"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-neutral-700 dark:text-neutral-300 hover:text-red-600 dark:hover:text-red-400 transition-colors"
+                      >
+                        PNG Converter — all PNG conversions in one place
+                      </a>
+                    </div>
                   </div>
                 )}
               </div>
