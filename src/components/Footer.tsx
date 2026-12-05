@@ -125,6 +125,14 @@ export const Footer: React.FC<FooterProps> = ({
                   </a>
                 </li>
               ))}
+              <li>
+                <a
+                  href="/png-converter/"
+                  className="hover:text-red-600 dark:hover:text-white transition-colors text-left"
+                >
+                  PNG Converter
+                </a>
+              </li>
             </ul>
           </div>
 
