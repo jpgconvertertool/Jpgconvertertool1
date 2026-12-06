@@ -33,30 +33,32 @@ export const SemanticLandingContent: React.FC<SemanticLandingContentProps> = ({
   const howToSchema = {
     '@context': 'https://schema.org',
     '@type': 'HowTo',
-    name: 'How to Convert Any Image or Document to JPG Online',
+    name: 'How to Convert Any File to JPG in 3 Simple Steps',
     description:
       'Step-by-step instructions for converting images, documents, and iPhone photos into high-quality JPG files locally on your device.',
     totalTime: 'PT10S',
+    // Steps mirror the visible "How it works" cards below word-for-word
+    // (step name = card heading without its number, text = card description).
     step: [
       {
         '@type': 'HowToStep',
         position: 1,
-        name: 'Upload Your Files',
-        text: 'Drag and drop your images or documents into the upload zone, or click Select Files to Convert from your computer or phone.',
+        name: 'Add Your Images or Docs',
+        text: 'Drag and drop PNG, WebP, HEIC, TIFF, PDF, or RAW files into the converter workspace above, or tap browse to pick files from your device.',
         url: 'https://jpgconvertertool.com/#upload',
       },
       {
         '@type': 'HowToStep',
         position: 2,
-        name: 'Choose Compression and Size Settings',
-        text: 'Adjust the image quality slider, pick a target file size cap like under 50KB or 100KB, or select 600x600 px for passport requirements.',
+        name: 'Set Size Limits & Quality',
+        text: 'Choose your compression quality (default 85%), apply a target file size cap like < 50KB for exam forms, or set passport dimensions.',
         url: 'https://jpgconvertertool.com/#settings',
       },
       {
         '@type': 'HowToStep',
         position: 3,
-        name: 'Download Your Converted JPGs',
-        text: 'Click Download JPG to save individual images or Download All as ZIP to export the complete batch at once.',
+        name: 'Download Converted JPGs',
+        text: 'Download each JPG as it is ready, or download the whole batch at once as a ZIP file.',
         url: 'https://jpgconvertertool.com/#download',
       },
     ],
