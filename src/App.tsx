@@ -189,9 +189,14 @@ function AppContent() {
 
   // Primary WebApplication JSON-LD (dynamically reflects the active tool spoke)
   const currentSeo = getFormatSeoMetadata(activeFormat);
+  // Homepage/default view: the static JSON-LD in index.html already provides
+  // the Organization, WebSite and homepage WebApplication nodes, so the
+  // React-rendered schemas below must not emit them again on this view.
+  const isHomeView = currentSeo.canonicalUrl === 'https://jpgconvertertool.com/';
   const webAppSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
+    '@id': `${currentSeo.canonicalUrl}#webapplication`,
     name: 'JPGConverterTool',
     alternateName: 'Free Online JPG Converter & Image Converter Tool',
     url: currentSeo.canonicalUrl,
@@ -222,28 +227,14 @@ function AppContent() {
   };
 
   // Competitor-matched site graph (FreeConvert / Zamzar pattern, checked
-  // live 2026-12-05): Organization + WebSite + WebPage + BreadcrumbList.
+  // live 2026-12-05): WebPage + BreadcrumbList. The Organization and WebSite
+  // nodes live in the static JSON-LD in index.html (present on every view),
+  // so they are referenced by @id here instead of being emitted again.
   // No aggregateRating / Product block: we have no verified user ratings,
   // and Convertio's rating values are theirs, not ours.
   const siteGraphSchema = {
     '@context': 'https://schema.org',
     '@graph': [
-      {
-        '@type': 'Organization',
-        '@id': 'https://jpgconvertertool.com/#organization',
-        name: 'JPGConverterTool',
-        url: 'https://jpgconvertertool.com/',
-        logo: 'https://jpgconvertertool.com/favicon-512.png',
-      },
-      {
-        '@type': 'WebSite',
-        '@id': 'https://jpgconvertertool.com/#website',
-        name: 'JPGConverterTool',
-        alternateName: 'Free Online JPG Converter & Image Converter Tool',
-        url: 'https://jpgconvertertool.com/',
-        publisher: { '@id': 'https://jpgconvertertool.com/#organization' },
-        inLanguage: 'en',
-      },
       {
         '@type': 'WebPage',
         '@id': `${currentSeo.canonicalUrl}#webpage`,
@@ -253,9 +244,9 @@ function AppContent() {
         inLanguage: 'en',
         isPartOf: { '@id': 'https://jpgconvertertool.com/#website' },
         about: {
-          '@type': 'WebApplication',
-          name: 'JPGConverterTool',
-          url: currentSeo.canonicalUrl,
+          '@id': isHomeView
+            ? 'https://jpgconvertertool.com/#webapplication'
+            : `${currentSeo.canonicalUrl}#webapplication`,
         },
       },
       {
@@ -317,12 +308,16 @@ function AppContent() {
 
   return (
     <div className="min-h-screen flex flex-col bg-neutral-50 dark:bg-black text-neutral-900 dark:text-neutral-100 selection:bg-red-600 selection:text-white vercel-grid-bg transition-colors duration-150">
-      {/* WebApplication Structured Data */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppSchema) }}
-      />
-      {/* Site graph Structured Data: Organization + WebSite + WebPage + BreadcrumbList */}
+      {/* WebApplication Structured Data (tool views only; on the homepage the
+          static WebApplication in index.html covers it) */}
+      {!isHomeView && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppSchema) }}
+        />
+      )}
+      {/* Site graph Structured Data: WebPage + BreadcrumbList (Organization and
+          WebSite are in the static index.html schema) */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(siteGraphSchema) }}
