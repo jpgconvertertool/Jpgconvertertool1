@@ -68,6 +68,50 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+    <!-- Static site schema: Organization + WebSite + homepage WebApplication.
+         Present in raw HTML for crawlers that do not run JavaScript; App.tsx
+         does not re-emit these nodes, so each @type appears only once. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://jpgconvertertool.com/#organization",
+          "name": "JPGConverterTool",
+          "url": "https://jpgconvertertool.com/",
+          "logo": "https://jpgconvertertool.com/favicon-512.png"
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://jpgconvertertool.com/#website",
+          "name": "JPGConverterTool",
+          "alternateName": "Free Online JPG Converter & Image Converter Tool",
+          "url": "https://jpgconvertertool.com/",
+          "publisher": { "@id": "https://jpgconvertertool.com/#organization" },
+          "inLanguage": "en"
+        },
+        {
+          "@type": "WebApplication",
+          "@id": "https://jpgconvertertool.com/#webapplication",
+          "name": "JPG Converter Tool",
+          "alternateName": "Free Online JPG Converter & Image Converter Tool",
+          "url": "https://jpgconvertertool.com/",
+          "description": "Convert PNG, HEIC, WebP, PDF and more to JPG in your browser. Set an exact KB limit for exam, visa and passport photos. No uploads, no sign-up.",
+          "applicationCategory": "MultimediaApplication",
+          "operatingSystem": "All",
+          "browserRequirements": "Requires modern web browser with HTML5 Canvas / WASM support",
+          "isAccessibleForFree": true,
+          "inLanguage": "en",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        }
+      ]
+    }
+    </script>
   </head>
   <body class="bg-neutral-950 text-neutral-100 antialiased selection:bg-red-600 selection:text-white min-h-screen">
     <div id="root"></div>
