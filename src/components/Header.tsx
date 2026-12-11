@@ -297,6 +297,12 @@ export const Header: React.FC<HeaderProps> = ({
                       >
                         PNG Converter — all PNG conversions in one place
                       </a>
+                      <a
+                        href="/webp-converter/"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-neutral-700 dark:text-neutral-300 hover:text-red-600 dark:hover:text-red-400 transition-colors"
+                      >
+                        WebP Converter — all WebP conversions in one place
+                      </a>
                     </div>
                   </div>
                 )}

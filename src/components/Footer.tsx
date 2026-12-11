@@ -133,6 +133,38 @@ export const Footer: React.FC<FooterProps> = ({
                   PNG Converter
                 </a>
               </li>
+              <li>
+                <a
+                  href="/webp-converter/"
+                  className="hover:text-red-600 dark:hover:text-white transition-colors text-left"
+                >
+                  WebP Converter
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/webp-to-png/"
+                  className="hover:text-red-600 dark:hover:text-white transition-colors text-left"
+                >
+                  WebP to PNG
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/png-to-webp/"
+                  className="hover:text-red-600 dark:hover:text-white transition-colors text-left"
+                >
+                  PNG to WebP
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/jpg-to-webp/"
+                  className="hover:text-red-600 dark:hover:text-white transition-colors text-left"
+                >
+                  JPG to WebP
+                </a>
+              </li>
             </ul>
           </div>
 

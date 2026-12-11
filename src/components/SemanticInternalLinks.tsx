@@ -259,7 +259,7 @@ export const ALL_TOOL_PAGES: ToolLink[] = [
 const SIBLING_MAP: Record<string, string[]> = {
   universal: ['png-to-jpg', 'image-to-text', 'jpg-to-word', 'psd-to-jpg'],
   'png-to-jpg': ['webp-to-jpg', 'heic-to-jpg', 'psd-to-jpg', 'compress-jpg'],
-  'webp-to-jpg': ['avif-to-jpg', 'png-to-jpg', 'compress-jpg', 'universal'],
+  'webp-to-jpg': ['compress-webp', 'avif-to-jpg', 'png-to-jpg', 'universal'],
   'heic-to-jpg': ['avif-to-jpg', 'batch-jpg-converter', 'png-to-jpg', 'passport-photo-to-jpg'],
   'avif-to-jpg': ['webp-to-jpg', 'heic-to-jpg', 'png-to-jpg', 'universal'],
   'gif-to-jpg': ['png-to-jpg', 'webp-to-jpg', 'avif-to-jpg', 'universal'],
@@ -285,7 +285,7 @@ const SIBLING_MAP: Record<string, string[]> = {
   'png-to-pdf': ['png-to-jpg', 'heic-to-pdf', 'tiff-to-pdf', 'pdf-to-jpg'],
   'merge-jpg': ['batch-jpg-converter', 'compress-jpg', 'passport-photo-to-jpg', 'universal'],
   'html-to-jpg': ['word-to-jpg', 'pdf-to-jpg', 'svg-to-jpg', 'universal'],
-  'compress-webp': ['webp-to-jpg', 'compress-jpg', 'png-to-jpg', 'universal'],
+  'compress-webp': ['webp-to-jpg', 'png-to-jpg', 'compress-jpg', 'universal'],
 };
 
 export const SemanticInternalLinks: React.FC<SemanticInternalLinksProps> = ({
