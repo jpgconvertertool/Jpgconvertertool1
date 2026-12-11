@@ -45,6 +45,15 @@ JPGConverterTool is a privacy-first web application engineered to convert any im
 - AVIF to PNG: https://jpgconvertertool.com/avif-to-png/
 - WebP to GIF: https://jpgconvertertool.com/webp-to-gif/
 
+## Standalone WebP Converters & Hub
+
+- WebP Converter Hub: https://jpgconvertertool.com/webp-converter/ (convert images to WebP, JPG or PNG; what is a WebP file; links to all WebP tools)
+- WebP to JPG: https://jpgconvertertool.com/webp-to-jpg/ (bulk .webp to JPG/JPEG with quality slider)
+- PNG to WebP: https://jpgconvertertool.com/png-to-webp/ (transparency preserved)
+- JPG to WebP: https://jpgconvertertool.com/jpg-to-webp/ (JPG and JPEG photos to WebP)
+- WebP to PDF: https://jpgconvertertool.com/webp-to-pdf/ (A4 PDF per image)
+- WebP to ICO: https://jpgconvertertool.com/webp-to-ico/ (favicon ICO, 16-256px)
+
 ## Text Extraction (OCR)
 
 - Image to Text: https://jpgconvertertool.com/image-to-text
