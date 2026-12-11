@@ -344,6 +344,15 @@
     .options-note { font-size:13px; color:#475569; margin:0; flex-basis:100%; }
     .cluster-list { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr; gap:10px; }
     @media (min-width:640px){ .cluster-list{ grid-template-columns:repeat(2,1fr);} }
+    .header-inner { padding-left:16px; padding-right:16px; }
+    @media (max-width:639px){
+      .header-inner { gap:8px; }
+      .main-nav { flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; padding-bottom:2px; max-width:100%; }
+      .main-nav::-webkit-scrollbar { display:none; }
+      .main-nav a { min-height:44px; padding:10px 12px; white-space:nowrap; }
+      .compare-table { display:block; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+      select { min-height:44px; }
+    }
   </style>
   <meta name="google-adsense-account" content="ca-pub-5172676774365667">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5172676774365667" crossorigin="anonymous"></script>
@@ -661,6 +670,8 @@
       render();
     }
     busy=false; render();
+    var firstDone=fileList.querySelector('.file-item');
+    if(firstDone) firstDone.scrollIntoView({behavior:'smooth',block:'center'});
   });
   downloadAllBtn.addEventListener('click',async function(){
     var done=items.filter(function(i){return i.status==='done';});
