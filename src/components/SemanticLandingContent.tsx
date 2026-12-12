@@ -237,10 +237,10 @@ export const SemanticLandingContent: React.FC<SemanticLandingContentProps> = ({
                       <span className="text-neutral-400 font-mono">No (Solid fill)</span>
                     )}
                   </td>
-                  <td className="py-3.5 px-4 text-neutral-600 dark:text-neutral-400 min-w-[200px] hidden md:table-cell">
+                  <td className="py-3.5 px-4 text-neutral-600 dark:text-neutral-400 min-w-[140px] hidden md:table-cell">
                     {row.idealFor}
                   </td>
-                  <td className="py-3.5 px-4 text-neutral-600 dark:text-neutral-400 min-w-[200px] hidden lg:table-cell">
+                  <td className="py-3.5 px-4 text-neutral-600 dark:text-neutral-400 min-w-[140px] hidden lg:table-cell">
                     {row.compatibility}
                   </td>
                   <td className="py-3.5 px-4 font-mono font-semibold text-neutral-900 dark:text-white whitespace-nowrap">
@@ -321,7 +321,7 @@ export const SemanticLandingContent: React.FC<SemanticLandingContentProps> = ({
               </div>
 
               <div className="pt-3 border-t border-neutral-100 dark:border-neutral-800/80 flex items-center justify-between gap-2 text-xs">
-                <span className="font-mono text-neutral-500 truncate">
+                <span className="font-mono text-neutral-500 break-words">
                   Preset: {guide.recommendedSetting}
                 </span>
                 <button

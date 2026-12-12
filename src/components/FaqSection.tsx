@@ -180,9 +180,9 @@ export const FaqSection: React.FC = () => {
               <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-850">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-neutral-600 dark:text-neutral-400 font-mono">
                   {card.highlights.map((h, idx) => (
-                    <div key={idx} className="flex items-center gap-1.5 truncate">
+                    <div key={idx} className="flex items-center gap-1.5">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                      <span className="truncate">{h}</span>
+                      <span>{h}</span>
                     </div>
                   ))}
                 </div>

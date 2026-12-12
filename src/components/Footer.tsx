@@ -85,7 +85,7 @@ export const Footer: React.FC<FooterProps> = ({
               <span className="text-[10px] font-mono uppercase text-neutral-400 block tracking-wider">Official Support</span>
               <a
                 href={`mailto:${supportEmail}`}
-                className="inline-flex items-center gap-1.5 text-xs text-neutral-900 dark:text-neutral-200 hover:text-red-600 dark:hover:text-red-400 font-mono font-medium transition-colors"
+                className="inline-flex items-center gap-1.5 text-[11px] break-all text-neutral-900 dark:text-neutral-200 hover:text-red-600 dark:hover:text-red-400 font-mono font-medium transition-colors"
               >
                 <Mail className="w-3.5 h-3.5 text-red-500" />
                 <span>{supportEmail}</span>
