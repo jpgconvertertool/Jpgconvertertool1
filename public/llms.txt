@@ -61,7 +61,8 @@ JPGConverterTool is a privacy-first web application engineered to convert any im
 
 ## Trust, Methodology & Policies
 
-- About Us: https://jpgconvertertool.com/about
+- About Us: https://jpgconvertertool.com/about/ (founder Abhimanyu Kumar, founded 2018, New York, USA)
+- Methodology: https://jpgconvertertool.com/methodology/ (conversion process, sRGB handling, JPEG quality benchmarks, zero-upload verification)
 - Privacy Policy: https://jpgconvertertool.com/privacy
 - Terms of Service: https://jpgconvertertool.com/terms
 - Cookie Policy: https://jpgconvertertool.com/cookies
