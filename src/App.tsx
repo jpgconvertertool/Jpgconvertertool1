@@ -13,6 +13,7 @@ import { PolicyPages, PolicyPageType } from './components/PolicyPages.tsx';
 import { SemanticLandingContent } from './components/SemanticLandingContent.tsx';
 import { TRANSLATIONS } from './data/translations.ts';
 import { getFormatSeoMetadata, FORMAT_SEO_MAP } from './data/formatSeoDetails.ts';
+import { localizedToolHeading, localizedToolSubtitle, patternUi } from './data/uiTranslations.ts';
 
 function AppContent() {
   const [activeFormat, setActiveFormat] = useState<string>('universal');
@@ -138,6 +139,9 @@ function AppContent() {
         if (resolvedLang !== 'en' && targetFormat === 'universal') {
           pageTitle = `${activeLangData.hero.title} | JPGConverterTool`;
           pageDesc = activeLangData.hero.subtitle;
+        } else if (resolvedLang !== 'en') {
+          pageTitle = `${localizedToolHeading(resolvedLang, targetFormat, seo.h1)} | JPGConverterTool`;
+          pageDesc = localizedToolSubtitle(resolvedLang, targetFormat, seo.subtitle);
         } else {
           pageTitle = seo.title;
           pageDesc = seo.description;
@@ -200,12 +204,12 @@ function AppContent() {
     name: 'JPGConverterTool',
     alternateName: 'Free Online JPG Converter & Image Converter Tool',
     url: currentSeo.canonicalUrl,
-    description: currentSeo.description,
+    description: currentLang === 'en' ? currentSeo.description : localizedToolSubtitle(currentLang, activeFormat, currentSeo.subtitle),
     applicationCategory: 'MultimediaApplication',
     operatingSystem: 'All',
     browserRequirements: 'Requires modern web browser with HTML5 Canvas / WASM support',
     isAccessibleForFree: true,
-    inLanguage: 'en',
+    inLanguage: currentLang,
     offers: {
       '@type': 'Offer',
       price: '0',
@@ -238,10 +242,10 @@ function AppContent() {
       {
         '@type': 'WebPage',
         '@id': `${currentSeo.canonicalUrl}#webpage`,
-        name: currentSeo.h1,
+        name: currentLang === 'en' ? currentSeo.h1 : localizedToolHeading(currentLang, activeFormat, currentSeo.h1),
         url: currentSeo.canonicalUrl,
-        description: currentSeo.description,
-        inLanguage: 'en',
+        description: currentLang === 'en' ? currentSeo.description : localizedToolSubtitle(currentLang, activeFormat, currentSeo.subtitle),
+        inLanguage: currentLang,
         isPartOf: { '@id': 'https://jpgconvertertool.com/#website' },
         about: {
           '@id': isHomeView
@@ -257,7 +261,7 @@ function AppContent() {
                 {
                   '@type': 'ListItem',
                   position: 1,
-                  name: 'Home',
+                  name: currentLang === 'en' ? 'Home' : patternUi(currentLang)('home'),
                   item: 'https://jpgconvertertool.com/',
                 },
               ]
@@ -265,13 +269,13 @@ function AppContent() {
                 {
                   '@type': 'ListItem',
                   position: 1,
-                  name: 'Home',
+                  name: currentLang === 'en' ? 'Home' : patternUi(currentLang)('home'),
                   item: 'https://jpgconvertertool.com/',
                 },
                 {
                   '@type': 'ListItem',
                   position: 2,
-                  name: currentSeo.h1,
+                  name: currentLang === 'en' ? currentSeo.h1 : localizedToolHeading(currentLang, activeFormat, currentSeo.h1),
                   item: currentSeo.canonicalUrl,
                 },
               ],
@@ -336,6 +340,7 @@ function AppContent() {
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8 sm:space-y-12">
         {activePolicyPage ? (
           <PolicyPages
+            currentLang={currentLang}
             page={activePolicyPage}
             onNavigateHome={handleNavigateHome}
             onNavigatePage={handleNavigatePolicy}
@@ -351,7 +356,7 @@ function AppContent() {
               currentLang={currentLang}
               onSelectFormat={handleSelectFormat}
             />
-            <FaqSection />
+            <FaqSection currentLang={currentLang} />
           </>
         )}
       </main>
