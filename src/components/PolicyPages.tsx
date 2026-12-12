@@ -101,6 +101,9 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({
             <p className="text-sm text-teal-700 dark:text-teal-300 font-medium">
               Built for zero-upload privacy, Core Web Vitals speed, and professional image conversion.
             </p>
+            <p className="text-sm text-neutral-600 dark:text-neutral-400">
+              Founded in <strong>2018</strong> in <strong>New York, USA</strong>. Last reviewed and updated: December 12, 2026.
+            </p>
           </header>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
@@ -196,6 +199,39 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({
                 </li>
               ))}
             </ul>
+
+          <section className="space-y-3 pt-2">
+            <h2 className="text-lg font-bold text-neutral-900 dark:text-white">How We Test &amp; Verify Output</h2>
+            <p className="text-sm text-neutral-700 dark:text-neutral-300">
+              Every converter is tested against real files before release and after engine changes: sRGB color profile preservation, JPEG quality benchmarks at 70/80/90/92%, format coverage across JPG, PNG, WebP, HEIC, AVIF, GIF, TIFF, PSD, BMP, SVG and PDF in current Chrome, Edge, Firefox and Safari, transparency handling (alpha preserved for PNG/WebP, flattened onto white for JPG/PDF), and the zero-upload Network tab check re-run on every release. Full details in{' '}
+              <a href="https://jpgconvertertool.com/methodology/" className="text-red-600 dark:text-red-400 font-semibold hover:underline">our conversion methodology</a>.
+            </p>
+          </section>
+
+          <section className="space-y-3 pt-2">
+            <h2 className="text-lg font-bold text-neutral-900 dark:text-white">Free Forever — Our Business Model</h2>
+            <p className="text-sm text-neutral-700 dark:text-neutral-300">
+              JPGConverterTool is free to use with no subscriptions, no watermarks, no 2-file limits, no server storage and no forced registration. Because conversion runs on your device, our running costs stay low; the site is supported by unobtrusive advertising, which never gets access to your files.
+            </p>
+          </section>
+
+          <section className="space-y-3 pt-2">
+            <h2 className="text-lg font-bold text-neutral-900 dark:text-white">Release History</h2>
+            <ul className="space-y-2 text-sm text-neutral-700 dark:text-neutral-300">
+              {[
+                ['2018', 'JPGConverterTool founded in New York, USA.'],
+                ['2026', 'HEIC and AVIF decoding added for iPhone and modern web photos.'],
+                ['2026', 'PDF-to-PNG rendering at 150/300 DPI and animated WebP-to-GIF conversion.'],
+                ['December 2026', 'WebP pillar launched — WebP Converter hub plus WebP to JPG, PNG to WebP, JPG to WebP, WebP to PDF and WebP to ICO.'],
+                ['December 2026', 'Standalone About and Methodology pages with founder profile and privacy verification steps.'],
+              ].map(([when, what]) => (
+                <li key={when + what} className="flex gap-2">
+                  <CheckCircle className="w-4 h-4 mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                  <span><strong className="text-neutral-900 dark:text-white">{when}:</strong> {what}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
             <p className="text-sm pt-1">
               <a href="https://jpgconvertertool.com/about/" className="text-red-600 dark:text-red-400 font-semibold hover:underline">Full About &amp; Testing Page →</a>
             </p>
