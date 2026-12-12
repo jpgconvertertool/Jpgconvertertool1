@@ -23,6 +23,7 @@ import {
   Scissors
 } from 'lucide-react';
 import { TRANSLATIONS } from '../data/translations.ts';
+import { useUi, localizedToolLabel } from '../data/uiTranslations.ts';
 import { useTheme } from '../context/ThemeContext.tsx';
 import { PolicyPageType } from './PolicyPages.tsx';
 
@@ -64,6 +65,7 @@ export const Header: React.FC<HeaderProps> = ({
   const langMenuRef = useRef<HTMLDivElement>(null);
 
   const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+  const u = useUi(currentLang);
 
   // Close popovers on click outside or Escape key
   useEffect(() => {
@@ -119,41 +121,41 @@ export const Header: React.FC<HeaderProps> = ({
 
   const toolCategories: ToolCategory[] = [
     {
-      title: 'Image to JPG',
+      title: u('catImageToJpg'),
       icon: ImageIcon,
       tools: [
-        { id: 'universal', label: 'Universal (Any to JPG)', desc: 'Convert PNG, WebP, BMP, GIF, AVIF' },
-        { id: 'png-to-jpg', label: 'PNG to JPG', badge: 'Popular', desc: 'Transparent photo to clean JPG' },
-        { id: 'jpeg-to-jpg', label: 'JPEG to JPG', badge: 'Target KB', desc: 'Under 30KB, 50KB or 100KB' },
-        { id: 'heic-to-jpg', label: 'HEIC to JPG', desc: 'Apple iPhone live photos to JPG' },
-        { id: 'webp-to-jpg', label: 'WebP to JPG', desc: 'Modern Google WebP images to JPG' },
-        { id: 'tiff-to-jpg', label: 'TIFF to JPG', desc: 'High-res scans and photography' },
-        { id: 'psd-to-jpg', label: 'PSD to JPG', desc: 'Adobe Photoshop layers to JPG' },
-        { id: 'gif-to-jpg', label: 'GIF to JPG', desc: 'Animated GIF to still JPG' },
+        { id: 'universal', label: 'Universal (Any to JPG)', desc: u('desc_universal') },
+        { id: 'png-to-jpg', label: 'PNG to JPG', badge: 'Popular', desc: u('desc_png-to-jpg') },
+        { id: 'jpeg-to-jpg', label: 'JPEG to JPG', badge: 'Target KB', desc: u('desc_jpeg-to-jpg') },
+        { id: 'heic-to-jpg', label: 'HEIC to JPG', desc: u('desc_heic-to-jpg') },
+        { id: 'webp-to-jpg', label: 'WebP to JPG', desc: u('desc_webp-to-jpg') },
+        { id: 'tiff-to-jpg', label: 'TIFF to JPG', desc: u('desc_tiff-to-jpg') },
+        { id: 'psd-to-jpg', label: 'PSD to JPG', desc: u('desc_psd-to-jpg') },
+        { id: 'gif-to-jpg', label: 'GIF to JPG', desc: u('desc_gif-to-jpg') },
       ],
     },
     {
-      title: 'Documents & PDF',
+      title: u('catDocumentsPdf'),
       icon: FileText,
       tools: [
-        { id: 'pdf-to-jpg', label: 'PDF to JPG', badge: 'Popular', desc: 'Extract high-res document pages' },
-        { id: 'tiff-to-pdf', label: 'TIFF to PDF', desc: 'Multi-page scanner TIFF to PDF' },
-        { id: 'png-to-pdf', label: 'PNG to PDF', desc: 'Combine PNG images into a PDF' },
-        { id: 'heic-to-pdf', label: 'HEIC to PDF', desc: 'Turn iPhone photos into documents' },
-        { id: 'word-to-jpg', label: 'Word to JPG', desc: 'Convert DOCX documents to JPG' },
-        { id: 'jpg-to-word', label: 'JPG to Word OCR', desc: 'Extract printed text to editable Word' },
-        { id: 'html-to-jpg', label: 'HTML to JPG', desc: 'Render web HTML into crisp JPG' },
+        { id: 'pdf-to-jpg', label: 'PDF to JPG', badge: 'Popular', desc: u('desc_pdf-to-jpg') },
+        { id: 'tiff-to-pdf', label: 'TIFF to PDF', desc: u('desc_tiff-to-pdf') },
+        { id: 'png-to-pdf', label: 'PNG to PDF', desc: u('desc_png-to-pdf') },
+        { id: 'heic-to-pdf', label: 'HEIC to PDF', desc: u('desc_heic-to-pdf') },
+        { id: 'word-to-jpg', label: 'Word to JPG', desc: u('desc_word-to-jpg') },
+        { id: 'jpg-to-word', label: 'JPG to Word OCR', desc: u('desc_jpg-to-word') },
+        { id: 'html-to-jpg', label: 'HTML to JPG', desc: u('desc_html-to-jpg') },
       ],
     },
     {
-      title: 'Compress & Tools',
+      title: u('catCompressTools'),
       icon: SlidersHorizontal,
       tools: [
-        { id: 'compress-jpg', label: 'Compress JPG', badge: 'Fast', desc: 'Reduce file size with zero quality loss' },
-        { id: 'compress-webp', label: 'Compress WebP', desc: 'Optimize WebP file sizes' },
-        { id: 'passport-photo-to-jpg', label: 'Passport Resizer', badge: 'Official', desc: 'Exact 2x2 inch & official portal size' },
-        { id: 'merge-jpg', label: 'Merge Multiple JPGs', desc: 'Combine multiple images side-by-side' },
-        { id: 'video-to-jpg', label: 'Video to JPG', desc: 'Extract frame captures from video' },
+        { id: 'compress-jpg', label: 'Compress JPG', badge: 'Fast', desc: u('desc_compress-jpg') },
+        { id: 'compress-webp', label: 'Compress WebP', desc: u('desc_compress-webp') },
+        { id: 'passport-photo-to-jpg', label: 'Passport Resizer', badge: 'Official', desc: u('desc_passport') },
+        { id: 'merge-jpg', label: 'Merge Multiple JPGs', desc: u('desc_merge-jpg') },
+        { id: 'video-to-jpg', label: 'Video to JPG', desc: u('desc_video-to-jpg') },
       ],
     },
   ];
@@ -162,8 +164,8 @@ export const Header: React.FC<HeaderProps> = ({
   const quickLinks = [
     { id: 'png-to-jpg', label: 'PNG to JPG' },
     { id: 'pdf-to-jpg', label: 'PDF to JPG' },
-    { id: 'compress-jpg', label: 'Compress' },
-    { id: 'passport-photo-to-jpg', label: 'Passport Photo' },
+    { id: 'compress-jpg', label: u('compress') },
+    { id: 'passport-photo-to-jpg', label: u('passportPhoto') },
   ];
 
   const handleSelectTool = (id: string) => {
@@ -233,14 +235,14 @@ export const Header: React.FC<HeaderProps> = ({
                     <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-neutral-100 dark:border-neutral-800">
                       <div className="flex items-center gap-2">
                         <span className="font-semibold text-sm text-neutral-900 dark:text-white">
-                          Select Conversion Tool
+                          {u('selectTool')}
                         </span>
                         <span className="text-xs text-neutral-600 dark:text-neutral-300">
-                          (100% In-browser · Zero file uploads)
+                          {u('inBrowserZeroUploads')}
                         </span>
                       </div>
                       <span className="text-xs font-mono text-neutral-500">
-                        19 client-side tools
+                        {u('clientTools', { n: 19 })}
                       </span>
                     </div>
 
@@ -269,10 +271,10 @@ export const Header: React.FC<HeaderProps> = ({
                                   >
                                     <div className="min-w-0">
                                       <div className="text-xs font-medium flex items-center gap-1.5 truncate">
-                                        <span>{tool.label}</span>
+                                        <span>{localizedToolLabel(currentLang, tool.id, tool.label)}</span>
                                         {tool.badge && (
                                           <span className="px-1 py-0.2 rounded text-[9px] font-mono uppercase bg-neutral-200 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300">
-                                            {tool.badge}
+                                            {tool.badge === 'Popular' ? u('badgePopular') : tool.badge === 'Fast' ? u('badgeFast') : tool.badge === 'Official' ? u('badgeOfficial') : tool.badge === 'Target KB' ? u('badgeTargetKb') : tool.badge}
                                           </span>
                                         )}
                                       </div>
@@ -296,13 +298,13 @@ export const Header: React.FC<HeaderProps> = ({
                         href="/png-converter/"
                         className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-neutral-700 dark:text-neutral-300 hover:text-red-600 dark:hover:text-red-400 transition-colors"
                       >
-                        PNG Converter — all PNG conversions in one place
+                        {u('pngConverterAll')}
                       </a>
                       <a
                         href="/webp-converter/"
                         className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-neutral-700 dark:text-neutral-300 hover:text-red-600 dark:hover:text-red-400 transition-colors"
                       >
-                        WebP Converter — all WebP conversions in one place
+                        {u('webpConverterAll')}
                       </a>
                     </div>
                   </div>
@@ -323,7 +325,7 @@ export const Header: React.FC<HeaderProps> = ({
                         : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-850'
                     }`}
                   >
-                    {link.label}
+                    {localizedToolLabel(currentLang, link.id, link.label)}
                   </a>
                 );
               })}
@@ -344,13 +346,13 @@ export const Header: React.FC<HeaderProps> = ({
                 href="/about/"
                 className="px-2 py-1.5 rounded hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-850 transition-colors"
               >
-                About
+                {u('about')}
               </a>
               <a
                 href="/methodology/"
                 className="px-2 py-1.5 rounded hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-850 transition-colors"
               >
-                Methodology
+                {u('methodology')}
               </a>
               <a
                 href="/contact/"
@@ -358,7 +360,7 @@ export const Header: React.FC<HeaderProps> = ({
                 className="px-2 py-1.5 rounded text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors flex items-center gap-1"
               >
                 <Mail className="w-3 h-3" />
-                <span>Contact</span>
+                <span>{u('contact')}</span>
               </a>
             </div>
 
@@ -368,7 +370,7 @@ export const Header: React.FC<HeaderProps> = ({
                 type="button"
                 onClick={() => setLangMenuOpen(!langMenuOpen)}
                 className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-800 border border-neutral-200 dark:border-neutral-800 text-xs font-medium text-neutral-700 dark:text-neutral-300 transition-colors min-h-[36px] max-lg:min-h-[44px]"
-                aria-label="Select display language"
+                aria-label={u('selectDisplayLanguage')}
                 aria-expanded={langMenuOpen}
               >
                 <Globe className="w-3.5 h-3.5 text-neutral-500" />
@@ -383,7 +385,7 @@ export const Header: React.FC<HeaderProps> = ({
                   className="absolute right-0 mt-2 w-56 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#0c0c0e] shadow-xl py-1.5 z-50 text-xs max-h-80 overflow-y-auto animate-fadeIn"
                 >
                   <div className="px-3 py-1 text-[10px] font-mono uppercase tracking-wider text-neutral-600 dark:text-neutral-300 border-b border-neutral-100 dark:border-neutral-800 mb-1">
-                    Select Language ({languages.length})
+                    {u('selectLanguage')} ({languages.length})
                   </div>
                   {languages.map((l) => (
                     <button
@@ -417,8 +419,8 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={toggleTheme}
-              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              aria-label={theme === 'dark' ? u('switchLight') : u('switchDark')}
+              title={theme === 'dark' ? u('switchLight') : u('switchDark')}
               className="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-800 border border-neutral-200 dark:border-neutral-800 text-xs text-neutral-700 dark:text-neutral-300 transition-colors min-h-[36px] min-w-[36px] max-lg:min-h-[44px] max-lg:min-w-[44px] flex items-center justify-center focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-red-500"
             >
               {theme === 'dark' ? (
@@ -433,7 +435,7 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="lg:hidden p-2 rounded-lg bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-800 border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300 min-h-[44px] min-w-[44px] flex items-center justify-center focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-red-500"
-              aria-label="Toggle navigation menu"
+              aria-label={u('toggleNav')}
               aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -448,7 +450,7 @@ export const Header: React.FC<HeaderProps> = ({
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-600 dark:text-neutral-300">
-                  All Tools Catalog
+                  {u('allToolsCatalog')}
                 </span>
                 <div className="flex rounded-md p-0.5 bg-neutral-100 dark:bg-neutral-900 text-xs">
                   <button
@@ -459,7 +461,7 @@ export const Header: React.FC<HeaderProps> = ({
                         : 'text-neutral-600 dark:text-neutral-300'
                     }`}
                   >
-                    Images
+                    {u('images')}
                   </button>
                   <button
                     onClick={() => setMobileActiveCategory('documents')}
@@ -469,7 +471,7 @@ export const Header: React.FC<HeaderProps> = ({
                         : 'text-neutral-600 dark:text-neutral-300'
                     }`}
                   >
-                    Documents
+                    {u('documents')}
                   </button>
                   <button
                     onClick={() => setMobileActiveCategory('utilities')}
@@ -479,7 +481,7 @@ export const Header: React.FC<HeaderProps> = ({
                         : 'text-neutral-600 dark:text-neutral-300'
                     }`}
                   >
-                    Utilities
+                    {u('utilities')}
                   </button>
                 </div>
               </div>
@@ -504,7 +506,7 @@ export const Header: React.FC<HeaderProps> = ({
                       }`}
                     >
                       <div className="truncate">
-                        <div className="text-xs font-medium truncate">{tool.label}</div>
+                        <div className="text-xs font-medium truncate">{localizedToolLabel(currentLang, tool.id, tool.label)}</div>
                         <div className="text-[10px] text-neutral-600 dark:text-neutral-300 truncate">{tool.desc}</div>
                       </div>
                       {isSelected && (
@@ -520,7 +522,7 @@ export const Header: React.FC<HeaderProps> = ({
             <div className="pt-2 border-t border-neutral-100 dark:border-neutral-800">
               <div className="flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-neutral-500 mb-2 px-1">
                 <Globe className="w-3.5 h-3.5 text-neutral-400" />
-                <span>Language ({languages.length})</span>
+                <span>{u('language')} ({languages.length})</span>
               </div>
               <div className="grid grid-cols-3 sm:grid-cols-4 gap-1 max-h-44 overflow-y-auto p-1 bg-neutral-100/60 dark:bg-neutral-900/60 rounded-lg">
                 {languages.map((l) => (
@@ -549,7 +551,7 @@ export const Header: React.FC<HeaderProps> = ({
             <div className="pt-3 border-t border-neutral-100 dark:border-neutral-800 space-y-2">
               <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 text-xs font-medium px-1">
                 <ShieldCheck className="w-3.5 h-3.5" />
-                <span>Zero File Uploads: Processed 100% on your device</span>
+                <span>{u('zeroUploadsDevice')}</span>
               </div>
               <div className="grid grid-cols-4 gap-1.5 text-xs text-center font-medium">
                 <button
@@ -559,7 +561,7 @@ export const Header: React.FC<HeaderProps> = ({
                   }}
                   className="py-2 px-1 rounded-md bg-neutral-100 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-800 min-h-[44px]"
                 >
-                  About
+                  {u('about')}
                 </button>
                 <button
                   onClick={() => {
@@ -568,7 +570,7 @@ export const Header: React.FC<HeaderProps> = ({
                   }}
                   className="py-2 px-1 rounded-md bg-neutral-100 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-800 min-h-[44px]"
                 >
-                  Privacy
+                  {u('privacy')}
                 </button>
                 <button
                   onClick={() => {
@@ -577,7 +579,7 @@ export const Header: React.FC<HeaderProps> = ({
                   }}
                   className="py-2 px-1 rounded-md bg-neutral-100 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-800 min-h-[44px]"
                 >
-                  Terms
+                  {u('terms')}
                 </button>
                 <button
                   onClick={() => {
@@ -586,7 +588,7 @@ export const Header: React.FC<HeaderProps> = ({
                   }}
                   className="py-2 px-1 rounded-md bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/50 min-h-[44px]"
                 >
-                  Contact
+                  {u('contact')}
                 </button>
               </div>
             </div>

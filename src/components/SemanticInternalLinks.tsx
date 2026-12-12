@@ -1,7 +1,9 @@
 import React from 'react';
+import { useUi, localizedToolLabel, localizedToolHeading, localizedToolSubtitle } from '../data/uiTranslations.ts';
 import { ArrowRight, ChevronRight, Layers, FileText, Image, SlidersHorizontal, Sparkles } from 'lucide-react';
 
 interface SemanticInternalLinksProps {
+  currentLang?: string;
   activeFormat: string;
   onSelectFormat: (formatId: string) => void;
 }
@@ -289,9 +291,11 @@ const SIBLING_MAP: Record<string, string[]> = {
 };
 
 export const SemanticInternalLinks: React.FC<SemanticInternalLinksProps> = ({
+  currentLang = 'en',
   activeFormat,
   onSelectFormat,
 }) => {
+  const u = useUi(currentLang);
   const toolHref = (id: string) => (id === 'universal' ? '/' : id === 'webp-to-jpg' || id === 'webp-to-png' ? `/${id}/` : `/${id}`);
   const handleSelect = (e: React.MouseEvent, id: string) => {
     e.preventDefault();
@@ -305,7 +309,7 @@ export const SemanticInternalLinks: React.FC<SemanticInternalLinksProps> = ({
     .filter(Boolean) as ToolLink[];
 
   return (
-    <section aria-label="Related Conversion Tools" className="mt-12 space-y-8 pt-8 border-t border-neutral-200 dark:border-neutral-800">
+    <section aria-label={u('relatedTools')} className="mt-12 space-y-8 pt-8 border-t border-neutral-200 dark:border-neutral-800">
       {/* Semantic Breadcrumbs for Navigation & Crawlers */}
       <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-neutral-500 font-mono">
         <a
@@ -313,13 +317,13 @@ export const SemanticInternalLinks: React.FC<SemanticInternalLinksProps> = ({
           onClick={(e) => handleSelect(e, 'universal')}
           className="hover:text-red-600 dark:hover:text-white transition-colors"
         >
-          Home
+          {u('home')}
         </a>
         <ChevronRight className="w-3.5 h-3.5 text-neutral-400" />
-        <span className="text-neutral-400">Converters</span>
+        <span className="text-neutral-400">{u('converters')}</span>
         <ChevronRight className="w-3.5 h-3.5 text-neutral-400" />
         <span className="text-neutral-900 dark:text-white font-medium">
-          {currentTool.title}
+          {localizedToolLabel(currentLang, currentTool.id, currentTool.title)}
         </span>
       </nav>
 
@@ -329,11 +333,11 @@ export const SemanticInternalLinks: React.FC<SemanticInternalLinksProps> = ({
           <div className="flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-red-500" />
             <h3 className="text-sm font-bold text-neutral-900 dark:text-white tracking-tight">
-              Related Conversion Tools
+              {u('relatedTools')}
             </h3>
           </div>
           <span className="text-xs text-neutral-500 font-mono">
-            {siblingTools.length} quick options
+            {u('quickOptions', { n: siblingTools.length })}
           </span>
         </div>
 
@@ -347,16 +351,16 @@ export const SemanticInternalLinks: React.FC<SemanticInternalLinksProps> = ({
             >
               <div>
                 <span className="text-xs font-semibold text-neutral-900 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors flex items-center justify-between">
-                  <span>{tool.title}</span>
+                  <span>{localizedToolLabel(currentLang, tool.id, tool.title)}</span>
                   <ArrowRight className="w-3 h-3 text-neutral-400 group-hover:text-red-500 group-hover:translate-x-0.5 transition-all shrink-0 ml-1" />
                 </span>
                 <p className="mt-1 text-[11px] text-neutral-500 dark:text-neutral-400 line-clamp-2 leading-relaxed">
-                  {tool.anchorText}
+                  {localizedToolHeading(currentLang, tool.id, tool.anchorText)}
                 </p>
               </div>
               <div className="mt-3 pt-2 border-t border-neutral-100 dark:border-neutral-900 text-[10px] font-mono text-neutral-400 flex items-center justify-between">
-                <span>{tool.intent}</span>
-                <span className="text-red-500 font-semibold">Open →</span>
+                <span>{currentLang === 'en' ? tool.intent : u(tool.category === 'images' ? 'imageFormats' : tool.category === 'documents' ? 'documentsMedia' : 'optimizationPortals')}</span>
+                <span className="text-red-500 font-semibold">{u('open')}</span>
               </div>
             </a>
           ))}
@@ -368,10 +372,10 @@ export const SemanticInternalLinks: React.FC<SemanticInternalLinksProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-neutral-200 dark:border-neutral-800">
           <div>
             <h4 className="text-xs font-mono uppercase tracking-wider text-neutral-900 dark:text-white font-bold">
-              All Supported Formats &amp; Tools ({ALL_TOOL_PAGES.length})
+              {u('allFormatsTools')} ({ALL_TOOL_PAGES.length})
             </h4>
             <p className="text-xs text-neutral-500 mt-0.5">
-              All tools run privately in your browser with zero file uploads or account requirements.
+              {u('allToolsPrivate')}
             </p>
           </div>
           <a
@@ -379,7 +383,7 @@ export const SemanticInternalLinks: React.FC<SemanticInternalLinksProps> = ({
             onClick={(e) => handleSelect(e, 'universal')}
             className="text-xs text-red-600 dark:text-red-400 hover:underline font-medium inline-flex items-center gap-1 self-start sm:self-auto cursor-pointer"
           >
-            <span>Convert Images Now</span>
+            <span>{u('convertImagesNow')}</span>
             <ArrowRight className="w-3 h-3" />
           </a>
         </div>
@@ -389,7 +393,7 @@ export const SemanticInternalLinks: React.FC<SemanticInternalLinksProps> = ({
           <div className="space-y-2.5">
             <div className="flex items-center gap-1.5 text-xs font-bold text-neutral-800 dark:text-neutral-200 uppercase tracking-wider font-mono">
               <Image className="w-3.5 h-3.5 text-red-500" />
-              <span>Image Formats ({ALL_TOOL_PAGES.filter((t) => t.category === 'images').length})</span>
+              <span>{u('imageFormats')} ({ALL_TOOL_PAGES.filter((t) => t.category === 'images').length})</span>
             </div>
             <ul className="space-y-1.5 text-xs">
               {ALL_TOOL_PAGES.filter((t) => t.category === 'images').map((t) => (
@@ -403,7 +407,7 @@ export const SemanticInternalLinks: React.FC<SemanticInternalLinksProps> = ({
                         : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-200/50 dark:hover:bg-neutral-900'
                     }`}
                   >
-                    <span className="truncate">{t.title}</span>
+                    <span className="truncate">{localizedToolLabel(currentLang, t.id, t.title)}</span>
                     <span className="text-[10px] text-neutral-400 group-hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity">
                       →
                     </span>
@@ -417,7 +421,7 @@ export const SemanticInternalLinks: React.FC<SemanticInternalLinksProps> = ({
           <div className="space-y-2.5">
             <div className="flex items-center gap-1.5 text-xs font-bold text-neutral-800 dark:text-neutral-200 uppercase tracking-wider font-mono">
               <FileText className="w-3.5 h-3.5 text-red-500" />
-              <span>Documents &amp; Media ({ALL_TOOL_PAGES.filter((t) => t.category === 'documents').length})</span>
+              <span>{u('documentsMedia')} ({ALL_TOOL_PAGES.filter((t) => t.category === 'documents').length})</span>
             </div>
             <ul className="space-y-1.5 text-xs">
               {ALL_TOOL_PAGES.filter((t) => t.category === 'documents').map((t) => (
@@ -431,7 +435,7 @@ export const SemanticInternalLinks: React.FC<SemanticInternalLinksProps> = ({
                         : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-200/50 dark:hover:bg-neutral-900'
                     }`}
                   >
-                    <span className="truncate">{t.title}</span>
+                    <span className="truncate">{localizedToolLabel(currentLang, t.id, t.title)}</span>
                     <span className="text-[10px] text-neutral-400 group-hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity">
                       →
                     </span>
@@ -445,7 +449,7 @@ export const SemanticInternalLinks: React.FC<SemanticInternalLinksProps> = ({
           <div className="space-y-2.5">
             <div className="flex items-center gap-1.5 text-xs font-bold text-neutral-800 dark:text-neutral-200 uppercase tracking-wider font-mono">
               <SlidersHorizontal className="w-3.5 h-3.5 text-red-500" />
-              <span>Optimization &amp; Portals ({ALL_TOOL_PAGES.filter((t) => t.category === 'optimization').length})</span>
+              <span>{u('optimizationPortals')} ({ALL_TOOL_PAGES.filter((t) => t.category === 'optimization').length})</span>
             </div>
             <ul className="space-y-1.5 text-xs">
               {ALL_TOOL_PAGES.filter((t) => t.category === 'optimization').map((t) => (
@@ -459,7 +463,7 @@ export const SemanticInternalLinks: React.FC<SemanticInternalLinksProps> = ({
                         : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-200/50 dark:hover:bg-neutral-900'
                     }`}
                   >
-                    <span className="truncate">{t.title}</span>
+                    <span className="truncate">{localizedToolLabel(currentLang, t.id, t.title)}</span>
                     <span className="text-[10px] text-neutral-400 group-hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity">
                       →
                     </span>

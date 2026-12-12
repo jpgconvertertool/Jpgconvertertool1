@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Globe, ShieldCheck, Mail, Lock, ChevronUp, ChevronDown, Check } from 'lucide-react';
 import { PolicyPageType } from './PolicyPages.tsx';
+import { useUi, localizedToolLabel } from '../data/uiTranslations.ts';
 
 interface FooterProps {
   onSelectFormat: (formatId: string) => void;
@@ -41,6 +42,7 @@ export const Footer: React.FC<FooterProps> = ({
   onSelectLang
 }) => {
   const supportEmail = 'support.jpgconverter@gmail.com';
+  const u = useUi(currentLang);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
   const langMenuRef = useRef<HTMLDivElement>(null);
 
@@ -74,15 +76,15 @@ export const Footer: React.FC<FooterProps> = ({
               <span>JPGConverter<span className="text-red-500">Tool</span></span>
             </div>
             <p className="text-neutral-600 dark:text-neutral-400 text-xs leading-relaxed font-normal">
-              Fast, completely private image and document conversion directly on your device. Free, unlimited batch processing with zero file uploads or account requirements.
+              {u('footerBlurb')}
             </p>
             <div className="flex items-center gap-1.5 text-[11px] text-emerald-600 dark:text-emerald-400 font-medium pt-1">
               <ShieldCheck className="w-3.5 h-3.5" />
-              <span>100% Private · Zero File Uploads</span>
+              <span>{u('footerPrivate')}</span>
             </div>
             {/* Official Support Contact Email */}
             <div className="pt-2 border-t border-neutral-200 dark:border-neutral-800 space-y-1">
-              <span className="text-[10px] font-mono uppercase text-neutral-400 block tracking-wider">Official Support</span>
+              <span className="text-[10px] font-mono uppercase text-neutral-400 block tracking-wider">{u('officialSupport')}</span>
               <a
                 href={`mailto:${supportEmail}`}
                 className="inline-flex items-center gap-1.5 text-[11px] break-all text-neutral-900 dark:text-neutral-200 hover:text-red-600 dark:hover:text-red-400 font-mono font-medium transition-colors"
@@ -96,7 +98,7 @@ export const Footer: React.FC<FooterProps> = ({
           {/* Column 1: Popular Image Converters */}
           <div>
             <h4 className="text-neutral-900 dark:text-neutral-200 font-mono text-[11px] uppercase tracking-wider mb-3 font-semibold">
-              Image Converters
+              {u('imageConverters')}
             </h4>
             <ul className="space-y-2 text-xs">
               {[
@@ -122,7 +124,7 @@ export const Footer: React.FC<FooterProps> = ({
                     }}
                     className="hover:text-red-600 dark:hover:text-white transition-colors text-left"
                   >
-                    {s.label}
+                    {localizedToolLabel(currentLang, s.id, s.label)}
                   </a>
                 </li>
               ))}
@@ -131,7 +133,7 @@ export const Footer: React.FC<FooterProps> = ({
                   href="/png-converter/"
                   className="hover:text-red-600 dark:hover:text-white transition-colors text-left"
                 >
-                  PNG Converter
+                  {localizedToolLabel(currentLang, 'png-converter', 'PNG Converter')}
                 </a>
               </li>
               <li>
@@ -139,7 +141,7 @@ export const Footer: React.FC<FooterProps> = ({
                   href="/webp-converter/"
                   className="hover:text-red-600 dark:hover:text-white transition-colors text-left"
                 >
-                  WebP Converter
+                  {localizedToolLabel(currentLang, 'webp-converter', 'WebP Converter')}
                 </a>
               </li>
               <li>
@@ -147,7 +149,7 @@ export const Footer: React.FC<FooterProps> = ({
                   href="/webp-to-png/"
                   className="hover:text-red-600 dark:hover:text-white transition-colors text-left"
                 >
-                  WebP to PNG
+                  {localizedToolLabel(currentLang, 'webp-to-png', 'WebP to PNG')}
                 </a>
               </li>
               <li>
@@ -155,7 +157,7 @@ export const Footer: React.FC<FooterProps> = ({
                   href="/png-to-webp/"
                   className="hover:text-red-600 dark:hover:text-white transition-colors text-left"
                 >
-                  PNG to WebP
+                  {localizedToolLabel(currentLang, 'png-to-webp', 'PNG to WebP')}
                 </a>
               </li>
               <li>
@@ -163,7 +165,7 @@ export const Footer: React.FC<FooterProps> = ({
                   href="/jpg-to-webp/"
                   className="hover:text-red-600 dark:hover:text-white transition-colors text-left"
                 >
-                  JPG to WebP
+                  {localizedToolLabel(currentLang, 'jpg-to-webp', 'JPG to WebP')}
                 </a>
               </li>
             </ul>
@@ -172,7 +174,7 @@ export const Footer: React.FC<FooterProps> = ({
           {/* Column 2: Documents & Media Converters */}
           <div>
             <h4 className="text-neutral-900 dark:text-neutral-200 font-mono text-[11px] uppercase tracking-wider mb-3 font-semibold">
-              Documents &amp; Media
+              {u('documentsMediaCol')}
             </h4>
             <ul className="space-y-2 text-xs">
               {[
@@ -198,7 +200,7 @@ export const Footer: React.FC<FooterProps> = ({
                     }}
                     className="hover:text-red-600 dark:hover:text-white transition-colors text-left"
                   >
-                    {s.label}
+                    {localizedToolLabel(currentLang, s.id, s.label)}
                   </a>
                 </li>
               ))}
@@ -208,7 +210,7 @@ export const Footer: React.FC<FooterProps> = ({
           {/* Column 3: Optimization & Trust Pages */}
           <div>
             <h4 className="text-neutral-900 dark:text-neutral-200 font-mono text-[11px] uppercase tracking-wider mb-3 font-semibold">
-              File Size &amp; Photo Tools
+              {u('fileSizePhotoTools')}
             </h4>
             <ul className="space-y-2 text-xs">
               {[
@@ -230,7 +232,7 @@ export const Footer: React.FC<FooterProps> = ({
                     }}
                     className="hover:text-red-600 dark:hover:text-white transition-colors text-left"
                   >
-                    {s.label}
+                    {localizedToolLabel(currentLang, s.id, s.label)}
                   </a>
                 </li>
               ))}
@@ -240,7 +242,7 @@ export const Footer: React.FC<FooterProps> = ({
             <div className="mt-4 pt-3 border-t border-neutral-200 dark:border-neutral-800 relative" ref={langMenuRef}>
               <div className="flex items-center gap-1.5 text-neutral-600 dark:text-neutral-400 font-mono text-[11px] mb-2">
                 <Globe className="w-3.5 h-3.5 text-neutral-500" />
-                <span>Language</span>
+                <span>{u('language')}</span>
               </div>
 
               <div className="relative">
@@ -249,7 +251,7 @@ export const Footer: React.FC<FooterProps> = ({
                   onClick={() => setLangMenuOpen(!langMenuOpen)}
                   aria-haspopup="listbox"
                   aria-expanded={langMenuOpen}
-                  aria-label="Select display language"
+                  aria-label={u('selectDisplayLanguage')}
                   className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-800 text-xs text-neutral-800 dark:text-neutral-200 hover:border-neutral-400 dark:hover:border-neutral-700 transition-colors shadow-2xs focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-red-500 cursor-pointer max-lg:min-h-[44px]"
                 >
                   <span className="flex items-center gap-2 truncate">
@@ -266,11 +268,11 @@ export const Footer: React.FC<FooterProps> = ({
                 {langMenuOpen && (
                   <div
                     role="listbox"
-                    aria-label="Available languages"
+                    aria-label={u('availableLanguages')}
                     className="absolute bottom-full mb-1.5 left-0 w-full sm:w-64 max-h-64 overflow-y-auto rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#0c0c0e] shadow-2xl py-1.5 z-50 text-xs animate-fadeIn"
                   >
                     <div className="px-3 py-1.5 text-[10px] font-mono uppercase tracking-wider text-neutral-500 border-b border-neutral-100 dark:border-neutral-800 mb-1 flex items-center justify-between">
-                      <span>Select Language</span>
+                      <span>{u('selectLanguage')}</span>
                       <span className="text-neutral-400 font-normal">({languages.length})</span>
                     </div>
                     {languages.map((l) => {
@@ -312,10 +314,10 @@ export const Footer: React.FC<FooterProps> = ({
         {/* User-Friendly Bottom Bar with Mandatory AdSense Compliance Links */}
         <div className="pt-6 border-t border-neutral-200 dark:border-neutral-800 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-1 sm:gap-2 text-neutral-500">
-            <span>© 2026 JPGConverterTool. All rights reserved.</span>
+            <span>{u('allRights')}</span>
             <span aria-hidden="true" className="hidden sm:inline">·</span>
             <span>
-              Developed by{' '}
+              {u('developedBy')}{' '}
               <a
                 href="/about/"
                 className="text-neutral-700 dark:text-neutral-300 hover:text-red-600 dark:hover:text-red-400 underline underline-offset-2 transition-colors font-medium"
@@ -329,14 +331,14 @@ export const Footer: React.FC<FooterProps> = ({
               href="/about/"
               className="hover:text-neutral-900 dark:hover:text-white transition-colors"
             >
-              About
+              {u('about')}
             </a>
             <span>·</span>
             <a
               href="/methodology/"
               className="hover:text-neutral-900 dark:hover:text-white transition-colors"
             >
-              Methodology
+              {u('methodology')}
             </a>
             <span>·</span>
             <a
@@ -344,7 +346,7 @@ export const Footer: React.FC<FooterProps> = ({
               onClick={(e) => { e.preventDefault(); onNavigatePolicy && onNavigatePolicy('privacy'); }}
               className="hover:text-neutral-900 dark:hover:text-white transition-colors"
             >
-              Privacy
+              {u('privacy')}
             </a>
             <span>·</span>
             <a
@@ -352,7 +354,7 @@ export const Footer: React.FC<FooterProps> = ({
               onClick={(e) => { e.preventDefault(); onNavigatePolicy && onNavigatePolicy('terms'); }}
               className="hover:text-neutral-900 dark:hover:text-white transition-colors"
             >
-              Terms
+              {u('terms')}
             </a>
             <span>·</span>
             <a
@@ -360,7 +362,7 @@ export const Footer: React.FC<FooterProps> = ({
               onClick={(e) => { e.preventDefault(); onNavigatePolicy && onNavigatePolicy('cookies'); }}
               className="hover:text-neutral-900 dark:hover:text-white transition-colors"
             >
-              Cookies
+              {u('cookies')}
             </a>
             <span>·</span>
             <a
@@ -369,7 +371,7 @@ export const Footer: React.FC<FooterProps> = ({
               className="hover:text-red-600 dark:text-red-400 font-medium transition-colors flex items-center gap-1"
             >
               <Mail className="w-3 h-3" />
-              <span>Contact</span>
+              <span>{u('contact')}</span>
             </a>
           </div>
         </div>

@@ -13,8 +13,10 @@ import {
   ChevronUp
 } from 'lucide-react';
 import { getPerformanceAdviceForFormat } from '../utils/performanceTips.ts';
+import { useUi } from '../data/uiTranslations.ts';
 
 interface PerformanceTipsProps {
+  currentLang?: string;
   activeFormat: string;
   onApplyRecommended: (settings: {
     quality: number;
@@ -26,6 +28,7 @@ interface PerformanceTipsProps {
 }
 
 export const PerformanceTips: React.FC<PerformanceTipsProps> = ({
+  currentLang = 'en',
   activeFormat,
   onApplyRecommended,
 }) => {
@@ -33,6 +36,7 @@ export const PerformanceTips: React.FC<PerformanceTipsProps> = ({
   const [isExpanded, setIsExpanded] = useState(true);
 
   const advice = getPerformanceAdviceForFormat(activeFormat);
+  const u = useUi(currentLang);
 
   const handleCopyCode = () => {
     navigator.clipboard.writeText(advice.codeSnippet);
@@ -64,7 +68,7 @@ export const PerformanceTips: React.FC<PerformanceTipsProps> = ({
             </span>
             <div className="flex items-center gap-2 flex-wrap">
               <span className="text-xs font-mono uppercase tracking-wider font-bold text-neutral-500 dark:text-neutral-400">
-                Core Web Vitals Optimization
+                {u('perfKicker')}
               </span>
               <span className="px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-900/50">
                 {advice.formatName}
@@ -85,13 +89,13 @@ export const PerformanceTips: React.FC<PerformanceTipsProps> = ({
             title="Automatically tune conversion parameters for best Web Vitals score"
           >
             <Sliders className="w-3.5 h-3.5" />
-            <span>Apply {advice.recommendedPresetLabel}</span>
+            <span>{u('apply')} {advice.recommendedPresetLabel}</span>
           </button>
           <button
             type="button"
             onClick={() => setIsExpanded(!isExpanded)}
             className="p-2 rounded-lg border border-neutral-200 dark:border-neutral-800 text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors min-h-[36px] min-w-[36px] flex items-center justify-center cursor-pointer"
-            aria-label={isExpanded ? 'Collapse performance tips' : 'Expand performance tips'}
+            aria-label={isExpanded ? u('collapseTips') : u('expandTips')}
             aria-expanded={isExpanded}
           >
             {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -106,22 +110,22 @@ export const PerformanceTips: React.FC<PerformanceTipsProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-3 p-3 sm:p-4 rounded-lg bg-neutral-50 dark:bg-neutral-900/50 border border-neutral-200/80 dark:border-neutral-800 text-xs">
             <div className="flex items-center gap-2">
               <TrendingDown className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-              <span className="font-semibold text-neutral-900 dark:text-white">Estimated Impact:</span>
+              <span className="font-semibold text-neutral-900 dark:text-white">{u('estimatedImpact')}</span>
               <span className="text-emerald-600 dark:text-emerald-400 font-bold">{advice.savingsEstimate}</span>
             </div>
             <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-neutral-600 dark:text-neutral-400">
               <span className="px-2 py-0.5 rounded bg-white dark:bg-black border border-neutral-300 dark:border-neutral-800 font-semibold">
-                Quality: {advice.recommendedQuality}%
+                {u('quality')}: {advice.recommendedQuality}%
               </span>
               <span className="px-2 py-0.5 rounded bg-white dark:bg-black border border-neutral-300 dark:border-neutral-800 font-semibold">
-                Target Cap: {advice.recommendedTargetKb ? `< ${advice.recommendedTargetKb} KB` : 'Lossless'}
+                {u('targetCap')}: {advice.recommendedTargetKb ? `< ${advice.recommendedTargetKb} KB` : u('lossless')}
               </span>
               <span className="px-2 py-0.5 rounded bg-white dark:bg-black border border-neutral-300 dark:border-neutral-800 font-semibold">
-                Strip EXIF: {advice.recommendedStripExif ? 'Enabled' : 'Off'}
+                {u('stripExif')}: {advice.recommendedStripExif ? u('enabled') : u('off')}
               </span>
               {advice.recommendedWidth && advice.recommendedHeight && (
                 <span className="px-2 py-0.5 rounded bg-white dark:bg-black border border-neutral-300 dark:border-neutral-800 font-semibold">
-                  Size: {advice.recommendedWidth}×{advice.recommendedHeight}px
+                  {u('size')}: {advice.recommendedWidth}×{advice.recommendedHeight}px
                 </span>
               )}
             </div>
@@ -161,7 +165,7 @@ export const PerformanceTips: React.FC<PerformanceTipsProps> = ({
             <div className="flex items-center justify-between text-xs">
               <span className="font-semibold text-neutral-900 dark:text-white flex items-center gap-1.5">
                 <Code2 className="w-3.5 h-3.5 text-red-500" />
-                <span>Recommended HTML Implementation (Zero CLS &amp; Fast LCP):</span>
+                <span>{u('recommendedHtml')}</span>
               </span>
               <button
                 type="button"
@@ -171,12 +175,12 @@ export const PerformanceTips: React.FC<PerformanceTipsProps> = ({
                 {copiedSnippet ? (
                   <>
                     <Check className="w-3 h-3 text-emerald-500" />
-                    <span>Copied!</span>
+                    <span>{u('copied')}</span>
                   </>
                 ) : (
                   <>
                     <Copy className="w-3 h-3" />
-                    <span>Copy HTML</span>
+                    <span>{u('copyHtml')}</span>
                   </>
                 )}
               </button>

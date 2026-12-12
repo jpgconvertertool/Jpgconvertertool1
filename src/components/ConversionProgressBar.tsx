@@ -19,8 +19,10 @@ import {
   formatTimeRemaining
 } from '../utils/conversionProgress.ts';
 import { formatBytes } from '../utils/imageConverter.ts';
+import { useUi } from '../data/uiTranslations.ts';
 
 interface ConversionProgressBarProps {
+  currentLang?: string;
   metrics: BatchProgressMetrics;
   activeFileName?: string;
   timeRemainingMs?: number | null;
@@ -29,6 +31,7 @@ interface ConversionProgressBarProps {
 }
 
 export const ConversionProgressBar: React.FC<ConversionProgressBarProps> = ({
+  currentLang = 'en',
   metrics,
   activeFileName,
   timeRemainingMs = null,
@@ -37,7 +40,9 @@ export const ConversionProgressBar: React.FC<ConversionProgressBarProps> = ({
 }) => {
   if (metrics.total === 0) return null;
 
-  const statusText = getProgressStatusText(metrics, activeFileName);
+  const u = useUi(currentLang);
+  const statusText = getProgressStatusText(metrics, activeFileName, u);
+  const timeRemainingLabel = timeRemainingMs && timeRemainingMs >= 500 ? (Math.ceil(timeRemainingMs/1000) < 60 ? u('timeRemainingSec', { n: Math.ceil(timeRemainingMs/1000) }) : u('timeRemainingMin', { m: Math.floor(Math.ceil(timeRemainingMs/1000)/60), s: Math.ceil(timeRemainingMs/1000)%60 })) : null;
   const timeRemainingStr = formatTimeRemaining(timeRemainingMs);
 
   return (
@@ -69,11 +74,11 @@ export const ConversionProgressBar: React.FC<ConversionProgressBarProps> = ({
 
           <div className="min-w-0">
             <h4 className="text-xs sm:text-sm font-bold text-neutral-900 dark:text-white flex items-center gap-2 truncate">
-              <span>{metrics.isComplete ? 'Batch Conversion Complete' : 'Total Conversion Progress'}</span>
+              <span>{metrics.isComplete ? u('batchComplete') : u('totalProgress')}</span>
               {metrics.isComplete && (
                 <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-100/60 dark:bg-emerald-900/40 px-2 py-0.5 rounded-full">
                   <Sparkles className="w-3 h-3" />
-                  <span>Ready to save</span>
+                  <span>{u('readySave')}</span>
                 </span>
               )}
             </h4>
@@ -83,7 +88,7 @@ export const ConversionProgressBar: React.FC<ConversionProgressBarProps> = ({
         <div className="flex items-center gap-2 shrink-0">
           {metrics.isProcessing && timeRemainingStr && (
             <span className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 bg-neutral-100 dark:bg-neutral-800 px-2 py-0.5 rounded-md">
-              {timeRemainingStr}
+              {timeRemainingLabel}
             </span>
           )}
 
@@ -105,7 +110,7 @@ export const ConversionProgressBar: React.FC<ConversionProgressBarProps> = ({
         aria-valuenow={metrics.percent}
         aria-valuemin={0}
         aria-valuemax={100}
-        aria-label="Total conversion progress"
+        aria-label={u('totalProgress')}
         className="w-full bg-neutral-200 dark:bg-neutral-800 h-2.5 sm:h-3 rounded-full overflow-hidden relative"
       >
         <div
@@ -128,27 +133,27 @@ export const ConversionProgressBar: React.FC<ConversionProgressBarProps> = ({
         <div className="flex items-center gap-1.5 flex-wrap font-mono text-[11px]">
           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-100/70 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 font-semibold">
             <CheckCircle2 className="w-3 h-3" />
-            <span>{metrics.completed} Done</span>
+            <span>{metrics.completed} {u('done')}</span>
           </span>
 
           {metrics.processing > 0 && (
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-100/70 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 font-semibold">
               <RefreshCw className="w-3 h-3 animate-spin" />
-              <span>{metrics.processing} Active</span>
+              <span>{metrics.processing} {u('active')}</span>
             </span>
           )}
 
           {metrics.pending > 0 && (
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-neutral-200/70 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 font-medium">
               <Clock className="w-3 h-3" />
-              <span>{metrics.pending} Queued</span>
+              <span>{metrics.pending} {u('queued')}</span>
             </span>
           )}
 
           {metrics.errors > 0 && (
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-red-100/70 dark:bg-red-950/40 text-red-700 dark:text-red-400 font-semibold">
               <AlertCircle className="w-3 h-3" />
-              <span>{metrics.errors} Failed</span>
+              <span>{metrics.errors} {u('failed')}</span>
             </span>
           )}
         </div>
@@ -160,13 +165,13 @@ export const ConversionProgressBar: React.FC<ConversionProgressBarProps> = ({
           <div className="flex items-center gap-2 text-xs text-neutral-600 dark:text-neutral-300">
             <Zap className="w-4 h-4 text-emerald-500 shrink-0" />
             <span>
-              Total Saved:{' '}
+              {u('totalSaved')}{' '}
               <strong className="text-neutral-900 dark:text-white font-bold">
                 {formatBytes(metrics.savedBytes)}
               </strong>{' '}
               {metrics.savedPercent > 0 && (
                 <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
-                  ({metrics.savedPercent}% reduction)
+                  {u('reduction', { n: metrics.savedPercent })}
                 </span>
               )}
             </span>
@@ -179,7 +184,7 @@ export const ConversionProgressBar: React.FC<ConversionProgressBarProps> = ({
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-xs hover:shadow-md transition-all cursor-pointer"
             >
               <FileArchive className="w-3.5 h-3.5" />
-              <span>Download All as ZIP</span>
+              <span>{u('downloadAllZip')}</span>
             </button>
           )}
         </div>

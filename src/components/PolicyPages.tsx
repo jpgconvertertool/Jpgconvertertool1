@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useUi } from '../data/uiTranslations.ts';
 import {
   ShieldCheck,
   Mail,
@@ -18,16 +19,19 @@ import {
 export type PolicyPageType = 'privacy' | 'terms' | 'about' | 'contact' | 'cookies';
 
 interface PolicyPagesProps {
+  currentLang?: string;
   page: PolicyPageType;
   onNavigateHome: () => void;
   onNavigatePage: (page: PolicyPageType) => void;
 }
 
 export const PolicyPages: React.FC<PolicyPagesProps> = ({
+  currentLang = 'en',
   page,
   onNavigateHome,
   onNavigatePage,
 }) => {
+  const u = useUi(currentLang);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [contactSubmitted, setContactSubmitted] = useState(false);
   const [formData, setFormData] = useState({
@@ -60,17 +64,17 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({
           className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-900 dark:hover:bg-neutral-800 text-xs font-medium text-neutral-700 dark:text-neutral-300 transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to JPG Converter</span>
+          <span>{u('backToConverter')}</span>
         </button>
 
         {/* Policy & Documentation Tab Switcher */}
         <div className="flex flex-wrap items-center gap-1 text-xs">
           {[
-            { id: 'about', label: 'About Us' },
-            { id: 'privacy', label: 'Privacy Policy' },
-            { id: 'terms', label: 'Terms' },
-            { id: 'cookies', label: 'Cookies' },
-            { id: 'contact', label: 'Contact Us' },
+            { id: 'about', label: u('aboutUs') },
+            { id: 'privacy', label: u('privacyPolicy') },
+            { id: 'terms', label: u('terms') },
+            { id: 'cookies', label: u('cookies') },
+            { id: 'contact', label: u('contactUs') },
           ].map((item) => (
             <button
               key={item.id}

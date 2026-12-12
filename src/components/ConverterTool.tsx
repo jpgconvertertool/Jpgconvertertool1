@@ -29,6 +29,7 @@ import {
   detectRealFileType,
 } from '../utils/imageConverter.ts';
 import { TRANSLATIONS } from '../data/translations.ts';
+import { useUi, localizedToolHeading, localizedToolSubtitle, localizedToolLabel } from '../data/uiTranslations.ts';
 import { getFormatSeoMetadata } from '../data/formatSeoDetails.ts';
 import { SemanticInternalLinks } from './SemanticInternalLinks.tsx';
 import { PerformanceTips } from './PerformanceTips.tsx';
@@ -64,6 +65,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
   currentLang = 'en',
 }) => {
   const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+  const u = useUi(currentLang);
   const isRtl = t.isRtl;
   const seoDetails = getFormatSeoMetadata(activeFormat);
   const currentRouteMeta = getMatrixRoute(activeFormat);
@@ -259,7 +261,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
         img.src = item.previewUrl;
         await new Promise((resolve, reject) => {
           img.onload = resolve;
-          img.onerror = () => reject(new Error('Failed to decode image locally'));
+          img.onerror = () => reject(new Error(u('decodeError')));
         });
 
         const result = await processImageToJpg(img, item.name, targetKb);
@@ -280,7 +282,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
           )
         );
       } catch (err: unknown) {
-        const errorMsg = err instanceof Error ? err.message : 'Conversion error';
+        const errorMsg = err instanceof Error ? err.message : u('conversionError');
         setFiles((prev) =>
           prev.map((f) =>
             f.id === item.id ? { ...f, status: 'error', errorMessage: errorMsg } : f
@@ -301,7 +303,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    showToast(`Downloaded ${getOutputJpgFilename(item.name)}!`);
+    showToast(u('downloadedFile', { name: getOutputJpgFilename(item.name) }));
   };
 
   const handleDownloadWordDocx = async (item: ConvertedFileItem) => {
@@ -313,14 +315,14 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    showToast(`Exported editable Word DOCX: ${a.download}!`);
+    showToast(u('exportedDocx', { name: a.download }));
   };
 
   const handleCopyOcrText = (item: ConvertedFileItem) => {
     if (!item.extractedText) return;
     navigator.clipboard.writeText(item.extractedText);
     setCopiedOcrId(item.id);
-    showToast('Copied extracted text to clipboard!');
+    showToast(u('copiedToast'));
     setTimeout(() => setCopiedOcrId(null), 2500);
   };
 
@@ -344,7 +346,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    showToast(`Downloaded batch ZIP with ${doneFiles.length} images!`);
+    showToast(u('downloadedZip', { n: doneFiles.length }));
   };
 
   const handleLoadDemoSamples = () => {
@@ -418,7 +420,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
     } else {
       setCustomKbInput('');
     }
-    showToast(`Applied recommended Web Vitals settings for ${activeFormat}!`);
+    showToast(u('appliedSettings', { label: localizedToolLabel(currentLang, activeFormat, activeFormat) }));
   };
 
   // Filtered tools for user search intent
@@ -453,7 +455,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
               </span>
               <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-              <span>Runs in your browser · No sign-up · Nothing is uploaded</span>
+              <span>{u('runsBadge')}</span>
             </div>
 
             {/* Matrix Selector Engine Trigger Dropdown */}
@@ -466,7 +468,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
               >
                 <Layers className="w-4 h-4 text-red-500" />
                 <span className="truncate max-w-[180px] sm:max-w-none">
-                  Mode: {currentRouteMeta.label}
+                  {u('mode')}: {localizedToolLabel(currentLang, currentRouteMeta.id, currentRouteMeta.label)}
                 </span>
                 <ChevronDown className={`w-3.5 h-3.5 text-neutral-500 transition-transform ${isMatrixMenuOpen ? 'rotate-180' : ''}`} />
               </button>
@@ -475,7 +477,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
               {isMatrixMenuOpen && (
                 <div className="absolute right-0 mt-2 w-[min(20rem,calc(100vw-2rem))] sm:w-96 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#0c0c0e] shadow-2xl p-3 z-50 animate-fadeIn text-xs max-h-96 overflow-y-auto">
                   <div className="px-2 py-1.5 text-[11px] font-mono uppercase tracking-wider text-neutral-500 font-bold border-b border-neutral-100 dark:border-neutral-800 mb-2">
-                    All tools ({MATRIX_ROUTES.length})
+                    {u('allTools')} ({MATRIX_ROUTES.length})
                   </div>
                   <div className="space-y-1">
                     {MATRIX_ROUTES.map((route) => (
@@ -484,7 +486,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
                         onClick={() => {
                           setActiveFormat(route.id);
                           setIsMatrixMenuOpen(false);
-                          showToast(`Switched to ${route.label}`);
+                          showToast(u('switchedTo', { label: localizedToolLabel(currentLang, route.id, route.label) }));
                         }}
                         className={`w-full text-left p-2 rounded-lg flex items-center justify-between transition-colors ${
                           activeFormat === route.id
@@ -493,8 +495,8 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
                         }`}
                       >
                         <div className="truncate">
-                          <div className="font-semibold truncate">{route.label}</div>
-                          <div className="text-[10px] text-neutral-500 truncate">{route.targetQuery}</div>
+                          <div className="font-semibold truncate">{localizedToolLabel(currentLang, route.id, route.label)}</div>
+                          <div className="text-[10px] text-neutral-500 truncate">{currentLang === 'en' ? route.targetQuery : localizedToolSubtitle(currentLang, route.id, route.microLabel)}</div>
                         </div>
                         {route.badge && (
                           <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-neutral-200 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 shrink-0 ml-2">
@@ -518,7 +520,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
               {currentLang !== 'en' && activeFormat === 'universal' ? (
                 <span>{t.hero.title}</span>
               ) : (
-                seoDetails.h1.split(/(JPG|PDF|Word|Text)/g).map((part, index) =>
+                localizedToolHeading(currentLang, activeFormat, seoDetails.h1).split(/(JPG|PDF|Word|Text)/g).map((part, index) =>
                   part === 'JPG' || part === 'PDF' || part === 'Word' || part === 'Text' ? (
                     <span key={index} className="text-red-600 dark:text-red-500">
                       {part}
@@ -532,7 +534,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
             <p className="text-sm sm:text-base md:text-lg text-neutral-600 dark:text-neutral-300 font-normal leading-relaxed max-w-3xl">
               {currentLang !== 'en' && activeFormat === 'universal'
                 ? t.hero.subtitle
-                : currentRouteMeta.microLabel}
+                : localizedToolSubtitle(currentLang, activeFormat, currentRouteMeta.microLabel)}
             </p>
           </div>
 
@@ -542,10 +544,10 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" />
               <input
                 type="text"
-                aria-label="Search tools and formats"
+                aria-label={u('searchToolsAria')}
                 value={intentSearchQuery}
                 onChange={(e) => setIntentSearchQuery(e.target.value)}
-                placeholder={t.langCode === 'fr' ? "Rechercher un format (ex: 'JPG en Word', 'HEIC en PDF', 'moins de 50Ko')..." : t.langCode === 'es' ? "Buscar formato (ej: 'JPG a Word', 'HEIC a PDF', 'menos de 50KB')..." : t.langCode === 'pt' ? "Buscar ferramenta (ex: 'JPG para Word', 'HEIC para PDF', 'menos de 50KB')..." : t.langCode === 'de' ? "Format suchen (z.B. 'JPG in Word', 'HEIC in PDF', 'unter 50KB')..." : "Search tools — try 'PNG to JPG' or 'under 50KB'"}
+                placeholder={u('searchPlaceholder')}
                 className="w-full pl-10 pr-24 py-2.5 sm:py-3 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-sm sm:text-base font-medium text-neutral-900 dark:text-white placeholder:text-neutral-400 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-all shadow-xs"
               />
               {intentSearchQuery && (
@@ -553,7 +555,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
                   onClick={() => setIntentSearchQuery('')}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200 px-2 py-1"
                 >
-                  Clear
+                  {u('clear')}
                 </button>
               )}
             </div>
@@ -577,7 +579,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
                       : 'bg-neutral-200/80 hover:bg-neutral-300 dark:bg-neutral-800 dark:hover:bg-neutral-750 text-neutral-800 dark:text-neutral-200'
                   }`}
                 >
-                  {route.label}
+                  {localizedToolLabel(currentLang, route.id, route.label)}
                 </button>
               ))}
             </div>
@@ -599,7 +601,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
           >
             <input
               type="file"
-              aria-label="Select files to convert"
+              aria-label={u('selectFilesAria')}
               ref={fileInputRef}
               onChange={(e) => {
                 if (e.target.files) {
@@ -628,7 +630,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
               </span>
             </p>
             <p className="mt-2 text-sm sm:text-base text-neutral-600 dark:text-neutral-300 max-w-xl mx-auto font-normal">
-              {t.tool.currentMode} <strong className="text-neutral-900 dark:text-white">{currentRouteMeta.label}</strong>. {t.tool.dropzoneSub}
+              {t.tool.currentMode} <strong className="text-neutral-900 dark:text-white">{localizedToolLabel(currentLang, currentRouteMeta.id, currentRouteMeta.label)}</strong>. {t.tool.dropzoneSub}
             </p>
 
             {/* Dominant Action Buttons */}
@@ -651,10 +653,10 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
                   handleLoadDemoSamples();
                 }}
                 className="inline-flex items-center gap-2 px-5 py-4 bg-neutral-200/80 hover:bg-neutral-300 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-neutral-800 dark:text-neutral-200 rounded-xl text-sm sm:text-base font-semibold shadow-xs transition-all cursor-pointer min-h-[52px]"
-                title="Load 3 sample images to test batch conversion and progress tracking"
+                title={u('trySamplesTitle')}
               >
                 <Sparkles className="w-4 h-4 text-red-500" />
-                <span>Try it with 3 sample files</span>
+                <span>{u('trySamples')}</span>
               </button>
             </div>
 
@@ -678,9 +680,9 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
               <div className="flex items-center justify-between text-xs sm:text-sm font-mono text-neutral-600 dark:text-neutral-400">
                 <span className="flex items-center gap-2 text-neutral-900 dark:text-white font-bold">
                   <Video className="w-4 h-4 text-red-500" />
-                  Video Frame Extractor
+                  {u('videoExtractor')}
                 </span>
-                <span className="tabular-nums font-mono font-medium">Timestamp: {videoFrameTime.toFixed(2)}s / {videoDuration}s</span>
+                <span className="tabular-nums font-mono font-medium">{u('timestamp')}: {videoFrameTime.toFixed(2)}s / {videoDuration}s</span>
               </div>
               <input
                 type="range"
@@ -712,7 +714,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
                 }}
                 className="px-4 py-2 bg-neutral-900 hover:bg-neutral-800 text-white rounded-md text-xs sm:text-sm font-semibold border border-neutral-800 transition-colors min-h-[44px]"
               >
-                Capture Frame as JPG
+                {u('captureFrame')}
               </button>
             </div>
           )}
@@ -735,9 +737,9 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
                 className="w-full accent-red-600 cursor-pointer h-6"
               />
               <div className="flex justify-between text-xs font-mono text-neutral-500">
-                <span>Smaller</span>
-                <span>Default (85%)</span>
-                <span>Max Quality</span>
+                <span>{u('smaller')}</span>
+                <span>{u('defaultQuality')}</span>
+                <span>{u('maxQuality')}</span>
               </div>
             </div>
 
@@ -746,12 +748,12 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
               <div className="flex justify-between text-sm font-semibold text-neutral-800 dark:text-neutral-200">
                 <span>{t.tool.targetKbLabel}</span>
                 <span className="text-red-600 dark:text-red-400 font-mono font-bold text-base tabular-nums">
-                  {targetKb ? `< ${targetKb} KB` : 'Off'}
+                  {targetKb ? `< ${targetKb} KB` : u('off')}
                 </span>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {[
-                  { label: 'Off', val: null },
+                  { label: u('off'), val: null },
                   { label: '< 30KB', val: 30 },
                   { label: '< 50KB', val: 50 },
                   { label: '< 100KB', val: 100 },
@@ -774,7 +776,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
                 ))}
               </div>
               <div className="flex items-center gap-1.5 pt-1">
-                <span className="text-xs sm:text-sm font-mono text-neutral-500">Custom:</span>
+                <span className="text-xs sm:text-sm font-mono text-neutral-500">{u('custom')}:</span>
                 <input
                   type="number"
                   aria-label="Custom maximum file size in kilobytes"
@@ -794,14 +796,14 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
                   }}
                   className="w-24 px-2.5 py-1.5 text-xs sm:text-sm font-mono font-semibold bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded-md text-neutral-900 dark:text-white focus:outline-none focus:border-red-500 max-md:min-h-[44px]"
                 />
-                <span className="text-xs sm:text-sm font-mono text-neutral-500">KB max</span>
+                <span className="text-xs sm:text-sm font-mono text-neutral-500">{u('kbMax')}</span>
               </div>
             </div>
 
             {/* Photo Dimensions / Passport / EXIF / Transparency */}
             <div className="space-y-2.5">
               <div className="space-y-1">
-                <span className="text-sm text-neutral-800 dark:text-neutral-200 font-semibold">Exact Photo Size (Passport or ID):</span>
+                <span className="text-sm text-neutral-800 dark:text-neutral-200 font-semibold">{u('exactPhotoSize')}</span>
                 <div className="flex items-center gap-1.5">
                   <input
                     type="number"
@@ -829,7 +831,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
                       }}
                       className="text-xs font-mono text-red-500 hover:underline px-1 font-semibold max-md:min-h-[44px] max-md:min-w-[44px]"
                     >
-                      Clear
+                      {u('clear')}
                     </button>
                   )}
                 </div>
@@ -837,7 +839,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
 
               {activeFormat === 'png-to-jpg' && (
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-neutral-800 dark:text-neutral-200 font-semibold">Background Fill:</span>
+                  <span className="text-sm text-neutral-800 dark:text-neutral-200 font-semibold">{u('backgroundFill')}</span>
                   <div className="flex items-center gap-2">
                     <input
                       type="color"
@@ -853,11 +855,11 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
 
               {activeFormat === 'pdf-to-jpg' && (
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-neutral-800 dark:text-neutral-200 font-semibold">Resolution:</span>
+                  <span className="text-sm text-neutral-800 dark:text-neutral-200 font-semibold">{u('resolution')}</span>
                   <div className="flex gap-1.5 font-mono text-xs sm:text-sm">
                     {[
                       { dpi: 150, label: '150 DPI' },
-                      { dpi: 300, label: '300 DPI (High Res)' }
+                      { dpi: 300, label: `300 DPI (${u('highRes')})` }
                     ].map((opt) => (
                       <button
                         key={opt.dpi}
@@ -895,6 +897,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
             <div className="space-y-4 pt-4 border-t border-neutral-200 dark:border-neutral-800">
               {/* Batch Conversion Progress Bar */}
               <ConversionProgressBar
+                currentLang={currentLang}
                 metrics={batchMetrics}
                 activeFileName={activeProcessingFileName}
                 timeRemainingMs={timeRemainingMs}
@@ -903,7 +906,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
 
               <div className="flex items-center justify-between">
                 <span className="text-sm font-mono font-bold uppercase tracking-wider text-neutral-700 dark:text-neutral-300">
-                  Ready to Download ({files.length})
+                  {u('readyDownload')} ({files.length})
                 </span>
                 <div className="flex items-center gap-2">
                   <button
@@ -916,8 +919,8 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
                   <button
                     onClick={handleClearAll}
                     className="p-2 text-neutral-400 hover:text-red-500 transition-colors max-md:min-h-[44px] max-md:min-w-[44px] flex items-center justify-center"
-                    title="Clear queue"
-                    aria-label="Clear queue"
+                    title={u('clearQueue')}
+                    aria-label={u('clearQueue')}
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -985,8 +988,8 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
                         <button
                           onClick={() => handleRemoveSingle(item.id)}
                           className="p-2 text-neutral-400 hover:text-red-500 transition-colors min-h-[40px] min-w-[40px] max-md:min-h-[44px] max-md:min-w-[44px] flex items-center justify-center rounded"
-                          title="Remove"
-                          aria-label="Remove file"
+                          title={u('remove')}
+                          aria-label={u('removeFile')}
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -999,7 +1002,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
                         <div className="flex items-center justify-between text-xs">
                           <span className="font-bold text-neutral-900 dark:text-white flex items-center gap-1.5">
                             <FileText className="w-3.5 h-3.5 text-purple-500" />
-                            <span>OCR Extracted Text (100% In-Browser)</span>
+                            <span>{u('ocrExtracted')}</span>
                           </span>
                           <div className="flex items-center gap-2">
                             <button
@@ -1008,7 +1011,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
                               className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 font-mono text-[11px] font-semibold hover:bg-neutral-200 dark:hover:bg-neutral-750 transition-colors cursor-pointer max-md:min-h-[44px]"
                             >
                               {copiedOcrId === item.id ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
-                              <span>{copiedOcrId === item.id ? 'Copied!' : 'Copy Text'}</span>
+                              <span>{copiedOcrId === item.id ? u('copied') : u('copyText')}</span>
                             </button>
                             <button
                               type="button"
@@ -1016,7 +1019,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
                               className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-blue-600 hover:bg-blue-500 text-white font-mono text-[11px] font-semibold transition-colors cursor-pointer max-md:min-h-[44px]"
                             >
                               <FileCode className="w-3 h-3" />
-                              <span>Export DOCX</span>
+                              <span>{u('exportDocx')}</span>
                             </button>
                           </div>
                         </div>
@@ -1035,26 +1038,27 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
         {/* Guarantee Strip */}
         <div className="px-5 sm:px-8 py-4 bg-neutral-100/90 dark:bg-black border-t border-neutral-200 dark:border-neutral-800 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400">
           <div>
-            <span className="text-neutral-900 dark:text-neutral-200 font-bold block text-sm sm:text-base">100% Private</span>
-            <span>Zero file uploads or cloud storage</span>
+            <span className="text-neutral-900 dark:text-neutral-200 font-bold block text-sm sm:text-base">{u('guarantee1t')}</span>
+            <span>{u('guarantee1s')}</span>
           </div>
           <div>
-            <span className="text-neutral-900 dark:text-neutral-200 font-bold block text-sm sm:text-base">Instant Conversion</span>
-            <span>Processes right on your device</span>
+            <span className="text-neutral-900 dark:text-neutral-200 font-bold block text-sm sm:text-base">{u('guarantee2t')}</span>
+            <span>{u('guarantee2s')}</span>
           </div>
           <div>
-            <span className="text-neutral-900 dark:text-neutral-200 font-bold block text-sm sm:text-base">Batch ZIP Support</span>
-            <span>Download all images at once</span>
+            <span className="text-neutral-900 dark:text-neutral-200 font-bold block text-sm sm:text-base">{u('guarantee3t')}</span>
+            <span>{u('guarantee3s')}</span>
           </div>
           <div>
-            <span className="text-neutral-900 dark:text-neutral-200 font-bold block text-sm sm:text-base">No Watermarks</span>
-            <span>Free for personal &amp; commercial use</span>
+            <span className="text-neutral-900 dark:text-neutral-200 font-bold block text-sm sm:text-base">{u('guarantee4t')}</span>
+            <span>{u('guarantee4s')}</span>
           </div>
         </div>
       </main>
 
       {/* 2. DYNAMIC PERFORMANCE TIPS & WEB VITALS ADVICE */}
       <PerformanceTips
+        currentLang={currentLang}
         activeFormat={activeFormat}
         onApplyRecommended={handleApplyPerformanceSettings}
       />
@@ -1063,19 +1067,19 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
       <div className="p-6 sm:p-8 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white/70 dark:bg-neutral-950/40 text-center space-y-4">
         <div className="flex flex-wrap items-center justify-center gap-2">
           <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">
-            ✓ Custom Size &amp; Passport Dimensions
+            {u('chipCustomSize')}
           </span>
           <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700">
-            🛡️ True High-Quality JPG Output
+            {u('chipHighQuality')}
           </span>
           <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold text-neutral-600 dark:text-neutral-400">
-            ⚡ 100% In-Browser · Private &amp; Free
+            {u('chipInBrowser')}
           </span>
         </div>
 
         {/* Popular Searches for this format */}
         <div className="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs font-mono">
-          <span className="text-neutral-500 font-bold text-xs uppercase tracking-wider">Popular Searches:</span>
+          <span className="text-neutral-500 font-bold text-xs uppercase tracking-wider">{u('popularSearches')}</span>
           {seoDetails.gscQueries.slice(0, 8).map((query) => (
             <span
               key={query}
@@ -1089,6 +1093,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
 
       {/* 4. SEMANTIC INTERNAL LINKING & FORMAT DIRECTORY */}
       <SemanticInternalLinks
+        currentLang={currentLang}
         activeFormat={activeFormat}
         onSelectFormat={setActiveFormat}
       />
