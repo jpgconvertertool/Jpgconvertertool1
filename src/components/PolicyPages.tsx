@@ -91,88 +91,113 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({
       {page === 'about' && (
         <article className="space-y-6 leading-relaxed">
           <header className="space-y-2">
-            <div className="flex items-center gap-2 text-xs font-mono text-red-600 dark:text-red-400 uppercase tracking-wider">
+            <div className="flex items-center gap-2 text-xs font-mono text-blue-600 dark:text-blue-400 uppercase tracking-wider">
               <Info className="w-4 h-4" />
-              <span>About JPGConverterTool</span>
+              <span>About Us</span>
             </div>
             <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-neutral-900 dark:text-white">
               About JPGConverterTool
             </h1>
-            <p className="text-sm text-neutral-600 dark:text-neutral-400 font-normal">
-              Built for privacy, speed, and standard-compliant image conversions — right in your browser.
+            <p className="text-sm text-teal-700 dark:text-teal-300 font-medium">
+              Built for zero-upload privacy, Core Web Vitals speed, and professional image conversion.
             </p>
           </header>
 
-          <div className="p-4 rounded-lg bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-300 text-xs sm:text-sm space-y-1">
-            <span className="font-semibold block text-emerald-800 dark:text-emerald-200">Our Core Privacy Commitment</span>
-            <p>
-              Unlike conventional converters that upload your confidential files to remote servers, JPGConverterTool executes 100% locally in your web browser. Your images and documents never leave your computer or phone.
-            </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            {[
+              { title: '100% Client-Side', desc: 'Canvas API & Web Workers', cls: 'bg-blue-50 dark:bg-blue-950/40 border-blue-200 dark:border-blue-800 text-blue-900 dark:text-blue-200' },
+              { title: '0 Server Uploads', desc: 'Zero data retention risk', cls: 'bg-teal-50 dark:bg-teal-950/40 border-teal-200 dark:border-teal-800 text-teal-900 dark:text-teal-200' },
+              { title: '26 Specialized Tools', desc: 'JPG, PNG, WebP, HEIC, AVIF & PDF', cls: 'bg-purple-50 dark:bg-purple-950/40 border-purple-200 dark:border-purple-800 text-purple-900 dark:text-purple-200' },
+              { title: 'Instant Batching', desc: 'Multi-file queue processing', cls: 'bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200' },
+            ].map((c) => (
+              <div key={c.title} className={`p-3.5 rounded-lg border space-y-1 ${c.cls}`}>
+                <span className="font-bold block text-sm">{c.title}</span>
+                <p className="opacity-80">{c.desc}</p>
+              </div>
+            ))}
           </div>
 
           <section className="space-y-3">
             <h2 className="text-lg font-bold text-neutral-900 dark:text-white">Our Mission</h2>
             <p className="text-sm text-neutral-700 dark:text-neutral-300">
-              Every day, millions of people need to convert photos for passport applications, government forms, job portals, school submissions, and web publishing. Most online tools force users to upload sensitive personal documents to third-party cloud servers, impose restrictive 10-file daily quotas, hide paywalls, or alter colors.
+              JPGConverterTool was created to solve a fundamental privacy and performance flaw in online image converters: most legacy tools force you to upload personal photos, client assets, and sensitive documents to remote servers, wait in conversion queues, and risk data retention or breaches.
             </p>
             <p className="text-sm text-neutral-700 dark:text-neutral-300">
-              JPGConverterTool was created to offer a better way: a completely free, lightning-fast utility that processes everything locally using modern client-side web technologies.
+              We built a modern, privacy-first alternative. By harnessing HTML5 Canvas, Web Workers, and modern browser APIs, JPGConverterTool processes your images directly inside your device's memory. Your files never leave your computer or phone—giving you instant conversions with zero privacy compromise.
             </p>
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-lg font-bold text-neutral-900 dark:text-white">How Our Tool Works</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-              <div className="p-3.5 rounded bg-neutral-100/70 dark:bg-neutral-900/60 border border-neutral-200 dark:border-neutral-800 space-y-1.5">
-                <span className="font-bold text-neutral-900 dark:text-white block">Instant On-Device Processing</span>
-                <p className="text-neutral-600 dark:text-neutral-400">
-                  Converts pictures instantly using your device's built-in speed, preserving true colors and sharp photo details without distortion.
-                </p>
-              </div>
-              <div className="p-3.5 rounded bg-neutral-100/70 dark:bg-neutral-900/60 border border-neutral-200 dark:border-neutral-800 space-y-1.5">
-                <span className="font-bold text-neutral-900 dark:text-white block">Modern Photo Support</span>
-                <p className="text-neutral-600 dark:text-neutral-400">
-                  Easily opens and converts modern camera formats including Apple iPhone HEIC and AVIF photos directly on your phone or computer.
-                </p>
-              </div>
-              <div className="p-3.5 rounded bg-neutral-100/70 dark:bg-neutral-900/60 border border-neutral-200 dark:border-neutral-800 space-y-1.5">
-                <span className="font-bold text-neutral-900 dark:text-white block">Smooth Batch Conversions</span>
-                <p className="text-neutral-600 dark:text-neutral-400">
-                  Converts multi-file queues smoothly one by one to keep your phone running fast without freezing or crashing.
-                </p>
-              </div>
-              <div className="p-3.5 rounded bg-neutral-100/70 dark:bg-neutral-900/60 border border-neutral-200 dark:border-neutral-800 space-y-1.5">
-                <span className="font-bold text-neutral-900 dark:text-white block">Standard Universally Accepted JPG</span>
-                <p className="text-neutral-600 dark:text-neutral-400">
-                  Produces authentic JPG files guaranteed to be accepted by visa applications, government forms, job portals, and school systems.
-                </p>
-              </div>
-            </div>
+            <h2 className="text-lg font-bold text-neutral-900 dark:text-white">Our Zero-Server-Upload Guarantee</h2>
+            <p className="text-sm text-neutral-700 dark:text-neutral-300">
+              Unlike traditional cloud converters, we operate on a strict zero-upload architecture:
+            </p>
+            <ul className="space-y-2 text-sm text-neutral-700 dark:text-neutral-300">
+              {[
+                ['Local RAM Processing', 'Files are decoded, resized, compressed, and encoded entirely within your browser tab.'],
+                ['No Server Storage', 'We do not have database buckets or upload endpoints for your media. We cannot see, store, or sell your images.'],
+                ['Offline Capability', 'Once the page assets are loaded, core conversions continue to work even if your internet connection drops.'],
+                ['No Watermarks or Artificial Limits', 'Convert high-resolution images and multi-page documents without paywalls or forced registrations.'],
+              ].map(([title, desc]) => (
+                <li key={title} className="flex gap-2">
+                  <CheckCircle className="w-4 h-4 mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                  <span><strong className="text-neutral-900 dark:text-white">{title}:</strong> {desc}</span>
+                </li>
+              ))}
+            </ul>
           </section>
 
           <section className="space-y-3 pt-2">
-            <h2 className="text-lg font-bold text-neutral-900 dark:text-white">Development &amp; Team</h2>
+            <h2 className="text-lg font-bold text-neutral-900 dark:text-white">Meet the Founder &amp; Lead Developer</h2>
+            <p className="text-sm font-semibold text-neutral-900 dark:text-white">
+              Abhimanyu Kumar — Full-Stack Developer &amp; Technical SEO Specialist
+            </p>
             <p className="text-sm text-neutral-700 dark:text-neutral-300">
-              JPGConverterTool is designed, built, and maintained by our{' '}
-              <a
-                href="https://www.linkedin.com/in/wordpress-seo-specialist-abhi/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-red-600 dark:text-red-400 font-semibold hover:underline"
-              >
-                developer
-              </a>{' '}
-              with a commitment to privacy, open web standards, and high-speed in-browser conversion utilities.
+              Hi, I'm Abhimanyu Kumar, a full-stack developer and technical SEO consultant with over 6 years of experience building WordPress, WooCommerce, and Next.js websites that prioritize performance, Core Web Vitals, and search visibility.
+            </p>
+            <p className="text-sm text-neutral-700 dark:text-neutral-300">
+              I founded JPGConverterTool to combine modern client-side web technologies with practical, everyday utility—proving that web tools can be lightning-fast, completely private, and accessible to everyone without intrusive ads or server tracking.
+            </p>
+            <p className="text-sm flex flex-wrap gap-x-4 gap-y-1">
+              <a href="https://www.linkedin.com/in/wordpress-seo-specialist-abhi/" target="_blank" rel="noopener noreferrer" className="text-red-600 dark:text-red-400 font-semibold hover:underline">Connect on LinkedIn</a>
+              <a href="https://github.com/jpgconvertertool" target="_blank" rel="noopener noreferrer" className="text-red-600 dark:text-red-400 font-semibold hover:underline">GitHub Profile</a>
+              <a href={`mailto:${supportEmail}`} className="text-red-600 dark:text-red-400 font-semibold hover:underline">Email Support</a>
             </p>
           </section>
 
           <section className="space-y-3 pt-2">
-            <h2 className="text-lg font-bold text-neutral-900 dark:text-white">Contact &amp; Inquiries</h2>
+            <h2 className="text-lg font-bold text-neutral-900 dark:text-white">How to Verify Our Privacy Claims</h2>
             <p className="text-sm text-neutral-700 dark:text-neutral-300">
-              For support, feature suggestions, or questions, contact our team directly at{' '}
-              <a href={`mailto:${supportEmail}`} className="text-red-600 dark:text-red-400 font-mono font-semibold hover:underline">
-                {supportEmail}
-              </a>.
+              We encourage technical users and security auditors to verify our architecture firsthand:
+            </p>
+            <ol className="list-decimal pl-5 space-y-1.5 text-sm text-neutral-700 dark:text-neutral-300">
+              <li>Open Browser DevTools (F12 or Right Click → Inspect) and navigate to the Network tab.</li>
+              <li>Select or drag an image into any converter on this site.</li>
+              <li>Observe that zero outgoing POST or PUT requests containing your file data are transmitted over the network.</li>
+              <li>Toggle Airplane Mode or disconnect Wi-Fi after page load—conversions will still complete successfully offline.</li>
+            </ol>
+          </section>
+
+          <section className="space-y-3 pt-2">
+            <h2 className="text-lg font-bold text-neutral-900 dark:text-white">Technology Stack</h2>
+            <p className="text-sm text-neutral-700 dark:text-neutral-300">
+              Our platform is engineered with modern web standards for maximum speed and compatibility:
+            </p>
+            <ul className="space-y-2 text-sm text-neutral-700 dark:text-neutral-300">
+              {[
+                ['Frontend Framework', 'React 19, TypeScript, and Vite for instant client-side rendering and code-splitting.'],
+                ['Image Processing Engine', 'HTML5 Canvas API, createImageBitmap, Web Workers, and specialized decoders (HEIC, AVIF, PDF.js).'],
+                ['Styling & Performance', 'Tailwind CSS with zero runtime bloat, semantic HTML5, and optimized Core Web Vitals (LCP, CLS, INP).'],
+                ['SEO Architecture', 'Prerendered standalone HTML landing pages, structured JSON-LD schema, and topical semantic interlinking.'],
+              ].map(([title, desc]) => (
+                <li key={title} className="flex gap-2">
+                  <CheckCircle className="w-4 h-4 mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                  <span><strong className="text-neutral-900 dark:text-white">{title}:</strong> {desc}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="text-sm pt-1">
+              <a href="https://jpgconvertertool.com/about/" className="text-red-600 dark:text-red-400 font-semibold hover:underline">Full About &amp; Testing Page →</a>
             </p>
           </section>
         </article>
