@@ -160,7 +160,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({
             </p>
             <p className="text-sm flex flex-wrap gap-x-4 gap-y-1">
               <a href="https://www.linkedin.com/in/wordpress-seo-specialist-abhi/" target="_blank" rel="noopener noreferrer" className="text-red-600 dark:text-red-400 font-semibold hover:underline">Connect on LinkedIn</a>
-              <a href="https://github.com/jpgconvertertool" target="_blank" rel="noopener noreferrer" className="text-red-600 dark:text-red-400 font-semibold hover:underline">GitHub Profile</a>
+              <a href="https://github.com/Aviimanyu" target="_blank" rel="noopener noreferrer" className="text-red-600 dark:text-red-400 font-semibold hover:underline">GitHub Profile</a>
               <a href={`mailto:${supportEmail}`} className="text-red-600 dark:text-red-400 font-semibold hover:underline">Email Support</a>
             </p>
           </section>
