@@ -107,28 +107,38 @@ export function calculateBatchProgress(files: FileProgressItem[]): BatchProgress
  */
 export function getProgressStatusText(
   metrics: BatchProgressMetrics,
-  activeFileName?: string
+  activeFileName?: string,
+  u?: (key: string, vars?: Record<string, string | number>) => string
 ): string {
-  if (metrics.total === 0) return 'No files queued';
+  if (metrics.total === 0) return u ? u('statusNoFiles') : 'No files queued';
 
   if (metrics.isComplete) {
     if (metrics.errors === 0) {
-      return metrics.total === 1
-        ? 'File converted successfully (100%)'
+      if (metrics.total === 1) return u ? u('statusOneDone') : 'File converted successfully (100%)';
+      return u
+        ? u('statusAllDone', { total: metrics.total })
         : `All ${metrics.total} files converted successfully (100%)`;
     }
-    return `${metrics.completed} of ${metrics.total} converted (${metrics.errors} error${metrics.errors > 1 ? 's' : ''})`;
+    return u
+      ? u('statusDoneErrors', { done: metrics.completed, total: metrics.total, errors: metrics.errors })
+      : `${metrics.completed} of ${metrics.total} converted (${metrics.errors} error${metrics.errors > 1 ? 's' : ''})`;
   }
 
   if (metrics.isProcessing) {
     const currentNumber = metrics.completed + metrics.errors + 1;
     if (activeFileName) {
-      return `Converting ${currentNumber} of ${metrics.total}: ${activeFileName} (${metrics.percent}%)`;
+      return u
+        ? u('statusConvertingNamed', { current: currentNumber, total: metrics.total, name: activeFileName, percent: metrics.percent })
+        : `Converting ${currentNumber} of ${metrics.total}: ${activeFileName} (${metrics.percent}%)`;
     }
-    return `Converting ${currentNumber} of ${metrics.total} files (${metrics.percent}%)`;
+    return u
+      ? u('statusConverting', { current: currentNumber, total: metrics.total, percent: metrics.percent })
+      : `Converting ${currentNumber} of ${metrics.total} files (${metrics.percent}%)`;
   }
 
-  return `Ready to convert ${metrics.total} file${metrics.total > 1 ? 's' : ''}`;
+  return u
+    ? u('statusReady', { total: metrics.total })
+    : `Ready to convert ${metrics.total} file${metrics.total > 1 ? 's' : ''}`;
 }
 
 /**
