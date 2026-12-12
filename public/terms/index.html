@@ -196,6 +196,42 @@
       .breadcrumb { align-items: center; }
       .footer-links { gap: 0 16px; }
     }
+
+    /* Language selector (matches homepage header) */
+    .header-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-shrink: 0; position: relative; z-index: 60; }
+    .header-actions .theme-toggle { position: static; margin-left: 0; }
+    .language-selector { position: relative; flex-shrink: 0; }
+    .language-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 6px 10px; border-radius: 8px; border: 1px solid #e5e5e5; background: #f5f5f5; color: #404040; cursor: pointer; font: inherit; font-size: 12px; font-weight: 500; line-height: 1; transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
+    .language-button:hover { background: #e5e5e5; }
+    .language-button:focus-visible, .language-menu a:focus-visible { outline: 2px solid #ef4444; outline-offset: 2px; }
+    .language-globe { width: 14px; height: 14px; color: #737373; flex-shrink: 0; }
+    .language-code { font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+    .language-chevron { width: 12px; height: 12px; color: #a3a3a3; flex-shrink: 0; transition: transform .2s ease; }
+    .language-button[aria-expanded="true"] .language-chevron { transform: rotate(180deg); }
+    .language-menu { position: absolute; right: 0; top: calc(100% + 8px); width: 224px; max-width: calc(100vw - 32px); max-height: 320px; overflow-y: auto; padding: 6px 0; border: 1px solid #e5e5e5; border-radius: 12px; background: #ffffff; box-shadow: 0 20px 25px -5px rgba(0,0,0,.1), 0 8px 10px -6px rgba(0,0,0,.1); z-index: 1000; }
+    .language-menu[hidden] { display: none; }
+    .language-menu-heading { margin: 0 0 4px; padding: 4px 12px; border-bottom: 1px solid #f5f5f5; color: #525252; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10px; letter-spacing: .05em; text-transform: uppercase; }
+    .language-menu a { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 8px 12px; color: #404040; font-size: 12px; line-height: 1.35; text-decoration: none; }
+    .language-menu a:hover { background: #f5f5f5; color: #404040; text-decoration: none; }
+    .language-menu a.is-current { background: rgba(254,242,242,.5); color: #dc2626; font-weight: 600; }
+    .language-flag { flex-shrink: 0; }
+    .language-check { width: 14px; height: 14px; margin-left: auto; color: #dc2626; flex-shrink: 0; }
+    html.dark .language-button { background: #171717; border-color: #262626; color: #d4d4d4; }
+    html.dark .language-button:hover { background: #262626; }
+    html.dark .language-menu { background: #0c0c0e; border-color: #262626; }
+    html.dark .language-menu-heading { border-bottom-color: #262626; color: #d4d4d4; }
+    html.dark .language-menu a { color: #d4d4d4; }
+    html.dark .language-menu a:hover { background: #262626; color: #d4d4d4; }
+    html.dark .language-menu a.is-current { background: rgba(69,10,10,.2); color: #f87171; }
+    html.dark .language-check { color: #f87171; }
+    @media (max-width: 1024px) {
+      .language-button, .language-menu a { min-height: 44px; }
+    }
+    @media (max-width: 639px) {
+      .brand { align-self: flex-start; max-width: calc(100% - 140px); }
+      .header-actions { position: absolute; right: 16px; top: 6px; margin-left: 0; }
+      .language-button { padding-left: 8px; padding-right: 8px; }
+    }
 </style>
 </head>
 <body>
@@ -208,7 +244,7 @@
         <a href="https://jpgconvertertool.com/png-to-jpg">PNG to JPG</a>
         <a href="https://jpgconvertertool.com/heic-to-jpg">HEIC to JPG</a>
         <a href="https://jpgconvertertool.com/compress-jpg">Compress JPG</a>
-      </nav><button type="button" class="theme-toggle" aria-label="Switch to dark mode">&#9790;</button>
+      </nav><div class="header-actions"><div class="language-selector"><button type="button" class="language-button" aria-label="Select display language" aria-haspopup="true" aria-expanded="false" aria-controls="language-menu"><svg class="language-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span class="language-code">EN</span><svg class="language-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="language-menu" id="language-menu" hidden><div class="language-menu-heading">Select Language (19)</div><a class="is-current" href="/terms/" hreflang="en" lang="en" aria-current="page"><span class="language-flag" aria-hidden="true">🇺🇸</span><span>English (US)</span><svg class="language-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></a><a href="/fr/terms" hreflang="fr" lang="fr"><span class="language-flag" aria-hidden="true">🇫🇷</span><span>Français</span></a><a href="/de/terms" hreflang="de" lang="de"><span class="language-flag" aria-hidden="true">🇩🇪</span><span>Deutsch</span></a><a href="/es/terms" hreflang="es" lang="es"><span class="language-flag" aria-hidden="true">🇪🇸</span><span>Español</span></a><a href="/it/terms" hreflang="it" lang="it"><span class="language-flag" aria-hidden="true">🇮🇹</span><span>Italiano</span></a><a href="/nl/terms" hreflang="nl" lang="nl"><span class="language-flag" aria-hidden="true">🇳🇱</span><span>Nederlands</span></a><a href="/pt/terms" hreflang="pt" lang="pt"><span class="language-flag" aria-hidden="true">🇧🇷</span><span>Português</span></a><a href="/ru/terms" hreflang="ru" lang="ru"><span class="language-flag" aria-hidden="true">🇷🇺</span><span>Русский</span></a><a href="/da/terms" hreflang="da" lang="da"><span class="language-flag" aria-hidden="true">🇩🇰</span><span>Dansk</span></a><a href="/sv/terms" hreflang="sv" lang="sv"><span class="language-flag" aria-hidden="true">🇸🇪</span><span>Svenska</span></a><a href="/nb/terms" hreflang="nb" lang="nb"><span class="language-flag" aria-hidden="true">🇳🇴</span><span>Norsk (Bokmål)</span></a><a href="/tr/terms" hreflang="tr" lang="tr"><span class="language-flag" aria-hidden="true">🇹🇷</span><span>Türkçe</span></a><a href="/vi/terms" hreflang="vi" lang="vi"><span class="language-flag" aria-hidden="true">🇻🇳</span><span>Tiếng Việt</span></a><a href="/th/terms" hreflang="th" lang="th"><span class="language-flag" aria-hidden="true">🇹🇭</span><span>ไทย</span></a><a href="/ko/terms" hreflang="ko" lang="ko"><span class="language-flag" aria-hidden="true">🇰🇷</span><span>한국어</span></a><a href="/zh-tw/terms" hreflang="zh-tw" lang="zh-tw"><span class="language-flag" aria-hidden="true">🇹🇼</span><span>繁體中文</span></a><a href="/uk/terms" hreflang="uk" lang="uk"><span class="language-flag" aria-hidden="true">🇺🇦</span><span>Українська</span></a><a href="/id/terms" hreflang="id" lang="id"><span class="language-flag" aria-hidden="true">🇮🇩</span><span>Bahasa Indonesia</span></a><a href="/ja/terms" hreflang="ja" lang="ja"><span class="language-flag" aria-hidden="true">🇯🇵</span><span>日本語</span></a></div></div><button type="button" class="theme-toggle" aria-label="Switch to dark mode">&#9790;</button></div>
     </div>
   </header>
   <main class="container">
@@ -244,5 +280,5 @@
       <p>© 2026 JPGConverterTool. All rights reserved. · Developed by <a href="https://jpgconvertertool.com/about/">Abhimanyu Kumar</a> · <a href="mailto:support.jpgconverter@gmail.com">support.jpgconverter@gmail.com</a></p>
     </div>
   </footer>
-<script>(function(){try{if(localStorage.getItem('jct-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}document.addEventListener('DOMContentLoaded',function(){var b=document.querySelector('.theme-toggle');if(!b)return;var sync=function(){b.textContent=document.documentElement.classList.contains('dark')?'\u2600':'\u263E';b.setAttribute('aria-label',document.documentElement.classList.contains('dark')?'Switch to light mode':'Switch to dark mode')};sync();b.addEventListener('click',function(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('jct-theme',d?'dark':'light')}catch(e){}sync()})})})();</script></body>
+<script>(function(){try{if(localStorage.getItem('jct-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}document.addEventListener('DOMContentLoaded',function(){var b=document.querySelector('.theme-toggle');if(!b)return;var sync=function(){b.textContent=document.documentElement.classList.contains('dark')?'\u2600':'\u263E';b.setAttribute('aria-label',document.documentElement.classList.contains('dark')?'Switch to light mode':'Switch to dark mode')};sync();b.addEventListener('click',function(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('jct-theme',d?'dark':'light')}catch(e){}sync()})})})();</script><script>(function(){var root=document.querySelector('.language-selector');if(!root)return;var button=root.querySelector('.language-button');var menu=root.querySelector('.language-menu');if(!button||!menu)return;var links=Array.prototype.slice.call(menu.querySelectorAll('a'));function close(refocus){menu.hidden=true;button.setAttribute('aria-expanded','false');if(refocus)button.focus();}function open(){menu.hidden=false;button.setAttribute('aria-expanded','true');}button.addEventListener('click',function(){if(menu.hidden){open();}else{close(false);}});document.addEventListener('click',function(event){if(!menu.hidden&&!root.contains(event.target))close(false);});document.addEventListener('keydown',function(event){if(event.key==='Escape'&&!menu.hidden){close(true);}});button.addEventListener('keydown',function(event){if(event.key==='ArrowDown'){event.preventDefault();open();if(links[0])links[0].focus();}});menu.addEventListener('keydown',function(event){var index=links.indexOf(document.activeElement);if(index<0)return;if(event.key==='ArrowDown'){event.preventDefault();links[Math.min(index+1,links.length-1)].focus();}else if(event.key==='ArrowUp'){event.preventDefault();if(index===0){close(true);}else{links[index-1].focus();}}else if(event.key==='Home'){event.preventDefault();links[0].focus();}else if(event.key==='End'){event.preventDefault();links[links.length-1].focus();}});})();</script></body>
 </html>
