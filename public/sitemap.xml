@@ -125,11 +125,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://jpgconvertertool.com/ppt-to-jpg</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://jpgconvertertool.com/raw-to-jpg</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -151,11 +146,6 @@
   </url>
   <url>
     <loc>https://jpgconvertertool.com/avif-to-jpg</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://jpgconvertertool.com/eps-to-jpg</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -190,11 +180,6 @@
     <loc>https://jpgconvertertool.com/contact</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://jpgconvertertool.com/sitemap</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
   </url>
 
   <!-- PNG Pillar Standalone Pages (added 2026-12-04) -->
@@ -269,5 +254,25 @@
     <loc>https://jpgconvertertool.com/webp-to-ico/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jpgconvertertool.com/jfif-to-jpg</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jpgconvertertool.com/jpf-to-jpg</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://jpgconvertertool.com/batch-jpg-converter</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jpgconvertertool.com/whatsapp-image-to-jpg</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>
