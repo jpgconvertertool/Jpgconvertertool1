@@ -1,10 +1,185 @@
-// 301 www.jpgconvertertool.com to the apex, on every request.
-// Runs before static assets are served; non-www requests pass through untouched.
+// Cloudflare Pages middleware:
+// 1. 301 www.jpgconvertertool.com to the apex, on every request.
+// 2. Return a real, branded 404 for genuinely unknown paths instead of
+//    letting the SPA fallback answer 200 with the homepage shell.
+//
+// Why middleware instead of public/404.html? On Cloudflare Pages a
+// 404.html can replace the SPA fallback, which would put every valid
+// clean-path app route (for example /png-to-jpg and /ru/png-to-jpg)
+// at risk. This allowlist passes every known route through untouched
+// with context.next() and only intercepts paths that match nothing.
+//
+// Allowlist sources (keep in sync when routes are added):
+// - LANGUAGES: KNOWN_LANGUAGES in src/App.tsx.
+// - APP_ROUTES: keys of FORMAT_SEO_MAP in src/data/formatSeoDetails.ts,
+//   plus the legacy 'seo'/'formats' views App.tsx special-cases.
+// - POLICY_ROUTES: PolicyPageType in src/components/PolicyPages.tsx.
+// - STANDALONE_ROUTES: directories under public/<slug>/index.html.
+// - STATIC_PATHS: files under public/, plus the built /index.html.
+// - /assets/*: Vite's content-hashed build assets (and the existing
+//   public/assets/ files), whose exact filenames change per build.
+
+const LANGUAGES = new Set([
+  'en', 'fr', 'de', 'es', 'it', 'nl', 'pt', 'ru', 'da', 'sv', 'nb',
+  'tr', 'vi', 'th', 'ko', 'zh-tw', 'uk', 'id', 'ja', 'ar',
+]);
+
+const APP_ROUTES = new Set([
+  'universal',
+  'tiff-to-pdf', 'png-to-jpg', 'jpg-to-word', 'word-to-jpg',
+  'heic-to-jpg', 'jpeg-to-jpg', 'compress-jpg', 'pdf-to-jpg',
+  'video-to-jpg', 'webp-to-jpg', 'psd-to-jpg', 'webp-to-png',
+  'jpg-to-text', 'image-to-text', 'bmp-to-jpg', 'gif-to-jpg',
+  'jfif-to-jpg', 'tiff-to-jpg', 'passport-photo-to-jpg',
+  'batch-jpg-converter', 'whatsapp-image-to-jpg', 'raw-to-jpg',
+  'svg-to-jpg', 'avif-to-jpg', 'jpf-to-jpg', 'oip-to-jpg',
+  'excel-to-jpg', 'heic-to-pdf', 'png-to-pdf', 'merge-jpg',
+  'html-to-jpg', 'compress-webp',
+  // Legacy views explicitly handled in src/App.tsx.
+  'seo', 'formats',
+]);
+
+const POLICY_ROUTES = new Set([
+  'about', 'privacy', 'terms', 'contact', 'cookies',
+]);
+
+const STANDALONE_ROUTES = new Set([
+  'about', 'avif-to-png', 'contact', 'cookies', 'heic-to-png',
+  'jpg-to-png', 'jpg-to-webp', 'methodology', 'pdf-to-png',
+  'png-converter', 'png-to-webp', 'privacy', 'terms',
+  'webp-converter', 'webp-to-gif', 'webp-to-ico', 'webp-to-jpg',
+  'webp-to-pdf', 'webp-to-png',
+]);
+
+// Any single-segment route the app or a standalone page can serve.
+// Language-prefixed variants (/ru/png-to-jpg, /fr/about, ...) use the
+// same set, matching how App.tsx parses clean paths.
+const PAGE_ROUTES = new Set([
+  ...APP_ROUTES,
+  ...POLICY_ROUTES,
+  ...STANDALONE_ROUTES,
+]);
+
+const STATIC_PATHS = new Set([
+  '/ads.txt',
+  '/apple-touch-icon.png',
+  '/favicon-512.png',
+  '/favicon.ico',
+  '/favicon.svg',
+  '/index',
+  '/index.html',
+  '/llm.txt',
+  '/llms.txt',
+  '/robots.txt',
+  '/sitemap.xml',
+  // Yandex verification file; the extensionless form is what the
+  // .html URL redirects to today, so allow both.
+  '/yandex_ca29f8a79dacf28e',
+  '/yandex_ca29f8a79dacf28e.html',
+]);
+
+function isKnownPath(pathname) {
+  let decoded;
+  try {
+    decoded = decodeURIComponent(pathname);
+  } catch {
+    return false;
+  }
+
+  const path = decoded.toLowerCase();
+  if (path === '/') return true;
+  if (STATIC_PATHS.has(path)) return true;
+  // Hashed build assets and existing public/assets files.
+  if (path.startsWith('/assets/') && path.length > '/assets/'.length) {
+    return true;
+  }
+
+  // Trailing-slash and duplicate-slash variants of valid routes keep
+  // behaving exactly as they do today.
+  const segments = path.split('/').filter(Boolean);
+
+  if (segments.length === 1) {
+    return PAGE_ROUTES.has(segments[0]) || LANGUAGES.has(segments[0]);
+  }
+  if (segments.length === 2) {
+    const [first, second] = segments;
+    // Language-prefixed app/policy/standalone route: /ru/png-to-jpg
+    if (LANGUAGES.has(first) && PAGE_ROUTES.has(second)) return true;
+    // Direct standalone document: /webp-to-jpg/index.html
+    if (STANDALONE_ROUTES.has(first) && second === 'index.html') return true;
+  }
+  return false;
+}
+
+const NOT_FOUND_HTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#dc2626">
+<title>Page Not Found | JPGConverterTool</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #0f172a; background: #fff; line-height: 1.6; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 48px 20px; }
+  .brand { display: inline-flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 800; color: #0f172a; text-decoration: none; min-height: 44px; }
+  .brand-mark { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; background: #dc2626; color: #fff; font-size: 16px; font-weight: 700; }
+  .brand span span { color: #dc2626; }
+  h1 { font-size: 34px; line-height: 1.2; margin: 28px 0 8px; }
+  p { color: #334155; margin: 0 0 20px; }
+  .tools { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .tools a { display: flex; align-items: center; min-height: 44px; padding: 10px 14px; border: 1px solid #e2e8f0; border-radius: 10px; color: #dc2626; font-weight: 600; text-decoration: none; }
+  .tools a:hover { border-color: #dc2626; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #0a0a0c; color: #e5e5e5; }
+    .brand { color: #fafafa; }
+    p { color: #d4d4d4; }
+    .tools a { border-color: #262626; color: #f87171; background: #111113; }
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">J</span><span>JPGConverter<span>Tool</span></span></a>
+    <h1>Page not found</h1>
+    <p>That page does not exist, or it may have moved. Try one of the main converters instead — they all run free in your browser, with no uploads and no sign-up.</p>
+    <ul class="tools">
+      <li><a href="/">JPG Converter (home)</a></li>
+      <li><a href="/png-to-jpg">PNG to JPG</a></li>
+      <li><a href="/heic-to-jpg">HEIC to JPG</a></li>
+      <li><a href="/webp-to-jpg/">WebP to JPG</a></li>
+      <li><a href="/compress-jpg">Compress JPG</a></li>
+      <li><a href="/png-converter/">PNG Converter</a></li>
+      <li><a href="/webp-converter/">WebP Converter</a></li>
+    </ul>
+  </main>
+</body>
+</html>
+`;
+
 export async function onRequest(context) {
   const url = new URL(context.request.url);
   if (url.hostname === 'www.jpgconvertertool.com') {
     url.hostname = 'jpgconvertertool.com';
     return Response.redirect(url.toString(), 301);
   }
-  return context.next();
+  if (isKnownPath(url.pathname)) {
+    return context.next();
+  }
+  // Function-generated responses do not get public/_headers applied,
+  // so set the same security headers explicitly here.
+  return new Response(NOT_FOUND_HTML, {
+    status: 404,
+    headers: {
+      'Content-Type': 'text/html; charset=UTF-8',
+      'Cache-Control': 'public, max-age=0, must-revalidate',
+      'Strict-Transport-Security': 'max-age=31536000',
+      'X-Content-Type-Options': 'nosniff',
+      'X-Frame-Options': 'SAMEORIGIN',
+      'Referrer-Policy': 'strict-origin-when-cross-origin',
+      'Permissions-Policy':
+        'camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()',
+    },
+  });
 }
