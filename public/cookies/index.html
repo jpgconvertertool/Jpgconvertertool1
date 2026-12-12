@@ -115,17 +115,61 @@
     /* Dark mode (matches homepage theme toggle) */
     html.dark body { background: #0a0a0c; color: #e5e5e5; }
     html.dark header, html.dark .site-header { background: rgba(10,10,12,.95); border-color: #262626; }
-    html.dark .brand, html.dark h1, html.dark h2, html.dark h3 { color: #fafafa; }
-    html.dark p, html.dark li, html.dark td, html.dark .intro { color: #d4d4d4; }
-    html.dark .card, html.dark .tool-card, html.dark .faq-item, html.dark .feature, html.dark .stat-card, html.dark section, html.dark article { background-color: #111113; border-color: #262626; }
+    html.dark .brand, html.dark h1, html.dark h2, html.dark h3,
+    html.dark .footer-heading, html.dark .dropzone-title, html.dark .file-name,
+    html.dark .quality-label, html.dark .group-heading { color: #fafafa; }
+    html.dark p, html.dark li, html.dark td, html.dark .intro,
+    html.dark .step-text, html.dark .feature-item, html.dark .related-card p,
+    html.dark .hub-card p, html.dark .faq-item p, html.dark .compare-item p,
+    html.dark .info-points, html.dark .info-note, html.dark .section-note,
+    html.dark .section-lead, html.dark .pillar-note, html.dark .options-note,
+    html.dark .options-row label, html.dark .privacy-note, html.dark .status-bar,
+    html.dark .file-sizes, html.dark .dropzone-hint, html.dark .action-hint,
+    html.dark .footer-blurb { color: #d4d4d4; }
+    html.dark .card, html.dark .tool-card, html.dark .faq-item, html.dark .feature,
+    html.dark .stat-card, html.dark section, html.dark article,
+    html.dark .tool-box, html.dark .step-card, html.dark .feature-item,
+    html.dark .related-card, html.dark .hub-card, html.dark .compare-item,
+    html.dark .file-item { background-color: #111113; border-color: #262626; }
+    html.dark .options-row, html.dark .quality-row, html.dark .privacy-note,
+    html.dark .info-box, html.dark .compare-box, html.dark .table-wrap { background-color: #161618; border-color: #262626; }
+    html.dark .card.blue, html.dark .card.teal, html.dark .card.purple, html.dark .card.amber { background-color: #111113; border-color: #262626; color: #d4d4d4; }
+    html.dark .badge { color: #f87171; }
     html.dark .dropzone, html.dark .upload-area { background-color: #161618; border-color: #404040; color: #e5e5e5; }
-    html.dark nav a, html.dark .site-nav a, html.dark footer a, html.dark .breadcrumb { color: #a3a3a3; }
+    html.dark .dropzone.drag-over { background-color: #2a1215; }
+    html.dark .compare-table th { background-color: #161618; color: #fafafa; border-color: #262626; }
+    html.dark .compare-table td { border-color: #262626; }
+    html.dark .btn-secondary, html.dark .btn-ghost { background-color: #161618; color: #fafafa; border-color: #404040; }
+    html.dark .btn-secondary:hover:not(:disabled), html.dark .btn-ghost:hover:not(:disabled) { background-color: #1f1f22; }
+    html.dark .quality-option { border-color: #404040; color: #e5e5e5; }
+    html.dark .quality-option.selected { background-color: #2a1215; color: #fca5a5; border-color: #dc2626; }
+    html.dark .file-badge { background-color: #2a1215; color: #f87171; }
+    html.dark .file-badge.error { background-color: #2a1215; color: #fca5a5; }
+    html.dark .error-banner { background-color: #2a1215; border-color: #7f1d1d; color: #fecaca; }
+    html.dark .file-thumb { background-color: #161618; border-color: #262626; }
+    html.dark .status-bar { border-color: #262626; }
+    html.dark a { color: #f87171; }
+    html.dark nav a, html.dark .site-nav a, html.dark footer a, html.dark .breadcrumb, html.dark .breadcrumb a { color: #a3a3a3; }
+    html.dark .main-nav a:hover { background-color: #1f1f22; color: #fafafa; }
+    html.dark .breadcrumb span[aria-current="page"] { color: #fafafa; }
     html.dark footer, html.dark .site-footer { background: #0a0a0c; border-color: #262626; color: #a3a3a3; }
+    html.dark .footer-copy { color: #a3a3a3; border-color: #262626; }
     html.dark input, html.dark select { background: #161618; color: #fafafa; border-color: #404040; }
     .theme-toggle { margin-left: auto; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 10px; border: 1px solid #e2e8f0; background: #f8fafc; color: #334155; cursor: pointer; font-size: 18px; flex-shrink: 0; }
     html.dark .theme-toggle { background: #161618; border-color: #262626; color: #fbbf24; }
     .header-inner { position: relative; }
-    @media (max-width: 860px) { .theme-toggle { position: absolute; right: 16px; top: 6px; margin-left: 0; } }
+    /* Header layout: nav scrolls internally so the toggle never leaves the viewport */
+    .brand { flex-shrink: 0; }
+    .footer-blurb { margin: 0; font-size: 14px; color: #475569; }
+    @media (min-width: 640px) {
+      .header-inner { gap: 12px; }
+      .main-nav { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+      .main-nav::-webkit-scrollbar { display: none; }
+    }
+    @media (max-width: 1024px) and (min-width: 640px) {
+      .main-nav a { padding: 6px 5px; font-size: 13px; }
+    }
+    @media (max-width: 639px) { .theme-toggle { position: absolute; right: 16px; top: 6px; margin-left: 0; } }
 </style>
 </head>
 <body>
@@ -165,10 +209,10 @@
         <li><a href="https://jpgconvertertool.com/methodology/">Methodology</a></li>
         <li><a href="https://jpgconvertertool.com/privacy">Privacy Policy</a></li>
         <li><a href="https://jpgconvertertool.com/terms">Terms of Service</a></li>
-        <li><a href="https://jpgconvertertool.com/cookies">Cookie Policy</a></li>
+        <li><a href="https://jpgconvertertool.com/cookies/">Cookie Policy</a></li>
         <li><a href="https://jpgconvertertool.com/contact">Contact</a></li>
       </ul>
-      <p>© 2026 JPGConverterTool. All rights reserved. · Developed by <a href="https://jpgconvertertool.com/about/">Abhimanyu Kumar</a> · support.jpgconverter@gmail.com</p>
+      <p>© 2026 JPGConverterTool. All rights reserved. · Developed by <a href="https://jpgconvertertool.com/about/">Abhimanyu Kumar</a> · <a href="mailto:support.jpgconverter@gmail.com">support.jpgconverter@gmail.com</a></p>
     </div>
   </footer>
 <script>(function(){try{if(localStorage.getItem('jct-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}document.addEventListener('DOMContentLoaded',function(){var b=document.querySelector('.theme-toggle');if(!b)return;var sync=function(){b.textContent=document.documentElement.classList.contains('dark')?'\u2600':'\u263E';b.setAttribute('aria-label',document.documentElement.classList.contains('dark')?'Switch to light mode':'Switch to dark mode')};sync();b.addEventListener('click',function(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('jct-theme',d?'dark':'light')}catch(e){}sync()})})})();</script></body>
