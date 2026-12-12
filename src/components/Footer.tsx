@@ -113,8 +113,9 @@ export const Footer: React.FC<FooterProps> = ({
               ].map((s) => (
                 <li key={s.id}>
                   <a
-                    href={`/${s.id}`}
+                    href={s.id === 'webp-to-jpg' ? '/webp-to-jpg/' : `/${s.id}`}
                     onClick={(e) => {
+                      if (s.id === 'webp-to-jpg') return;
                       e.preventDefault();
                       onSelectFormat(s.id);
                       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -211,7 +212,7 @@ export const Footer: React.FC<FooterProps> = ({
             </h4>
             <ul className="space-y-2 text-xs">
               {[
-                { id: 'jpeg-to-jpg', label: 'Compress JPG to Under 50KB' },
+                { id: 'jpeg-to-jpg', label: 'JPEG to JPG (Under 50KB)' },
                 { id: 'compress-jpg', label: 'Compress JPG' },
                 { id: 'compress-webp', label: 'Compress WebP' },
                 { id: 'merge-jpg', label: 'Merge Multiple JPGs' },
@@ -325,11 +326,17 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
           <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 text-xs text-neutral-600 dark:text-neutral-400">
             <a
-              href="/about"
-              onClick={(e) => { e.preventDefault(); onNavigatePolicy && onNavigatePolicy('about'); }}
+              href="/about/"
               className="hover:text-neutral-900 dark:hover:text-white transition-colors"
             >
               About
+            </a>
+            <span>·</span>
+            <a
+              href="/methodology/"
+              className="hover:text-neutral-900 dark:hover:text-white transition-colors"
+            >
+              Methodology
             </a>
             <span>·</span>
             <a

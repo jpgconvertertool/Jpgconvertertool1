@@ -257,9 +257,10 @@ export const Header: React.FC<HeaderProps> = ({
                               {category.tools.map((tool) => {
                                 const isSelected = activeFormat === tool.id;
                                 return (
-                                  <button
+                                  <a
                                     key={tool.id}
-                                    onClick={() => handleSelectTool(tool.id)}
+                                    href={tool.id === 'webp-to-jpg' ? '/webp-to-jpg/' : tool.id === 'universal' ? '/' : `/${tool.id}`}
+                                    onClick={(e) => { if (tool.id !== 'webp-to-jpg') { e.preventDefault(); handleSelectTool(tool.id); } }}
                                     className={`w-full text-left px-2.5 py-1.5 rounded-lg transition-colors group flex items-start justify-between gap-1.5 ${
                                       isSelected
                                         ? 'bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 font-semibold'
@@ -282,7 +283,7 @@ export const Header: React.FC<HeaderProps> = ({
                                     {isSelected && (
                                       <Check className="w-3.5 h-3.5 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
                                     )}
-                                  </button>
+                                  </a>
                                 );
                               })}
                             </div>
@@ -312,9 +313,10 @@ export const Header: React.FC<HeaderProps> = ({
               {quickLinks.map((link) => {
                 const isSelected = activeFormat === link.id;
                 return (
-                  <button
+                  <a
                     key={link.id}
-                    onClick={() => handleSelectTool(link.id)}
+                    href={`/${link.id}`}
+                    onClick={(e) => { e.preventDefault(); handleSelectTool(link.id); }}
                     className={`hidden min-[1600px]:inline-block px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
                       isSelected
                         ? 'bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 font-semibold shadow-2xs'
@@ -322,7 +324,7 @@ export const Header: React.FC<HeaderProps> = ({
                     }`}
                   >
                     {link.label}
-                  </button>
+                  </a>
                 );
               })}
             </nav>
@@ -338,25 +340,26 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             {/* Quick About & Contact Links on Desktop */}
             <div className="hidden md:flex items-center gap-1 border-r border-neutral-200 dark:border-neutral-800 pr-2 mr-1 text-xs font-medium text-neutral-600 dark:text-neutral-400">
-              <button
-                onClick={() => onNavigatePolicy && onNavigatePolicy('about')}
+              <a
+                href="/about/"
                 className="px-2 py-1.5 rounded hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-850 transition-colors"
               >
                 About
-              </button>
-              <button
-                onClick={() => onNavigatePolicy && onNavigatePolicy('privacy')}
+              </a>
+              <a
+                href="/methodology/"
                 className="px-2 py-1.5 rounded hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-850 transition-colors"
               >
-                Privacy
-              </button>
-              <button
-                onClick={() => onNavigatePolicy && onNavigatePolicy('contact')}
+                Methodology
+              </a>
+              <a
+                href="/contact"
+                onClick={(e) => { e.preventDefault(); onNavigatePolicy && onNavigatePolicy('contact'); }}
                 className="px-2 py-1.5 rounded text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors flex items-center gap-1"
               >
                 <Mail className="w-3 h-3" />
                 <span>Contact</span>
-              </button>
+              </a>
             </div>
 
             {/* Language Selector Dropdown */}
