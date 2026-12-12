@@ -24,6 +24,8 @@
         "name": "JPGConverterTool",
         "url": "https://jpgconvertertool.com/",
         "email": "support.jpgconverter@gmail.com",
+        "foundingDate": "2018",
+        "foundingLocation": { "@type": "Place", "name": "New York, USA" },
         "founder": { "@id": "https://jpgconvertertool.com/about/#founder" }
       },
       {
@@ -132,6 +134,7 @@
       <span class="badge">About Us</span>
       <h1>About JPGConverterTool</h1>
       <p class="intro">Built for zero-upload privacy, Core Web Vitals speed, and professional image conversion.</p>
+      <p>Founded in <strong>2018</strong> in <strong>New York, USA</strong>. Last reviewed and updated: December 12, 2026.</p>
 
       <div class="cards">
         <div class="card blue"><strong>100% Client-Side</strong>Canvas API &amp; Web Workers</div>
@@ -179,6 +182,29 @@
         <li><strong>Image Processing Engine:</strong> HTML5 Canvas API, createImageBitmap, Web Workers, and specialized decoders (HEIC, AVIF, PDF.js).</li>
         <li><strong>Styling &amp; Performance:</strong> Tailwind CSS with zero runtime bloat, semantic HTML5, and optimized Core Web Vitals (LCP, CLS, INP).</li>
         <li><strong>SEO Architecture:</strong> Prerendered standalone HTML landing pages, structured JSON-LD schema, and topical semantic interlinking.</li>
+      </ul>
+
+      <h2>How We Test &amp; Verify Output</h2>
+      <p>Every converter is tested against real files before release and after engine changes:</p>
+      <ul class="checks">
+        <li><strong>Color accuracy:</strong> output is checked for sRGB color profile preservation so photos do not shift hue between the original and the converted file.</li>
+        <li><strong>JPEG quality benchmarks:</strong> quality settings are compared at 70%, 80%, 90% and 92% for file size versus visible artifacting on photos, screenshots and text.</li>
+        <li><strong>Format coverage:</strong> JPG, PNG, WebP, HEIC, AVIF, GIF, TIFF, PSD, BMP, SVG and PDF inputs are converted in current Chrome, Edge, Firefox and Safari.</li>
+        <li><strong>Transparency handling:</strong> alpha channels are verified on PNG/WebP output and flattened onto white for JPG and PDF, never black.</li>
+        <li><strong>Privacy verification:</strong> the Network tab test above is re-run on every release to confirm zero file uploads.</li>
+      </ul>
+      <p>Full details: <a href="https://jpgconvertertool.com/methodology/">our conversion methodology</a>.</p>
+
+      <h2>Free Forever — Our Business Model</h2>
+      <p>JPGConverterTool is free to use with no subscriptions, no watermarks, no 2-file limits, no server storage and no forced registration. Because conversion runs on your device, our running costs stay low; the site is supported by unobtrusive advertising, which never gets access to your files.</p>
+
+      <h2>Release History</h2>
+      <ul class="checks">
+        <li><strong>2018:</strong> JPGConverterTool founded in New York, USA.</li>
+        <li><strong>2026:</strong> HEIC and AVIF decoding added for iPhone and modern web photos.</li>
+        <li><strong>2026:</strong> PDF-to-PNG rendering at 150/300 DPI and animated WebP-to-GIF conversion.</li>
+        <li><strong>December 2026:</strong> WebP pillar launched — WebP Converter hub plus WebP to JPG, PNG to WebP, JPG to WebP, WebP to PDF and WebP to ICO.</li>
+        <li><strong>December 2026:</strong> standalone About and Methodology pages with founder profile and privacy verification steps.</li>
       </ul>
     </article>
   </main>
