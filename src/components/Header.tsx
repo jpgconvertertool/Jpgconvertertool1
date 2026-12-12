@@ -353,7 +353,7 @@ export const Header: React.FC<HeaderProps> = ({
                 Methodology
               </a>
               <a
-                href="/contact"
+                href="/contact/"
                 onClick={(e) => { e.preventDefault(); onNavigatePolicy && onNavigatePolicy('contact'); }}
                 className="px-2 py-1.5 rounded text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors flex items-center gap-1"
               >

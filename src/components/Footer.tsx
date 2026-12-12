@@ -340,7 +340,7 @@ export const Footer: React.FC<FooterProps> = ({
             </a>
             <span>·</span>
             <a
-              href="/privacy"
+              href="/privacy/"
               onClick={(e) => { e.preventDefault(); onNavigatePolicy && onNavigatePolicy('privacy'); }}
               className="hover:text-neutral-900 dark:hover:text-white transition-colors"
             >
@@ -348,7 +348,7 @@ export const Footer: React.FC<FooterProps> = ({
             </a>
             <span>·</span>
             <a
-              href="/terms"
+              href="/terms/"
               onClick={(e) => { e.preventDefault(); onNavigatePolicy && onNavigatePolicy('terms'); }}
               className="hover:text-neutral-900 dark:hover:text-white transition-colors"
             >
@@ -356,7 +356,7 @@ export const Footer: React.FC<FooterProps> = ({
             </a>
             <span>·</span>
             <a
-              href="/cookies"
+              href="/cookies/"
               onClick={(e) => { e.preventDefault(); onNavigatePolicy && onNavigatePolicy('cookies'); }}
               className="hover:text-neutral-900 dark:hover:text-white transition-colors"
             >
@@ -364,7 +364,7 @@ export const Footer: React.FC<FooterProps> = ({
             </a>
             <span>·</span>
             <a
-              href="/contact"
+              href="/contact/"
               onClick={(e) => { e.preventDefault(); onNavigatePolicy && onNavigatePolicy('contact'); }}
               className="hover:text-red-600 dark:text-red-400 font-medium transition-colors flex items-center gap-1"
             >

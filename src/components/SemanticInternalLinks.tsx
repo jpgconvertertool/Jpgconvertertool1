@@ -292,7 +292,7 @@ export const SemanticInternalLinks: React.FC<SemanticInternalLinksProps> = ({
   activeFormat,
   onSelectFormat,
 }) => {
-  const toolHref = (id: string) => (id === 'universal' ? '/' : `/${id}`);
+  const toolHref = (id: string) => (id === 'universal' ? '/' : id === 'webp-to-jpg' || id === 'webp-to-png' ? `/${id}/` : `/${id}`);
   const handleSelect = (e: React.MouseEvent, id: string) => {
     e.preventDefault();
     onSelectFormat(id);
