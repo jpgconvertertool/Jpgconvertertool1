@@ -162,7 +162,7 @@
 
   <!-- Trust, Methodology & Compliance (E-E-A-T) -->
   <url>
-    <loc>https://jpgconvertertool.com/about</loc>
+    <loc>https://jpgconvertertool.com/about/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
