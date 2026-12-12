@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conversion Methodology - How We Test &amp; Verify | JPGConverterTool</title>
+  <meta name="description" content="How JPGConverterTool converts images in your browser: Canvas decoding, sRGB color handling, JPEG quality benchmarks, transparency rules, format testing and zero-upload verification." />
+  <link rel="canonical" href="https://jpgconvertertool.com/methodology/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Conversion Methodology - How We Test &amp; Verify | JPGConverterTool" />
+  <meta property="og:description" content="Zero-upload privacy, Core Web Vitals speed, and professional image conversion — built by Abhimanyu Kumar." />
+  <meta property="og:url" content="https://jpgconvertertool.com/methodology/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Conversion Methodology - How We Test &amp; Verify | JPGConverterTool" />
+  <meta name="twitter:description" content="Zero-upload privacy, Core Web Vitals speed, and professional image conversion." />
+  <link rel="icon" href="https://jpgconvertertool.com/favicon.ico" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://jpgconvertertool.com/#organization",
+        "name": "JPGConverterTool",
+        "url": "https://jpgconvertertool.com/",
+        "email": "support.jpgconverter@gmail.com",
+        "foundingDate": "2018",
+        "foundingLocation": { "@type": "Place", "name": "New York, USA" },
+        "founder": { "@id": "https://jpgconvertertool.com/methodology/#founder" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://jpgconvertertool.com/methodology/#founder",
+        "name": "Abhimanyu Kumar",
+        "jobTitle": "Founder & Lead Developer",
+        "description": "Full-stack developer and technical SEO consultant with over 6 years of experience building WordPress, WooCommerce, and Next.js websites.",
+        "worksFor": { "@id": "https://jpgconvertertool.com/#organization" },
+        "sameAs": [
+          "https://www.linkedin.com/in/wordpress-seo-specialist-abhi/",
+          "https://github.com/Aviimanyu"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://jpgconvertertool.com/#website",
+        "name": "JPGConverterTool",
+        "url": "https://jpgconvertertool.com/",
+        "publisher": { "@id": "https://jpgconvertertool.com/#organization" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://jpgconvertertool.com/methodology/#webpage",
+        "url": "https://jpgconvertertool.com/methodology/",
+        "name": "About Us - Founder, Privacy Architecture & Mission | JPGConverterTool",
+        "isPartOf": { "@id": "https://jpgconvertertool.com/#website" },
+        "about": { "@id": "https://jpgconvertertool.com/#organization" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://jpgconvertertool.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Methodology", "item": "https://jpgconvertertool.com/methodology/" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <meta name="google-adsense-account" content="ca-pub-5172676774365667" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5172676774365667" crossorigin="anonymous"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #0f172a; background: #fff; line-height: 1.6; }
+    a { color: #2563eb; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { width: 100%; max-width: 920px; margin: 0 auto; padding: 0 16px; }
+    .site-header { border-bottom: 1px solid #e2e8f0; }
+    .header-inner { display: flex; flex-direction: column; gap: 10px; padding: 12px 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 18px; color: #0f172a; }
+    .brand-mark { background: #2563eb; color: #fff; font-size: 11px; font-weight: 800; padding: 5px 6px; border-radius: 6px; }
+    .main-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    .main-nav a { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 10px; border-radius: 8px; font-size: 14px; font-weight: 500; color: #334155; }
+    .main-nav a:hover { background: #f1f5f9; text-decoration: none; }
+    main { padding: 16px 0 40px; }
+    .breadcrumb { display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; color: #64748b; margin-bottom: 8px; }
+    .badge { font-size: 12px; font-weight: 700; letter-spacing: .08em; color: #2563eb; text-transform: uppercase; }
+    h1 { font-size: 30px; line-height: 1.2; margin: 6px 0 8px; }
+    h2 { font-size: 20px; margin: 28px 0 8px; }
+    .intro { color: #0f766e; font-weight: 500; margin: 0 0 16px; }
+    .cards { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 16px 0; }
+    .card { border: 1px solid; border-radius: 10px; padding: 14px; font-size: 14px; }
+    .card strong { display: block; font-size: 15px; }
+    .card.blue { background: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; }
+    .card.teal { background: #f0fdfa; border-color: #99f6e4; color: #134e4a; }
+    .card.purple { background: #faf5ff; border-color: #e9d5ff; color: #581c87; }
+    .card.amber { background: #fffbeb; border-color: #fde68a; color: #78350f; }
+    ul.checks { list-style: none; padding: 0; }
+    ul.checks li { padding-left: 26px; position: relative; margin: 8px 0; }
+    ul.checks li::before { content: "✓"; position: absolute; left: 0; color: #059669; font-weight: 700; }
+    .founder-links a { font-weight: 600; margin-right: 16px; }
+    footer { border-top: 1px solid #e2e8f0; padding: 24px 0; font-size: 14px; color: #475569; }
+    .footer-links { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 0; }
+    @media (min-width: 640px) {
+      .header-inner { flex-direction: row; align-items: center; justify-content: space-between; }
+      .main-nav { flex-wrap: nowrap; }
+      .main-nav a { padding: 6px 7px; font-size: 13.5px; white-space: nowrap; }
+      h1 { font-size: 36px; }
+      .cards { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (max-width: 639px) {
+      .main-nav { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; max-width: 100%; }
+      .main-nav::-webkit-scrollbar { display: none; }
+      .main-nav a { min-height: 44px; padding: 10px 12px; white-space: nowrap; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://jpgconvertertool.com/"><span class="brand-mark" aria-hidden="true">JPG</span>JPGConverterTool</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="https://jpgconvertertool.com/webp-converter/">WebP Converter</a>
+        <a href="https://jpgconvertertool.com/png-converter/">PNG Converter</a>
+        <a href="https://jpgconvertertool.com/png-to-jpg/">PNG to JPG</a>
+        <a href="https://jpgconvertertool.com/heic-to-jpg/">HEIC to JPG</a>
+        <a href="https://jpgconvertertool.com/compress-jpg/">Compress JPG</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="https://jpgconvertertool.com/">Home</a> <span aria-hidden="true">&gt;</span> <span>Methodology</span>
+    </nav>
+    <article>
+      <span class="badge">Methodology</span>
+      <h1>How JPGConverterTool Converts and Tests Images</h1>
+      <p class="intro">The exact process behind every conversion — and how we verify the output is correct, private and true to the original.</p>
+      <p>Maintained by <a href="https://jpgconvertertool.com/about/">Abhimanyu Kumar</a>, Founder &amp; Lead Developer. Founded 2018, New York, USA. Last reviewed and updated: December 12, 2026.</p>
+
+      <h2>Conversion Process</h2>
+      <ol>
+        <li><strong>Decode locally:</strong> your file is decoded in the browser tab using createImageBitmap and the Canvas API, with specialized decoders for HEIC (heic2any), PDF (PDF.js) and animated WebP.</li>
+        <li><strong>Transform in memory:</strong> resizing, rotation, background flattening and quality scaling happen on an in-memory canvas. Nothing is transmitted.</li>
+        <li><strong>Encode to target format:</strong> the canvas is encoded as JPG, PNG, WebP, GIF, PDF or ICO at the quality you selected.</li>
+        <li><strong>Download directly:</strong> the result is saved from browser memory to your device, individually or as a ZIP batch (JSZip).</li>
+      </ol>
+
+      <h2>Color Handling</h2>
+      <p>Images are processed in the sRGB color space, the standard for web, email, forms and office documents. We test that skin tones, brand colors and gradients do not shift between source and output, and that wide-gamut phone photos (Display P3) convert to sRGB without looking washed out.</p>
+
+      <h2>JPEG Quality Benchmarks</h2>
+      <ul class="checks">
+        <li><strong>92% (default for WebP to JPG):</strong> visually lossless for photos at a sensible file size.</li>
+        <li><strong>90% (default for WebP output):</strong> the balance point where WebP is typically 25–35% smaller than JPG at similar quality.</li>
+        <li><strong>80%:</strong> recommended for large web galleries where page weight matters more than pixel-level detail.</li>
+        <li><strong>70%:</strong> smallest files for email and upload limits; text and sharp edges soften first.</li>
+      </ul>
+      <p>Each release is checked at these settings against photos, screenshots and scanned documents for visible artifacting.</p>
+
+      <h2>Transparency Rules</h2>
+      <ul class="checks">
+        <li>PNG and WebP output preserve the alpha channel exactly.</li>
+        <li>JPG and PDF have no transparency, so transparent areas are flattened onto white — never black — matching how documents and forms expect them.</li>
+        <li>ICO favicons are centered on a transparent square at the size you choose (16–256px).</li>
+      </ul>
+
+      <h2>Format Testing</h2>
+      <p>Inputs tested before release: JPG/JPEG, PNG, WebP (still and animated), HEIC/HEIF, AVIF, GIF, TIFF, PSD, BMP, SVG, PDF and Word documents, in current Chrome, Edge, Firefox and Safari on desktop and mobile. Batch queues are tested for memory stability so large sets convert without freezing the tab.</p>
+
+      <h2>Zero-Upload Verification</h2>
+      <ol>
+        <li>Open Browser DevTools (F12) and go to the Network tab.</li>
+        <li>Convert any image on this site.</li>
+        <li>Confirm zero outgoing POST or PUT requests contain your file data.</li>
+        <li>Disconnect Wi-Fi after page load — conversions still complete offline.</li>
+      </ol>
+
+      <h2>Limitations We State Honestly</h2>
+      <ul class="checks">
+        <li>Converting a raster image to SVG does not create true vector artwork, so we do not offer a fake "vectorizer".</li>
+        <li>Upscaling cannot invent detail; small sources stretched to A4 or 256px icons will look soft.</li>
+        <li>Animated formats keep animation only where the target format supports it (for example WebP to GIF).</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container">
+      <ul class="footer-links">
+        <li><a href="https://jpgconvertertool.com/about/">About Us</a></li>
+        <li><a href="https://jpgconvertertool.com/privacy">Privacy Policy</a></li>
+        <li><a href="https://jpgconvertertool.com/terms">Terms of Service</a></li>
+        <li><a href="https://jpgconvertertool.com/cookies">Cookie Policy</a></li>
+        <li><a href="https://jpgconvertertool.com/contact">Contact</a></li>
+      </ul>
+      <p>© JPGConverterTool — free, private, in-browser image conversion. Your files never leave your device.</p>
+    </div>
+  </footer>
+</body>
+</html>
