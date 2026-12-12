@@ -162,22 +162,22 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://jpgconvertertool.com/privacy</loc>
+    <loc>https://jpgconvertertool.com/privacy/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://jpgconvertertool.com/terms</loc>
+    <loc>https://jpgconvertertool.com/terms/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://jpgconvertertool.com/cookies</loc>
+    <loc>https://jpgconvertertool.com/cookies/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://jpgconvertertool.com/contact</loc>
+    <loc>https://jpgconvertertool.com/contact/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
