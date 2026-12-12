@@ -1,0 +1,16 @@
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
+
+# Vite emits content-hashed JS/CSS under /assets (for example
+# index-<hash>.js and jszip.min-<hash>.js). Cache only those hashed
+# JS/CSS filenames immutably; do not apply this to the non-hashed
+# files that also live under /assets/aistudio/.
+/assets/*-*.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/*-*.css
+  Cache-Control: public, max-age=31536000, immutable
