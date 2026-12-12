@@ -314,14 +314,12 @@ export const Footer: React.FC<FooterProps> = ({
             <span>© 2026 JPGConverterTool. All rights reserved.</span>
             <span aria-hidden="true" className="hidden sm:inline">·</span>
             <span>
-              Developed by the{' '}
+              Developed by{' '}
               <a
-                href="https://www.linkedin.com/in/wordpress-seo-specialist-abhi/"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/about/"
                 className="text-neutral-700 dark:text-neutral-300 hover:text-red-600 dark:hover:text-red-400 underline underline-offset-2 transition-colors font-medium"
               >
-                developer
+                Abhimanyu Kumar
               </a>
             </span>
           </div>
