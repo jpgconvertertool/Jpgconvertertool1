@@ -14,6 +14,7 @@ import { SemanticLandingContent } from './components/SemanticLandingContent.tsx'
 import { TRANSLATIONS } from './data/translations.ts';
 import { getFormatSeoMetadata, FORMAT_SEO_MAP } from './data/formatSeoDetails.ts';
 import { localizedToolHeading, localizedToolSubtitle, patternUi } from './data/uiTranslations.ts';
+import { trackPageView } from './utils/analytics.ts';
 
 function AppContent() {
   const [activeFormat, setActiveFormat] = useState<string>('universal');
@@ -28,6 +29,10 @@ function AppContent() {
 
   const activePolicyPageRef = React.useRef(activePolicyPage);
   activePolicyPageRef.current = activePolicyPage;
+
+  // The GA4 config tag counts the initial document load. Remember that view
+  // so only later in-app route/tool changes emit an explicit page_view.
+  const lastTrackedPageRef = React.useRef<string | null>(null);
 
   // Handle RTL direction when switching to Arabic
   useEffect(() => {
@@ -180,6 +185,17 @@ function AppContent() {
         document.head.appendChild(canonicalEl);
       }
       canonicalEl.setAttribute('href', canonicalUrl);
+
+      if (lastTrackedPageRef.current === null) {
+        lastTrackedPageRef.current = canonicalUrl;
+      } else if (lastTrackedPageRef.current !== canonicalUrl) {
+        lastTrackedPageRef.current = canonicalUrl;
+        trackPageView({
+          page_location: canonicalUrl,
+          page_path: new URL(canonicalUrl).pathname,
+          page_title: pageTitle,
+        });
+      }
     };
 
     handleHash();
