@@ -307,6 +307,19 @@ export const FORMAT_SEO_MAP: Record<string, FormatSeoMetadata> = {
     canonicalUrl: 'https://jpgconvertertool.com/gif-to-jpg',
     category: 'images'
   },
+  'jpg-to-pdf': {
+    id: 'jpg-to-pdf',
+    title: 'JPG to PDF Converter - Convert JPG to PDF Online Free',
+    description:
+      'Convert JPG images to a PDF document in your browser. Combine several photos into one multi-page PDF, or save each as its own file. Free, no uploads.',
+    h1: 'Convert JPG to PDF Online Free',
+    subtitle:
+      'Turn JPG photos and scans into a clean PDF document, right in your browser.',
+    primaryKeyword: 'jpg to pdf',
+    gscQueries: ['jpg to pdf', 'jpg to pdf converter', 'convert jpg to pdf', 'jpeg to pdf'],
+    canonicalUrl: 'https://jpgconvertertool.com/jpg-to-pdf',
+    category: 'documents'
+  },
   'jfif-to-jpg': {
     id: 'jfif-to-jpg',
     title: 'JFIF to JPG Converter - Fix & Convert JFIF to Standard JPG',

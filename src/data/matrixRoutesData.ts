@@ -61,6 +61,16 @@ export const MATRIX_ROUTES: MatrixRoute[] = [
     acceptTypes: '.tiff,.tif,image/tiff',
   },
   {
+    id: 'jpg-to-pdf',
+    label: 'JPG to PDF',
+    category: 'Documents & OCR',
+    targetQuery: 'jpg to pdf converter',
+    microLabel: 'Combine JPG Photos into One Multi-Page PDF Document',
+    badge: 'Popular',
+    accentColor: 'text-red-600',
+    acceptTypes: 'image/jpeg,.jpg,.jpeg',
+  },
+  {
     id: 'pdf-to-jpg',
     label: 'PDF to JPG',
     category: 'Documents & OCR',

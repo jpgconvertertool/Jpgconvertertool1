@@ -492,6 +492,20 @@ export const KEYWORD_CLUSTERS: KeywordCluster[] = [
     priority: 'P1',
     description: 'Pillar page for the OCR cluster. Extracts text from JPG, PNG and scanned images with OCR that runs 100% in the browser, and anchors internal links for jpg-to-text and jpg-to-word.',
     features: ['In-browser OCR, no uploads', 'JPG, PNG and scan support', 'Editable extracted text', 'Copy or download as TXT']
+  },
+  {
+    id: 'CL-30',
+    name: 'JPG to PDF Converter',
+    primaryKeyword: 'jpg to pdf',
+    supportingKeywords: ['jpg to pdf converter', 'convert jpg to pdf', 'jpeg to pdf', 'jpg to pdf free'],
+    searchIntent: 'Transactional / Tool',
+    recommendedPageType: 'Dedicated Tool Spoke',
+    proposedUrl: 'https://jpgconvertertool.com/jpg-to-pdf',
+    volumeTier: '>10,000 / mo',
+    kd: 'Hard (60+)',
+    priority: 'P2',
+    description: 'Converts JPG photos and scans into a real PDF document in the browser, with a combined multi-page download. Already receiving GSC impressions (38 at position 25.7 for the Russian query) with no dedicated tool.',
+    features: ['Real PDF output, no uploads', 'Combine multiple JPGs into one PDF', 'A4 page sizing with margins', 'Batch ZIP download']
   }
 ];
 
