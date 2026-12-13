@@ -37,6 +37,11 @@ import { MATRIX_ROUTES, getMatrixRoute } from '../data/matrixRoutesData.ts';
 import { createDocxFromText } from '../utils/docxExporter.ts';
 import { ConversionProgressBar } from './ConversionProgressBar.tsx';
 import { calculateBatchProgress, estimateTimeRemainingMs } from '../utils/conversionProgress.ts';
+import {
+  getAnalyticsFileType,
+  getAnalyticsFileTypes,
+  trackAnalyticsEvent,
+} from '../utils/analytics.ts';
 
 interface ConvertedFileItem {
   id: string;
@@ -224,8 +229,20 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
     return { blob: outputBlob, size: outputSize, text: extractedText };
   };
 
-  const handleAddFiles = async (newFiles: File[]) => {
+  const handleAddFiles = async (
+    newFiles: File[],
+    source: 'user' | 'synthetic' = 'user'
+  ) => {
     if (newFiles.length === 0) return;
+    const toolSlug = activeFormat;
+    if (source === 'user') {
+      newFiles.forEach((file) => {
+        trackAnalyticsEvent('file_added', {
+          tool: toolSlug,
+          file_type: getAnalyticsFileType(file),
+        });
+      });
+    }
     setIsProcessing(true);
     setBatchStartTime(Date.now());
     const validItems: ConvertedFileItem[] = [];
@@ -250,6 +267,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
 
     setFiles((prev) => [...prev, ...validItems]);
 
+    const convertedItems: ConvertedFileItem[] = [];
     for (const item of validItems) {
       setActiveProcessingFileName(item.name);
       try {
@@ -265,6 +283,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
         });
 
         const result = await processImageToJpg(img, item.name, targetKb);
+        if (source === 'user') convertedItems.push(item);
         const convUrl = URL.createObjectURL(result.blob);
 
         setFiles((prev) =>
@@ -291,6 +310,14 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
       }
     }
 
+    if (convertedItems.length > 0) {
+      trackAnalyticsEvent('conversion_completed', {
+        tool: toolSlug,
+        file_type: getAnalyticsFileTypes(convertedItems),
+        file_count: convertedItems.length,
+      });
+    }
+
     setActiveProcessingFileName(undefined);
     setIsProcessing(false);
   };
@@ -303,6 +330,10 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
+    trackAnalyticsEvent('download_completed', {
+      tool: activeFormat,
+      download_type: 'single',
+    });
     showToast(u('downloadedFile', { name: getOutputJpgFilename(item.name) }));
   };
 
@@ -315,6 +346,10 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
+    trackAnalyticsEvent('download_completed', {
+      tool: activeFormat,
+      download_type: 'single',
+    });
     showToast(u('exportedDocx', { name: a.download }));
   };
 
@@ -346,6 +381,10 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
+    trackAnalyticsEvent('download_completed', {
+      tool: activeFormat,
+      download_type: 'zip',
+    });
     showToast(u('downloadedZip', { n: doneFiles.length }));
   };
 
@@ -382,7 +421,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
           const file = new File([b], cfg.name, { type: 'image/png' });
           generatedFiles.push(file);
           if (generatedFiles.length === demoConfigs.length) {
-            handleAddFiles(generatedFiles);
+            handleAddFiles(generatedFiles, 'synthetic');
           }
         }
       }, 'image/png');
@@ -708,7 +747,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
                   c.toBlob((b) => {
                     if (b) {
                       const file = new File([b], `frame_${videoFrameTime.toFixed(1)}s.jpg`, { type: 'image/jpeg' });
-                      handleAddFiles([file]);
+                      handleAddFiles([file], 'synthetic');
                     }
                   }, 'image/jpeg', 0.9);
                 }}
