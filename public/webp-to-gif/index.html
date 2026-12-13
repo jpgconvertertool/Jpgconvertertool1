@@ -766,6 +766,49 @@
       var items = [];
       var nextId = 1;
       var isConverting = false;
+
+      var ANALYTICS_TOOL = 'webp-to-gif';
+
+      function trackAnalyticsEvent(name, params) {
+        try {
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', name, params || {});
+          }
+        } catch (e) {}
+      }
+
+      function analyticsFileType(file) {
+        var type = file && file.type ? String(file.type).toLowerCase() : '';
+        var subtype = type.indexOf('/') >= 0 ? type.split('/').pop() : '';
+        var extension = file && file.name && file.name.indexOf('.') >= 0
+          ? file.name.split('.').pop().toLowerCase()
+          : '';
+        var raw = subtype || extension;
+        var aliases = {
+          jpeg: 'jpg',
+          'svg+xml': 'svg',
+          'x-icon': 'ico',
+          'vnd.microsoft.icon': 'ico',
+          plain: 'txt',
+          quicktime: 'mov'
+        };
+        var value = aliases[raw] || raw.replace(/\+.*$/, '');
+        value = value.replace(/[^a-z0-9-]/g, '').slice(0, 24);
+        return value || 'unknown';
+      }
+
+      function analyticsFileTypes(files) {
+        var seen = {};
+        var types = [];
+        Array.prototype.forEach.call(files || [], function (file) {
+          var type = analyticsFileType(file);
+          if (!seen[type]) {
+            seen[type] = true;
+            types.push(type);
+          }
+        });
+        return types.length ? types.join(',') : 'unknown';
+      }
       var cachedWorkerBlobUrl = null;
 
       function formatBytes(bytes) {
@@ -890,6 +933,9 @@
               dl.href = item.outputUrl;
               dl.download = item.outputName;
               dl.textContent = 'Download';
+              dl.addEventListener('click', function () {
+                trackAnalyticsEvent('download_completed', { tool: ANALYTICS_TOOL, download_type: 'single' });
+              });
               actions.appendChild(dl);
             }
 
@@ -935,6 +981,7 @@
       function addFiles(files) {
         if (!files || files.length === 0) return;
         var rejected = [];
+        var acceptedFiles = [];
         for (var i = 0; i < files.length; i++) {
           var f = files[i];
           if (!isWebpFile(f)) {
@@ -955,6 +1002,7 @@
             status: 'ready',
             errorMessage: ''
           });
+          acceptedFiles.push(f);
         }
         if (rejected.length === 1) {
           showError(rejected[0] + ' is not a WebP image. Please select files ending in .webp.');
@@ -963,6 +1011,12 @@
         } else {
           showError('');
         }
+        acceptedFiles.forEach(function (file) {
+          trackAnalyticsEvent('file_added', {
+            tool: ANALYTICS_TOOL,
+            file_type: analyticsFileType(file)
+          });
+        });
         renderList();
       }
 
@@ -1089,6 +1143,7 @@
       }
 
       async function convertAll() {
+        var convertedFiles = [];
         if (isConverting) return;
         isConverting = true;
         showError('');
@@ -1118,11 +1173,19 @@
             item.frameCount = res.frames;
             item.outputUrl = URL.createObjectURL(res.blob);
             item.status = 'done';
+            convertedFiles.push(item.file);
           } catch (err) {
             item.status = 'error';
             item.errorMessage = err && err.message ? err.message : 'Could not convert this WebP file.';
           }
           renderList();
+        }
+        if (convertedFiles.length > 0) {
+          trackAnalyticsEvent('conversion_completed', {
+            tool: ANALYTICS_TOOL,
+            file_type: analyticsFileTypes(convertedFiles),
+            file_count: convertedFiles.length
+          });
         }
         isConverting = false;
         renderList();
@@ -1153,6 +1216,7 @@
           a.download = ready[0].outputName;
           document.body.appendChild(a);
           a.click();
+          trackAnalyticsEvent('download_completed', { tool: ANALYTICS_TOOL, download_type: 'single' });
           document.body.removeChild(a);
           return;
         }
@@ -1178,6 +1242,7 @@
           link.download = 'webp-to-gif-converted.zip';
           document.body.appendChild(link);
           link.click();
+          trackAnalyticsEvent('download_completed', { tool: ANALYTICS_TOOL, download_type: 'zip' });
           document.body.removeChild(link);
           setTimeout(function () { URL.revokeObjectURL(zipUrl); }, 5000);
         } catch (err) {
