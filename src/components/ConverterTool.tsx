@@ -299,8 +299,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
 
         const result = await processImageToJpg(img, item.name, targetKb);
         if (source === 'user') convertedItems.push(item);
-        // A PDF blob cannot render in an <img> preview; keep the original.
-        const convUrl = result.pdfPage ? item.previewUrl : URL.createObjectURL(result.blob);
+        const convUrl = URL.createObjectURL(result.blob);
 
         setFiles((prev) =>
           prev.map((f) =>
@@ -1018,7 +1017,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
                       <div className="flex items-center gap-3 min-w-0">
                         <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-lg bg-neutral-200 dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-800 overflow-hidden shrink-0 flex items-center justify-center">
                           <img
-                            src={item.convertedUrl || item.previewUrl}
+                            src={item.pdfPage ? item.previewUrl : item.convertedUrl || item.previewUrl}
                             alt={item.name}
                             className="w-full h-full object-cover"
                           />
@@ -1058,7 +1057,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
                             className="px-4 py-2 bg-neutral-900 dark:bg-white hover:bg-neutral-800 dark:hover:bg-neutral-200 text-white dark:text-black rounded-md text-xs sm:text-sm font-bold transition-colors flex items-center gap-1.5 min-h-[40px] max-md:min-h-[44px] shadow-2xs cursor-pointer"
                           >
                             <Download className="w-4 h-4 text-red-500" />
-                            <span>{t.tool.downloadSingle}</span>
+                            <span>{isPdfOutputFormat(activeFormat) ? u('downloadPdf') : t.tool.downloadSingle}</span>
                           </button>
                         )}
 
