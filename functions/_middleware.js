@@ -29,7 +29,7 @@ const APP_ROUTES = new Set([
   'tiff-to-pdf', 'png-to-jpg', 'jpg-to-word', 'word-to-jpg',
   'heic-to-jpg', 'jpeg-to-jpg', 'compress-jpg', 'pdf-to-jpg',
   'video-to-jpg', 'webp-to-jpg', 'psd-to-jpg', 'webp-to-png',
-  'jpg-to-text', 'image-to-text', 'bmp-to-jpg', 'gif-to-jpg',
+  'jpg-to-text', 'image-to-text', 'bmp-to-jpg', 'gif-to-jpg', 'jpg-to-pdf',
   'jfif-to-jpg', 'tiff-to-jpg', 'passport-photo-to-jpg',
   'batch-jpg-converter', 'whatsapp-image-to-jpg', 'raw-to-jpg',
   'svg-to-jpg', 'avif-to-jpg', 'jpf-to-jpg', 'oip-to-jpg',
@@ -47,6 +47,7 @@ const STANDALONE_ROUTES = new Set([
   'about', 'avif-to-png', 'contact', 'cookies', 'heic-to-png',
   'jpg-to-png', 'jpg-to-webp', 'methodology', 'pdf-to-png',
   'png-converter', 'png-to-webp', 'privacy', 'terms',
+  'gif-to-jpg', 'jpg-to-pdf',
   'webp-converter', 'webp-to-gif', 'webp-to-ico', 'webp-to-jpg',
   'webp-to-pdf', 'webp-to-png',
 ]);
