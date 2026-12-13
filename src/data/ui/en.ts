@@ -49,6 +49,7 @@ export const UI_EN: Record<string, string> = {
  "desc_psd-to-jpg": "Adobe Photoshop layers to JPG",
  "desc_gif-to-jpg": "Animated GIF to still JPG",
  "desc_pdf-to-jpg": "Extract high-res document pages",
+ "desc_jpg-to-pdf": "Combine JPG photos into one PDF",
  "desc_tiff-to-pdf": "Multi-page scanner TIFF to PDF",
  "desc_png-to-pdf": "Combine PNG images into a PDF",
  "desc_heic-to-pdf": "Turn iPhone photos into documents",
