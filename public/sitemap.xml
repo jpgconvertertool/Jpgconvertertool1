@@ -19,8 +19,13 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://jpgconvertertool.com/ar/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://jpgconvertertool.com/ja/" />
     <xhtml:link rel="alternate" hreflang="zh-tw" href="https://jpgconvertertool.com/zh-tw/" />
+    <xhtml:link rel="alternate" hreflang="da" href="https://jpgconvertertool.com/da/" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://jpgconvertertool.com/sv/" />
+    <xhtml:link rel="alternate" hreflang="nb" href="https://jpgconvertertool.com/nb/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://jpgconvertertool.com/th/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jpgconvertertool.com/ko/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jpgconvertertool.com/" />
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
