@@ -642,6 +642,27 @@
       quality=document.getElementById('quality'), qualityVal=document.getElementById('qualityVal'),
       formatSel=document.getElementById('formatSel'), sizeSel=document.getElementById('sizeSel');
   var items=[], nextId=1, busy=false;
+
+  var ANALYTICS_TOOL='webp-converter';
+  function trackAnalyticsEvent(name,params){try{if(typeof window.gtag==='function')window.gtag('event',name,params||{});}catch(e){}}
+  function analyticsFileType(file){
+    var type=file&&file.type?String(file.type).toLowerCase():'';
+    var subtype=type.indexOf('/')>=0?type.split('/').pop():'';
+    var extension=file&&file.name&&file.name.indexOf('.')>=0?file.name.split('.').pop().toLowerCase():'';
+    var raw=subtype||extension;
+    var aliases={jpeg:'jpg','svg+xml':'svg','x-icon':'ico','vnd.microsoft.icon':'ico',plain:'txt',quicktime:'mov'};
+    var value=aliases[raw]||raw.replace(/\+.*$/,'');
+    value=value.replace(/[^a-z0-9-]/g,'').slice(0,24);
+    return value||'unknown';
+  }
+  function analyticsFileTypes(files){
+    var seen={},types=[];
+    Array.prototype.forEach.call(files||[],function(file){
+      var type=analyticsFileType(file);
+      if(!seen[type]){seen[type]=true;types.push(type);}
+    });
+    return types.length?types.join(','):'unknown';
+  }
   function fmt(b){ if(!b||b<=0)return '0 B'; if(b<1024)return b+' B'; var k=b/1024; return k<1024?k.toFixed(1)+' KB':(k/1024).toFixed(2)+' MB'; }
   function outInfo(){
     var mode = CFG.mode==='choice' ? formatSel.value : CFG.mode;
@@ -692,19 +713,21 @@
       if(item.status==='done'){
         var act=document.createElement('div'); act.className='file-actions';
         var a=document.createElement('a'); a.className='btn btn-primary'; a.href=item.outputUrl;
-        a.download=item.outputName; a.textContent='Download'; act.appendChild(a); li.appendChild(act);
+        a.download=item.outputName; a.textContent='Download'; a.addEventListener('click',function(){trackAnalyticsEvent('download_completed',{tool:ANALYTICS_TOOL,download_type:'single'});}); act.appendChild(a); li.appendChild(act);
       }
       fileList.appendChild(li);
     });
     update();
   }
   function addFiles(list){
-    var rejected=0;
+    var rejected=0, acceptedFiles=[];
     Array.prototype.forEach.call(list,function(f){
       if(!accepted(f)){rejected++;return;}
       items.push({id:nextId++,file:f,status:'ready',previewUrl:URL.createObjectURL(f)});
+      acceptedFiles.push(f);
     });
     showError(rejected?rejected+' file(s) skipped: please add '+CFG.acceptLabel+' images.':'');
+    acceptedFiles.forEach(function(file){trackAnalyticsEvent('file_added',{tool:ANALYTICS_TOOL,file_type:analyticsFileType(file)});});
     render();
   }
   function decode(file){
@@ -788,27 +811,29 @@
   }
   convertBtn.addEventListener('click',async function(){
     busy=true; showError(''); render();
+    var convertedFiles=[];
     for(var i=0;i<items.length;i++){
       if(items[i].status!=='ready') continue;
       items[i].status='converting'; render();
-      try{ await convertOne(items[i]); }
+      try{ await convertOne(items[i]); convertedFiles.push(items[i].file); }
       catch(e){ items[i].status='error'; items[i].error=(e&&e.message&&e.message.length>12)?e.message:'Could not convert this file'; }
       render();
     }
+    if(convertedFiles.length>0)trackAnalyticsEvent('conversion_completed',{tool:ANALYTICS_TOOL,file_type:analyticsFileTypes(convertedFiles),file_count:convertedFiles.length});
     busy=false; render();
     var firstDone=fileList.querySelector('.file-item');
     if(firstDone) firstDone.scrollIntoView({behavior:'smooth',block:'center'});
   });
   downloadAllBtn.addEventListener('click',async function(){
     var done=items.filter(function(i){return i.status==='done';});
-    if(done.length===1){ var a=document.createElement('a'); a.href=done[0].outputUrl; a.download=done[0].outputName; a.click(); return; }
+    if(done.length===1){ var a=document.createElement('a'); a.href=done[0].outputUrl; a.download=done[0].outputName; a.click(); trackAnalyticsEvent('download_completed',{tool:ANALYTICS_TOOL,download_type:'single'}); return; }
     if(window.JSZip){
       var zip=new JSZip(), seen={};
       done.forEach(function(i){ var n=i.outputName; if(seen[n]){var p=n.lastIndexOf('.'); n=n.slice(0,p)+'-'+i.id+n.slice(p);} seen[n]=1; zip.file(n,i.outputBlob); });
       var blob=await zip.generateAsync({type:'blob'});
-      var a2=document.createElement('a'); a2.href=URL.createObjectURL(blob); a2.download=CFG.zipName; a2.click();
+      var a2=document.createElement('a'); a2.href=URL.createObjectURL(blob); a2.download=CFG.zipName; a2.click(); trackAnalyticsEvent('download_completed',{tool:ANALYTICS_TOOL,download_type:'zip'});
     } else {
-      done.forEach(function(i){ var a=document.createElement('a'); a.href=i.outputUrl; a.download=i.outputName; a.click(); });
+      done.forEach(function(i){ var a=document.createElement('a'); a.href=i.outputUrl; a.download=i.outputName; a.click(); trackAnalyticsEvent('download_completed',{tool:ANALYTICS_TOOL,download_type:'single'}); });
     }
   });
   clearBtn.addEventListener('click',function(){
