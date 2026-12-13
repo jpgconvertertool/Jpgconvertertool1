@@ -35,6 +35,7 @@ import { SemanticInternalLinks } from './SemanticInternalLinks.tsx';
 import { PerformanceTips } from './PerformanceTips.tsx';
 import { MATRIX_ROUTES, getMatrixRoute } from '../data/matrixRoutesData.ts';
 import { createDocxFromText } from '../utils/docxExporter.ts';
+import { buildPdfBlob, isPdfOutputFormat, type PdfPageImage } from '../utils/pdfBuilder.ts';
 import { ConversionProgressBar } from './ConversionProgressBar.tsx';
 import { calculateBatchProgress, estimateTimeRemainingMs } from '../utils/conversionProgress.ts';
 import {
@@ -56,6 +57,7 @@ interface ConvertedFileItem {
   errorMessage?: string;
   targetKBApplied?: number;
   extractedText?: string;
+  pdfPage?: PdfPageImage;
 }
 
 interface ConverterToolProps {
@@ -144,7 +146,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
     img: HTMLImageElement,
     _originalName: string,
     targetKbLimit?: number | null
-  ): Promise<{ blob: Blob; size: number; text?: string }> => {
+  ): Promise<{ blob: Blob; size: number; text?: string; pdfPage?: PdfPageImage }> => {
     const canvas = document.createElement('canvas');
     const origW = img.naturalWidth || img.width;
     const origH = img.naturalHeight || img.height;
@@ -226,8 +228,21 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
         `Ready for Microsoft Word export or clipboard copy.`;
     }
 
+    // *-to-pdf routes produce a real PDF document with the JPEG embedded.
+    if (isPdfOutputFormat(activeFormat)) {
+      const jpegBytes = new Uint8Array(await outputBlob.arrayBuffer());
+      const pdfPage: PdfPageImage = { jpegBytes, width: dims.width, height: dims.height };
+      const pdfBlob = buildPdfBlob([pdfPage]);
+      return { blob: pdfBlob, size: pdfBlob.size, text: extractedText, pdfPage };
+    }
+
     return { blob: outputBlob, size: outputSize, text: extractedText };
   };
+
+  const outputFilename = (name: string): string =>
+    isPdfOutputFormat(activeFormat)
+      ? getOutputJpgFilename(name).replace(/\.jpg$/, '.pdf')
+      : getOutputJpgFilename(name);
 
   const handleAddFiles = async (
     newFiles: File[],
@@ -284,7 +299,8 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
 
         const result = await processImageToJpg(img, item.name, targetKb);
         if (source === 'user') convertedItems.push(item);
-        const convUrl = URL.createObjectURL(result.blob);
+        // A PDF blob cannot render in an <img> preview; keep the original.
+        const convUrl = result.pdfPage ? item.previewUrl : URL.createObjectURL(result.blob);
 
         setFiles((prev) =>
           prev.map((f) =>
@@ -296,6 +312,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
                   convertedUrl: convUrl,
                   convertedSize: result.size,
                   extractedText: result.text,
+                  pdfPage: result.pdfPage,
                 }
               : f
           )
@@ -326,7 +343,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
     if (!item.convertedBlob) return;
     const a = document.createElement('a');
     a.href = item.convertedUrl || URL.createObjectURL(item.convertedBlob);
-    a.download = getOutputJpgFilename(item.name);
+    a.download = outputFilename(item.name);
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -334,7 +351,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
       tool: activeFormat,
       download_type: 'single',
     });
-    showToast(u('downloadedFile', { name: getOutputJpgFilename(item.name) }));
+    showToast(u('downloadedFile', { name: outputFilename(item.name) }));
   };
 
   const handleDownloadWordDocx = async (item: ConvertedFileItem) => {
@@ -361,6 +378,25 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
     setTimeout(() => setCopiedOcrId(null), 2500);
   };
 
+  const handleDownloadCombinedPdf = () => {
+    const pages = files
+      .filter((f) => f.status === 'done' && f.pdfPage)
+      .map((f) => f.pdfPage as PdfPageImage);
+    if (pages.length === 0) return;
+    const blob = buildPdfBlob(pages);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'jpgconverter_combined.pdf';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    trackAnalyticsEvent('download_completed', {
+      tool: activeFormat,
+      download_type: 'single',
+    });
+    showToast(u('downloadedFile', { name: a.download }));
+  };
+
   const handleDownloadZip = async () => {
     const doneFiles = files.filter((f) => f.status === 'done' && f.convertedBlob);
     if (doneFiles.length === 0) return;
@@ -368,7 +404,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
     const { default: JSZip } = await import('jszip');
     const zip = new JSZip();
     doneFiles.forEach((file) => {
-      const filename = getOutputJpgFilename(file.name);
+      const filename = outputFilename(file.name);
       if (file.convertedBlob) {
         zip.file(filename, file.convertedBlob);
       }
@@ -948,6 +984,15 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
                   {u('readyDownload')} ({files.length})
                 </span>
                 <div className="flex items-center gap-2">
+                  {isPdfOutputFormat(activeFormat) && batchMetrics.completed > 1 && (
+                    <button
+                      onClick={handleDownloadCombinedPdf}
+                      className="px-4 py-2 bg-neutral-900 dark:bg-white hover:bg-neutral-800 dark:hover:bg-neutral-200 text-white dark:text-black rounded-lg text-xs sm:text-sm font-bold transition-colors flex items-center gap-2 min-h-[42px] max-md:min-h-[44px] shadow-xs cursor-pointer"
+                    >
+                      <FileText className="w-4 h-4 text-red-500" />
+                      <span>Download as one PDF</span>
+                    </button>
+                  )}
                   <button
                     onClick={handleDownloadZip}
                     className="px-4 py-2 bg-red-600 hover:bg-red-500 text-white rounded-lg text-xs sm:text-sm font-bold transition-colors flex items-center gap-2 min-h-[42px] max-md:min-h-[44px] shadow-xs cursor-pointer"

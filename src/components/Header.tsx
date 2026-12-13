@@ -139,6 +139,7 @@ export const Header: React.FC<HeaderProps> = ({
       icon: FileText,
       tools: [
         { id: 'pdf-to-jpg', label: 'PDF to JPG', badge: 'Popular', desc: u('desc_pdf-to-jpg') },
+        { id: 'jpg-to-pdf', label: 'JPG to PDF', desc: u('desc_jpg-to-pdf') },
         { id: 'tiff-to-pdf', label: 'TIFF to PDF', desc: u('desc_tiff-to-pdf') },
         { id: 'png-to-pdf', label: 'PNG to PDF', desc: u('desc_png-to-pdf') },
         { id: 'heic-to-pdf', label: 'HEIC to PDF', desc: u('desc_heic-to-pdf') },

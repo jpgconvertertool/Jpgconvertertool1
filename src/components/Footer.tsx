@@ -179,6 +179,7 @@ export const Footer: React.FC<FooterProps> = ({
             <ul className="space-y-2 text-xs">
               {[
                 { id: 'pdf-to-jpg', label: 'PDF to JPG Pages' },
+                { id: 'jpg-to-pdf', label: 'JPG to PDF Document' },
                 { id: 'tiff-to-pdf', label: 'TIFF to PDF Document' },
                 { id: 'heic-to-pdf', label: 'HEIC to PDF Document' },
                 { id: 'png-to-pdf', label: 'PNG to PDF Document' },
