@@ -790,6 +790,49 @@
       var nextId = 1;
       var isConverting = false;
 
+      var ANALYTICS_TOOL = 'pdf-to-png';
+
+      function trackAnalyticsEvent(name, params) {
+        try {
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', name, params || {});
+          }
+        } catch (e) {}
+      }
+
+      function analyticsFileType(file) {
+        var type = file && file.type ? String(file.type).toLowerCase() : '';
+        var subtype = type.indexOf('/') >= 0 ? type.split('/').pop() : '';
+        var extension = file && file.name && file.name.indexOf('.') >= 0
+          ? file.name.split('.').pop().toLowerCase()
+          : '';
+        var raw = subtype || extension;
+        var aliases = {
+          jpeg: 'jpg',
+          'svg+xml': 'svg',
+          'x-icon': 'ico',
+          'vnd.microsoft.icon': 'ico',
+          plain: 'txt',
+          quicktime: 'mov'
+        };
+        var value = aliases[raw] || raw.replace(/\+.*$/, '');
+        value = value.replace(/[^a-z0-9-]/g, '').slice(0, 24);
+        return value || 'unknown';
+      }
+
+      function analyticsFileTypes(files) {
+        var seen = {};
+        var types = [];
+        Array.prototype.forEach.call(files || [], function (file) {
+          var type = analyticsFileType(file);
+          if (!seen[type]) {
+            seen[type] = true;
+            types.push(type);
+          }
+        });
+        return types.length ? types.join(',') : 'unknown';
+      }
+
       function formatBytes(bytes) {
         if (!bytes || bytes <= 0) return '0 B';
         if (bytes < 1024) return bytes + ' B';
@@ -972,6 +1015,9 @@
             dl.href = pageItem.outputUrl;
             dl.download = pageItem.outputName;
             dl.textContent = 'Download';
+            dl.addEventListener('click', function () {
+              trackAnalyticsEvent('download_completed', { tool: ANALYTICS_TOOL, download_type: 'single' });
+            });
             actions.appendChild(dl);
 
             var rm = document.createElement('button');
@@ -1021,6 +1067,7 @@
       function addFiles(files) {
         if (!files || files.length === 0) return;
         var rejected = [];
+        var acceptedFiles = [];
         for (var i = 0; i < files.length; i++) {
           var f = files[i];
           if (!isPdfFile(f)) {
@@ -1035,6 +1082,7 @@
             progressText: '',
             errorMessage: ''
           });
+          acceptedFiles.push(f);
         }
         if (rejected.length === 1) {
           showError(rejected[0] + ' is not a PDF document. Please choose files ending in .pdf.');
@@ -1043,6 +1091,12 @@
         } else {
           showError('');
         }
+        acceptedFiles.forEach(function (file) {
+          trackAnalyticsEvent('file_added', {
+            tool: ANALYTICS_TOOL,
+            file_type: analyticsFileType(file)
+          });
+        });
         renderList();
       }
 
@@ -1056,6 +1110,7 @@
       }
 
       async function convertAll() {
+        var convertedFiles = [];
         if (isConverting) return;
         if (!window.pdfjsLib) {
           showError('PDF renderer library is still loading or blocked. Please wait a moment and try again.');
@@ -1114,6 +1169,7 @@
               });
             }
             q.status = 'done';
+            convertedFiles.push(q.file);
           } catch (err) {
             q.status = 'error';
             if (err && err.name === 'PasswordException') {
@@ -1125,6 +1181,13 @@
           renderList();
         }
 
+        if (convertedFiles.length > 0) {
+          trackAnalyticsEvent('conversion_completed', {
+            tool: ANALYTICS_TOOL,
+            file_type: analyticsFileTypes(convertedFiles),
+            file_count: convertedFiles.length
+          });
+        }
         isConverting = false;
         renderList();
         var fd=document.getElementById('fileList'); if(fd&&fd.firstElementChild) fd.firstElementChild.scrollIntoView({behavior:'smooth',block:'center'});
@@ -1152,6 +1215,7 @@
           a.download = single.outputName;
           document.body.appendChild(a);
           a.click();
+          trackAnalyticsEvent('download_completed', { tool: ANALYTICS_TOOL, download_type: 'single' });
           document.body.removeChild(a);
           return;
         }
@@ -1177,6 +1241,7 @@
           link.download = 'pdf-to-png-pages.zip';
           document.body.appendChild(link);
           link.click();
+          trackAnalyticsEvent('download_completed', { tool: ANALYTICS_TOOL, download_type: 'zip' });
           document.body.removeChild(link);
           setTimeout(function () { URL.revokeObjectURL(zipUrl); }, 5000);
         } catch (err) {
