@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import { KEYWORD_CLUSTERS } from '../data/seoArchitectureData.ts';
 import { ALL_TOOL_PAGES } from '../components/SemanticInternalLinks.tsx';
 
-test('ALL_TOOL_PAGES covers all 29 keyword clusters with zero orphan pages', () => {
-  assert.equal(ALL_TOOL_PAGES.length, 29);
-  assert.equal(KEYWORD_CLUSTERS.length, 29);
+test('ALL_TOOL_PAGES covers all 30 keyword clusters with zero orphan pages', () => {
+  assert.equal(ALL_TOOL_PAGES.length, 30);
+  assert.equal(KEYWORD_CLUSTERS.length, 30);
 
   // Every tool has non-empty title, anchor text, description, and intent
   for (const tool of ALL_TOOL_PAGES) {
