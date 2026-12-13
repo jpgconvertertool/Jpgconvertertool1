@@ -84,6 +84,7 @@ export const UI_EN: Record<string, string> = {
  "resolution": "Resolution:",
  "highRes": "High Res",
  "readyDownload": "Ready to Download",
+ "downloadPdf": "Download PDF",
  "clearQueue": "Clear queue",
  "remove": "Remove",
  "removeFile": "Remove file",
