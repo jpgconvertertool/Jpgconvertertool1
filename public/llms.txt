@@ -33,7 +33,7 @@ JPGConverterTool is a privacy-first web application engineered to convert any im
 - Merge JPGs: https://jpgconvertertool.com/merge-jpg
 - Compress WebP: https://jpgconvertertool.com/compress-webp
 - Video to JPG: https://jpgconvertertool.com/video-to-jpg (frame capture from MP4 / WebM)
-- GIF to JPG: https://jpgconvertertool.com/gif-to-jpg (animated GIF first frame to JPG)
+- GIF to JPG: https://jpgconvertertool.com/gif-to-jpg/ (animated GIF first frame to JPG, bulk ZIP)
 - BMP to JPG: https://jpgconvertertool.com/bmp-to-jpg
 - AVIF to JPG: https://jpgconvertertool.com/avif-to-jpg (modern AVIF images to JPG)
 - SVG to JPG: https://jpgconvertertool.com/svg-to-jpg (vector graphics rasterized to JPG)
@@ -62,6 +62,7 @@ JPGConverterTool is a privacy-first web application engineered to convert any im
 - PNG to WebP: https://jpgconvertertool.com/png-to-webp/ (transparency preserved)
 - JPG to WebP: https://jpgconvertertool.com/jpg-to-webp/ (JPG and JPEG photos to WebP)
 - WebP to PDF: https://jpgconvertertool.com/webp-to-pdf/ (A4 PDF per image)
+- JPG to PDF: https://jpgconvertertool.com/jpg-to-pdf/ (combine JPG photos/scans into one multi-page PDF; A4, Letter or fit-image pages)
 - WebP to ICO: https://jpgconvertertool.com/webp-to-ico/ (favicon ICO, 16-256px)
 
 ## Text Extraction (OCR)
