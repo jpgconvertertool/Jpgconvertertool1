@@ -152,9 +152,15 @@ function AppContent() {
           pageDesc = seo.description;
         }
 
-        canonicalUrl = targetFormat === 'universal'
+        // English /image-to-text merged into /jpg-to-text (301 in
+        // middleware); localized image-to-text keeps its own canonical.
+        const canonicalFormat =
+          resolvedLang === 'en' && targetFormat === 'image-to-text'
+            ? 'jpg-to-text'
+            : targetFormat;
+        canonicalUrl = canonicalFormat === 'universal'
           ? `https://jpgconvertertool.com/${resolvedLang === 'en' ? '' : `${resolvedLang}/`}`
-          : `https://jpgconvertertool.com/${resolvedLang === 'en' ? '' : `${resolvedLang}/`}${targetFormat}`;
+          : `https://jpgconvertertool.com/${resolvedLang === 'en' ? '' : `${resolvedLang}/`}${canonicalFormat}`;
       }
 
       document.title = pageTitle;
@@ -370,6 +376,7 @@ function AppContent() {
             />
             <SemanticLandingContent
               currentLang={currentLang}
+              activeFormat={activeFormat}
               onSelectFormat={handleSelectFormat}
             />
             <FaqSection currentLang={currentLang} />
