@@ -36,6 +36,7 @@ import { PerformanceTips } from './PerformanceTips.tsx';
 import { MATRIX_ROUTES, getMatrixRoute } from '../data/matrixRoutesData.ts';
 import { createDocxFromText } from '../utils/docxExporter.ts';
 import { buildPdfBlob, isPdfOutputFormat, type PdfPageImage } from '../utils/pdfBuilder.ts';
+import { recognizeText } from '../utils/ocr.ts';
 import { ConversionProgressBar } from './ConversionProgressBar.tsx';
 import { calculateBatchProgress, estimateTimeRemainingMs } from '../utils/conversionProgress.ts';
 import {
@@ -58,6 +59,7 @@ interface ConvertedFileItem {
   targetKBApplied?: number;
   extractedText?: string;
   pdfPage?: PdfPageImage;
+  originalBlob?: Blob;
 }
 
 interface ConverterToolProps {
@@ -96,6 +98,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
   const [intentSearchQuery, setIntentSearchQuery] = useState<string>('');
   const [isMatrixMenuOpen, setIsMatrixMenuOpen] = useState<boolean>(false);
   const [copiedOcrId, setCopiedOcrId] = useState<string | null>(null);
+  const [ocrProgress, setOcrProgress] = useState<string | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const matrixDropdownRef = useRef<HTMLDivElement>(null);
@@ -145,7 +148,8 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
   const processImageToJpg = async (
     img: HTMLImageElement,
     _originalName: string,
-    targetKbLimit?: number | null
+    targetKbLimit?: number | null,
+    originalBlob?: Blob
   ): Promise<{ blob: Blob; size: number; text?: string; pdfPage?: PdfPageImage }> => {
     const canvas = document.createElement('canvas');
     const origW = img.naturalWidth || img.width;
@@ -218,14 +222,43 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
       outputSize = outputBlob.size;
     }
 
-    // In-browser text detection mock for OCR routes
+    // Real in-browser OCR for OCR routes (jpg-to-text, image-to-text,
+    // jpg-to-word). Runs Tesseract.js on the original image, upscaled
+    // when small, in the current site language. The image stays on the
+    // device; only the OCR engine and language data load from CDN.
     let extractedText: string | undefined = undefined;
     if (currentRouteMeta.isOcrRoute) {
-      extractedText = `Extracted text from ${_originalName} (${dims.width}x${dims.height}px):\n\n` +
-        `DOCUMENT ID: DOC-${Math.floor(Math.random() * 900000 + 100000)}\n` +
-        `Scanned on ${new Date().toLocaleDateString()} via JPGConverterTool In-Browser OCR Engine.\n` +
-        `Status: Text characters digitized locally with 100% client-side privacy.\n` +
-        `Ready for Microsoft Word export or clipboard copy.`;
+      let ocrBlob: Blob = originalBlob || outputBlob;
+      if (origW > 0 && origW < 1200) {
+        const factor = Math.min(2, 1600 / origW);
+        const ocrCanvas = document.createElement('canvas');
+        ocrCanvas.width = Math.round(origW * factor);
+        ocrCanvas.height = Math.round(origH * factor);
+        const ocrCtx = ocrCanvas.getContext('2d');
+        if (ocrCtx) {
+          ocrCtx.fillStyle = '#FFFFFF';
+          ocrCtx.fillRect(0, 0, ocrCanvas.width, ocrCanvas.height);
+          ocrCtx.drawImage(img, 0, 0, ocrCanvas.width, ocrCanvas.height);
+          const upscaled = await new Promise<Blob | null>((resolve) =>
+            ocrCanvas.toBlob((b) => resolve(b), 'image/png')
+          );
+          if (upscaled) ocrBlob = upscaled;
+        }
+      }
+      try {
+        const text = await recognizeText(ocrBlob, currentLang, (p) => {
+          setOcrProgress(
+            p.status === 'recognizing text'
+              ? `OCR ${Math.round(p.progress * 100)}%`
+              : 'Loading OCR engine...'
+          );
+        });
+        extractedText =
+          text ||
+          'No text was detected in this image. Try a sharper, higher-resolution photo or scan with clear printed text.';
+      } finally {
+        setOcrProgress(null);
+      }
     }
 
     // *-to-pdf routes produce a real PDF document with the JPEG embedded.
@@ -276,6 +309,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
         convertedSize: 0,
         previewUrl: preview,
         status: 'pending',
+        originalBlob: file,
       };
       validItems.push(item);
     }
@@ -297,7 +331,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
           img.onerror = () => reject(new Error(u('decodeError')));
         });
 
-        const result = await processImageToJpg(img, item.name, targetKb);
+        const result = await processImageToJpg(img, item.name, targetKb, item.originalBlob);
         if (source === 'user') convertedItems.push(item);
         const convUrl = URL.createObjectURL(result.blob);
 
@@ -977,6 +1011,11 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
                 timeRemainingMs={timeRemainingMs}
                 onDownloadZip={batchMetrics.completed > 1 ? handleDownloadZip : undefined}
               />
+              {ocrProgress && (
+                <p className="text-xs font-mono text-neutral-500 dark:text-neutral-400" role="status">
+                  {ocrProgress}
+                </p>
+              )}
 
               <div className="flex items-center justify-between">
                 <span className="text-sm font-mono font-bold uppercase tracking-wider text-neutral-700 dark:text-neutral-300">
