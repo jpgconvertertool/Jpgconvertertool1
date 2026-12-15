@@ -16,6 +16,16 @@ export interface MatrixRoute {
 }
 
 export const MATRIX_ROUTES: MatrixRoute[] = [
+  {
+    id: 'word-to-jpg',
+    label: 'Word to JPG',
+    category: 'Documents & OCR',
+    targetQuery: 'word to jpg',
+    microLabel: 'Convert Word DOCX Documents to JPG Page Images',
+    badge: 'DOCX',
+    accentColor: 'text-blue-600',
+    acceptTypes: '.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/*',
+  },
   // 1. Documents & OCR Text Extraction
   {
     id: 'jpg-to-word',
