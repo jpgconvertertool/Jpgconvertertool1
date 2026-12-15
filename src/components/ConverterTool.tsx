@@ -37,6 +37,7 @@ import { MATRIX_ROUTES, getMatrixRoute } from '../data/matrixRoutesData.ts';
 import { createDocxFromText } from '../utils/docxExporter.ts';
 import { buildPdfBlob, isPdfOutputFormat, type PdfPageImage } from '../utils/pdfBuilder.ts';
 import { recognizeText } from '../utils/ocr.ts';
+import { renderDocxToJpgBlobs } from '../utils/docxToJpg.ts';
 import { ConversionProgressBar } from './ConversionProgressBar.tsx';
 import { calculateBatchProgress, estimateTimeRemainingMs } from '../utils/conversionProgress.ts';
 import {
@@ -323,6 +324,33 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
         setFiles((prev) =>
           prev.map((f) => (f.id === item.id ? { ...f, status: 'processing' } : f))
         );
+
+        // Word to JPG: a real .docx is rendered page by page locally;
+        // each page becomes its own JPG item.
+        if (
+          activeFormat === 'word-to-jpg' &&
+          (/\.docx$/i.test(item.name) ||
+            item.originalType ===
+              'application/vnd.openxmlformats-officedocument.wordprocessingml.document')
+        ) {
+          const pageBlobs = await renderDocxToJpgBlobs(item.originalBlob || new Blob());
+          const pageItems: ConvertedFileItem[] = pageBlobs.map((blob, i) => ({
+            ...item,
+            id: `${item.id}-p${i + 1}`,
+            name: item.name.replace(/\.docx$/i, '') + `-page-${i + 1}.docx`,
+            status: 'done' as const,
+            convertedBlob: blob,
+            convertedUrl: URL.createObjectURL(blob),
+            convertedSize: blob.size,
+            previewUrl: URL.createObjectURL(blob),
+          }));
+          if (source === 'user') convertedItems.push(...pageItems);
+          setFiles((prev) => [
+            ...prev.filter((f) => f.id !== item.id),
+            ...pageItems,
+          ]);
+          continue;
+        }
 
         const img = new Image();
         img.src = item.previewUrl;
