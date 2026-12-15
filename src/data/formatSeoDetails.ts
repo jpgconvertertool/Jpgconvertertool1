@@ -264,7 +264,7 @@ export const FORMAT_SEO_MAP: Record<string, FormatSeoMetadata> = {
     subtitle:
       'Read the printed text out of a JPG photo or scan and copy it, all in your browser.',
     primaryKeyword: 'jpg to text',
-    gscQueries: ['jpg to text', 'jpg to text converter', 'jpg to txt', 'convert jpg to text'],
+    gscQueries: ['jpg to text', 'jpg to text converter', 'jpeg to text', 'image to text', 'image to text converter', 'jpg to txt', 'convert jpg to text'],
     canonicalUrl: 'https://jpgconvertertool.com/jpg-to-text',
     category: 'documents'
   },
@@ -278,7 +278,9 @@ export const FORMAT_SEO_MAP: Record<string, FormatSeoMetadata> = {
       'Turn a photo, screenshot or scan into copyable text with in-browser OCR.',
     primaryKeyword: 'image to text',
     gscQueries: ['image to text', 'image to text converter', 'extract text from image'],
-    canonicalUrl: 'https://jpgconvertertool.com/image-to-text',
+    // English /image-to-text merged into /jpg-to-text 2026-12-15 (301 in middleware);
+    // this entry still serves localized image-to-text pages.
+    canonicalUrl: 'https://jpgconvertertool.com/jpg-to-text',
     category: 'documents'
   },
   'bmp-to-jpg': {

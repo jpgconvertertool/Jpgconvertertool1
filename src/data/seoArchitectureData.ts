@@ -458,7 +458,7 @@ export const KEYWORD_CLUSTERS: KeywordCluster[] = [
     supportingKeywords: ['gif to jpg', 'convert gif to jpg', 'gif to jpeg', 'gif to jpg converter free'],
     searchIntent: 'Transactional / Tool',
     recommendedPageType: 'Dedicated Tool Spoke',
-    proposedUrl: 'https://jpgconvertertool.com/gif-to-jpg',
+    proposedUrl: 'https://jpgconvertertool.com/gif-to-jpg/',
     volumeTier: '<100 / mo',
     kd: 'Easy (15)',
     priority: 'P3',
@@ -490,7 +490,7 @@ export const KEYWORD_CLUSTERS: KeywordCluster[] = [
     volumeTier: '>1,000 / mo',
     kd: 'Easy (18)',
     priority: 'P1',
-    description: 'Pillar page for the OCR cluster. Extracts text from JPG, PNG and scanned images with OCR that runs 100% in the browser, and anchors internal links for jpg-to-text and jpg-to-word.',
+    description: 'Merged into /jpg-to-text for English on 2026-12-15 (301); localized image-to-text pages keep their language intent. Extracts text from JPG, PNG and scanned images with OCR that runs 100% in the browser.',
     features: ['In-browser OCR, no uploads', 'JPG, PNG and scan support', 'Editable extracted text', 'Copy or download as TXT']
   },
   {
@@ -500,7 +500,7 @@ export const KEYWORD_CLUSTERS: KeywordCluster[] = [
     supportingKeywords: ['jpg to pdf converter', 'convert jpg to pdf', 'jpeg to pdf', 'jpg to pdf free'],
     searchIntent: 'Transactional / Tool',
     recommendedPageType: 'Dedicated Tool Spoke',
-    proposedUrl: 'https://jpgconvertertool.com/jpg-to-pdf',
+    proposedUrl: 'https://jpgconvertertool.com/jpg-to-pdf/',
     volumeTier: '>10,000 / mo',
     kd: 'Hard (60+)',
     priority: 'P2',
