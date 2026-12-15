@@ -1,6 +1,10 @@
 // Cloudflare Pages middleware:
 // 1. 301 www.jpgconvertertool.com to the apex, on every request.
-// 2. Return a real, branded 404 for genuinely unknown paths instead of
+// 2. 301 every non-canonical URL variant (trailing slash, duplicate
+//    slashes, letter case, /en prefix, legacy home aliases and the
+//    merged English /image-to-text) to the one canonical form the
+//    code, sitemap and hreflang already declare, in a single hop.
+// 3. Return a real, branded 404 for genuinely unknown paths instead of
 //    letting the SPA fallback answer 200 with the homepage shell.
 //
 // Why middleware instead of public/404.html? On Cloudflare Pages a
@@ -80,37 +84,70 @@ const STATIC_PATHS = new Set([
 ]);
 
 function isKnownPath(pathname) {
+  return canonicalPath(pathname) !== null;
+}
+
+// The one canonical form for each known path, or null when the path is
+// not a known route at all (the caller then serves the real 404).
+// Convention, matching App.tsx canonicals, sitemap.xml and hreflang:
+// - Language homepages take a trailing slash: /ru/
+// - English standalone pages take a trailing slash: /webp-to-jpg/
+// - App tool routes take no trailing slash: /png-to-jpg, /fr/webp-to-jpg
+//   (the same slug can be an English standalone page and a localized
+//   app route, so the rule keys on the language prefix, not the slug)
+// - English has no /en prefix; the homepage is /
+// - /universal, /seo and /formats are legacy aliases of the homepage
+// - English /image-to-text merged into /jpg-to-text on 2026-12-15;
+//   localized image-to-text pages keep their own language intent
+export function canonicalPath(pathname) {
   let decoded;
   try {
     decoded = decodeURIComponent(pathname);
   } catch {
-    return false;
+    return null;
   }
-
   const path = decoded.toLowerCase();
-  if (path === '/') return true;
-  if (STATIC_PATHS.has(path)) return true;
-  // Hashed build assets and existing public/assets files.
-  if (path.startsWith('/assets/') && path.length > '/assets/'.length) {
-    return true;
+  if (path === '/') return '/';
+  if (STATIC_PATHS.has(path)) return path;
+  // Hashed build assets and existing public/assets files are
+  // case-sensitive file names; never rewrite them.
+  if (decoded.startsWith('/assets/') && decoded.length > '/assets/'.length) {
+    return decoded;
   }
 
-  // Trailing-slash and duplicate-slash variants of valid routes keep
-  // behaving exactly as they do today.
   const segments = path.split('/').filter(Boolean);
 
+  const englishPage = (slug) => {
+    if (slug === 'universal' || slug === 'seo' || slug === 'formats') return '/';
+    if (slug === 'image-to-text') return '/jpg-to-text';
+    if (STANDALONE_ROUTES.has(slug)) return `/${slug}/`;
+    if (PAGE_ROUTES.has(slug)) return `/${slug}`;
+    return null;
+  };
+
   if (segments.length === 1) {
-    return PAGE_ROUTES.has(segments[0]) || LANGUAGES.has(segments[0]);
+    const [only] = segments;
+    if (only === 'en') return '/';
+    if (LANGUAGES.has(only)) return `/${only}/`;
+    return englishPage(only);
   }
   if (segments.length === 2) {
     const [first, second] = segments;
-    // Language-prefixed app/policy/standalone route: /ru/png-to-jpg
-    if (LANGUAGES.has(first) && PAGE_ROUTES.has(second)) return true;
+    if (LANGUAGES.has(first) && PAGE_ROUTES.has(second)) {
+      if (first === 'en') return englishPage(second);
+      if (second === 'universal' || second === 'seo' || second === 'formats') {
+        return `/${first}/`;
+      }
+      return `/${first}/${second}`;
+    }
     // Direct standalone document: /webp-to-jpg/index.html
-    if (STANDALONE_ROUTES.has(first) && second === 'index.html') return true;
+    if (STANDALONE_ROUTES.has(first) && second === 'index.html') {
+      return `/${first}/`;
+    }
   }
-  return false;
+  return null;
 }
+
 
 const NOT_FOUND_HTML = `<!DOCTYPE html>
 <html lang="en">
@@ -161,12 +198,20 @@ const NOT_FOUND_HTML = `<!DOCTYPE html>
 
 export async function onRequest(context) {
   const url = new URL(context.request.url);
+  const canonical = canonicalPath(url.pathname);
+  if (canonical !== null) {
+    // One hop for www plus slash/case/alias normalization together,
+    // preserving the query string.
+    if (url.hostname === 'www.jpgconvertertool.com' || canonical !== url.pathname) {
+      url.hostname = 'jpgconvertertool.com';
+      url.pathname = canonical;
+      return Response.redirect(url.toString(), 301);
+    }
+    return context.next();
+  }
   if (url.hostname === 'www.jpgconvertertool.com') {
     url.hostname = 'jpgconvertertool.com';
     return Response.redirect(url.toString(), 301);
-  }
-  if (isKnownPath(url.pathname)) {
-    return context.next();
   }
   // Function-generated responses do not get public/_headers applied,
   // so set the same security headers explicitly here.
