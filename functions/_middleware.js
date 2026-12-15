@@ -75,7 +75,6 @@ const STATIC_PATHS = new Set([
   '/favicon.svg',
   '/index',
   '/index.html',
-  '/llm.txt',
   '/llms.txt',
   '/robots.txt',
   '/sitemap.xml',
