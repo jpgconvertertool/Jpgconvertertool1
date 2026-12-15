@@ -337,7 +337,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
           const pageItems: ConvertedFileItem[] = pageBlobs.map((blob, i) => ({
             ...item,
             id: `${item.id}-p${i + 1}`,
-            name: item.name.replace(/\.docx$/i, '') + `-page-${i + 1}.docx`,
+            name: item.name.replace(/\.docx$/i, '') + `-page-${i + 1}.jpg`,
             status: 'done' as const,
             convertedBlob: blob,
             convertedUrl: URL.createObjectURL(blob),
