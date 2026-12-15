@@ -267,7 +267,7 @@ export const ALL_TOOL_PAGES: ToolLink[] = [
 
 // Mapping of format IDs to their most relevant semantic siblings
 const SIBLING_MAP: Record<string, string[]> = {
-  universal: ['png-to-jpg', 'image-to-text', 'jpg-to-word', 'psd-to-jpg'],
+  universal: ['png-to-jpg', 'jpg-to-text', 'jpg-to-word', 'psd-to-jpg'],
   'png-to-jpg': ['webp-to-jpg', 'heic-to-jpg', 'psd-to-jpg', 'compress-jpg'],
   'webp-to-jpg': ['compress-webp', 'avif-to-jpg', 'png-to-jpg', 'universal'],
   'heic-to-jpg': ['avif-to-jpg', 'batch-jpg-converter', 'png-to-jpg', 'passport-photo-to-jpg'],
@@ -278,8 +278,8 @@ const SIBLING_MAP: Record<string, string[]> = {
   'tiff-to-pdf': ['pdf-to-jpg', 'heic-to-pdf', 'png-to-pdf', 'tiff-to-jpg'],
   'tiff-to-jpg': ['tiff-to-pdf', 'raw-to-jpg', 'pdf-to-jpg', 'psd-to-jpg'],
   'word-to-jpg': ['jpg-to-word', 'jpg-to-text', 'pdf-to-jpg', 'tiff-to-pdf'],
-  'jpg-to-word': ['jpg-to-text', 'image-to-text', 'word-to-jpg', 'pdf-to-jpg'],
-  'jpg-to-text': ['image-to-text', 'jpg-to-word', 'word-to-jpg', 'pdf-to-jpg'],
+  'jpg-to-word': ['jpg-to-text', 'word-to-jpg', 'pdf-to-jpg', 'tiff-to-pdf'],
+  'jpg-to-text': ['jpg-to-word', 'word-to-jpg', 'pdf-to-jpg', 'tiff-to-pdf'],
   'image-to-text': ['jpg-to-text', 'jpg-to-word', 'word-to-jpg', 'pdf-to-jpg'],
   'video-to-jpg': ['png-to-jpg', 'batch-jpg-converter', 'compress-jpg', 'universal'],
   'jpeg-to-jpg': ['jfif-to-jpg', 'compress-jpg', 'png-to-jpg', 'passport-photo-to-jpg'],
@@ -305,7 +305,7 @@ export const SemanticInternalLinks: React.FC<SemanticInternalLinksProps> = ({
   onSelectFormat,
 }) => {
   const u = useUi(currentLang);
-  const toolHref = (id: string) => (id === 'universal' ? '/' : id === 'webp-to-jpg' || id === 'webp-to-png' ? `/${id}/` : `/${id}`);
+  const toolHref = (id: string) => (id === 'universal' ? '/' : ['webp-to-jpg', 'webp-to-png', 'webp-to-pdf', 'gif-to-jpg', 'jpg-to-pdf'].includes(id) ? `/${id}/` : id === 'image-to-text' ? '/jpg-to-text' : `/${id}`);
   const handleSelect = (e: React.MouseEvent, id: string) => {
     e.preventDefault();
     onSelectFormat(id);

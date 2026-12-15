@@ -24,11 +24,13 @@ import { useUi, localizedToolLabel } from '../data/uiTranslations.ts';
 interface SemanticLandingContentProps {
   onSelectFormat: (formatId: string) => void;
   currentLang?: string;
+  activeFormat?: string;
 }
 
 export const SemanticLandingContent: React.FC<SemanticLandingContentProps> = ({
   onSelectFormat,
   currentLang = 'en',
+  activeFormat = 'universal',
 }) => {
   const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
   const u = useUi(currentLang);
@@ -73,6 +75,37 @@ export const SemanticLandingContent: React.FC<SemanticLandingContentProps> = ({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
       />
+
+      {/* OCR merge coverage: English /image-to-text merged into
+          /jpg-to-text on 2026-12-15, so the winner page covers the
+          image to text and jpeg to text phrasings explicitly. */}
+      {currentLang === 'en' &&
+        (activeFormat === 'jpg-to-text' || activeFormat === 'image-to-text') && (
+          <section aria-label="Image to text and JPEG to text" className="space-y-6">
+            <div className="space-y-2">
+              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-neutral-900 dark:text-white">
+                Image to Text Converter
+              </h2>
+              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                This JPG to Text tool is also the image to text converter for
+                photos, screenshots and scans. Add an image above, run the
+                extraction in your browser, then copy the text or download it.
+                Your files are processed on your device and never uploaded.
+              </p>
+            </div>
+            <div className="space-y-2">
+              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-neutral-900 dark:text-white">
+                JPEG to Text
+              </h2>
+              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                JPG and JPEG are the same format with two file extensions, so
+                JPEG to text works exactly like JPG to text here. Drop a .jpeg
+                photo or scan into the tool above and extract its printed text
+                the same way, free and with no sign-up.
+              </p>
+            </div>
+          </section>
+        )}
 
       {/* 1. HOW IT WORKS: 3 SIMPLE STEPS */}
       <section aria-labelledby="how-it-works-heading" className="space-y-6">

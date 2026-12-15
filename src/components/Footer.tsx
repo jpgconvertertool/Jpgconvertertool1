@@ -115,9 +115,9 @@ export const Footer: React.FC<FooterProps> = ({
               ].map((s) => (
                 <li key={s.id}>
                   <a
-                    href={s.id === 'webp-to-jpg' ? '/webp-to-jpg/' : `/${s.id}`}
+                    href={['webp-to-jpg', 'gif-to-jpg'].includes(s.id) ? `/${s.id}/` : `/${s.id}`}
                     onClick={(e) => {
-                      if (s.id === 'webp-to-jpg') return;
+                      if (['webp-to-jpg', 'gif-to-jpg'].includes(s.id)) return;
                       e.preventDefault();
                       onSelectFormat(s.id);
                       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -188,12 +188,11 @@ export const Footer: React.FC<FooterProps> = ({
                 { id: 'word-to-jpg', label: 'Word DOCX to JPG' },
                 { id: 'jpg-to-word', label: 'JPG to Word OCR' },
                 { id: 'jpg-to-text', label: 'JPG to Text OCR' },
-                { id: 'image-to-text', label: 'Image to Text OCR' },
                 { id: 'video-to-jpg', label: 'Video Frame to JPG' },
               ].map((s) => (
                 <li key={s.id}>
                   <a
-                    href={`/${s.id}`}
+                    href={s.id === 'jpg-to-pdf' ? '/jpg-to-pdf/' : `/${s.id}`}
                     onClick={(e) => {
                       e.preventDefault();
                       onSelectFormat(s.id);

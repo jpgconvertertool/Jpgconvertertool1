@@ -262,8 +262,8 @@ export const Header: React.FC<HeaderProps> = ({
                                 return (
                                   <a
                                     key={tool.id}
-                                    href={tool.id === 'webp-to-jpg' ? '/webp-to-jpg/' : tool.id === 'universal' ? '/' : `/${tool.id}`}
-                                    onClick={(e) => { if (tool.id !== 'webp-to-jpg') { e.preventDefault(); handleSelectTool(tool.id); } }}
+                                    href={['webp-to-jpg', 'gif-to-jpg', 'jpg-to-pdf'].includes(tool.id) ? `/${tool.id}/` : tool.id === 'universal' ? '/' : tool.id === 'image-to-text' ? '/jpg-to-text' : `/${tool.id}`}
+                                    onClick={(e) => { if (!['webp-to-jpg', 'gif-to-jpg', 'jpg-to-pdf'].includes(tool.id)) { e.preventDefault(); handleSelectTool(tool.id === 'image-to-text' ? 'jpg-to-text' : tool.id); } }}
                                     className={`w-full text-left px-2.5 py-1.5 rounded-lg transition-colors group flex items-start justify-between gap-1.5 ${
                                       isSelected
                                         ? 'bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 font-semibold'
