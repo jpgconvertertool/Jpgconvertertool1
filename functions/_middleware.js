@@ -1,3 +1,5 @@
+import { PILLARS, prerenderPillar } from './pillarPrerender.js';
+
 // Cloudflare Pages middleware:
 // 1. 301 www.jpgconvertertool.com to the apex, on every request.
 // 2. 301 every non-canonical URL variant (trailing slash, duplicate
@@ -206,6 +208,20 @@ export async function onRequest(context) {
       url.hostname = 'jpgconvertertool.com';
       url.pathname = canonical;
       return Response.redirect(url.toString(), 301);
+    }
+    // English pillar pages get edge-prerendered title/meta/canonical/
+    // hreflang/schema and unique static substance (see
+    // pillarPrerender.js); everything else passes through untouched.
+    if (PILLARS[url.pathname]) {
+      const response = await context.next();
+      const type = response.headers.get('content-type') || '';
+      if (!type.includes('text/html')) return response;
+      const html = await response.text();
+      const rendered = prerenderPillar(html, url.pathname);
+      if (!rendered) return new Response(html, response);
+      const headers = new Headers(response.headers);
+      headers.delete('content-length');
+      return new Response(rendered, { status: response.status, headers });
     }
     return context.next();
   }
