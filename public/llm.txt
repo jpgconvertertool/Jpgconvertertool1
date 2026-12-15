@@ -67,8 +67,7 @@ JPGConverterTool is a privacy-first web application engineered to convert any im
 
 ## Text Extraction (OCR)
 
-- Image to Text: https://jpgconvertertool.com/image-to-text
-- JPG to Text: https://jpgconvertertool.com/jpg-to-text
+- JPG to Text: https://jpgconvertertool.com/jpg-to-text (also covers image to text and jpeg to text; English /image-to-text redirects here)
 
 ## Trust, Methodology & Policies
 
