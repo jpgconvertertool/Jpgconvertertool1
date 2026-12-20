@@ -2,6 +2,7 @@
 # and Google Fonts origins. No reporting endpoint is configured, so
 # violations are visible only in browser consoles until an endpoint is chosen.
 /*
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
