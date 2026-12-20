@@ -1,6 +1,9 @@
 import { PILLARS, prerenderPillar } from './pillarPrerender.js';
 
 // Cloudflare Pages middleware:
+// 0. Block every automated crawler (search engines, AI/LLM bots and
+//    other bots) with 403. /robots.txt stays reachable so compliant
+//    crawlers can read the Disallow: / rule that applies to them.
 // 1. 301 www.jpgconvertertool.com to the apex, on every request.
 // 2. 301 every non-canonical URL variant (trailing slash, duplicate
 //    slashes, letter case, /en prefix, legacy home aliases and the
@@ -150,6 +153,22 @@ export function canonicalPath(pathname) {
 }
 
 
+// robots.txt is voluntary and some AI scrapers ignore it, so known
+// bot user agents are also refused here. The generic bot/crawl/
+// spider/scraper terms catch Googlebot, Bingbot, YandexBot,
+// GPTBot, ClaudeBot, CCBot, PerplexityBot and most other named
+// crawlers; the explicit list covers agents whose user agent does
+// not contain one of those words (AI fetchers, link-preview bots
+// and common scraping libraries / headless browsers). An empty
+// user agent is treated as automated: real browsers always send one.
+const BLOCKED_BOT_UA =
+  /bot|crawl|spider|scraper|scraping|google-extended|chatgpt-user|claude-user|anthropic-ai|perplexity-user|meta-external|facebookexternalhit|whatsapp\/|skypeuripreview|vkshare|headless|phantomjs|selenium|puppeteer|playwright|scrapy|python-requests|python-urllib|curl\/|wget\/|go-http-client|okhttp|axios\/|node-fetch|libwww|httpclient|cohere-ai/i;
+
+export function isBlockedBotUserAgent(userAgent) {
+  if (!userAgent) return true;
+  return BLOCKED_BOT_UA.test(userAgent);
+}
+
 const NOT_FOUND_HTML = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -199,6 +218,28 @@ const NOT_FOUND_HTML = `<!DOCTYPE html>
 
 export async function onRequest(context) {
   const url = new URL(context.request.url);
+  // Block all bots from every path except /robots.txt itself, which
+  // compliant crawlers must be able to read to see Disallow: /.
+  if (
+    url.pathname.toLowerCase() !== '/robots.txt' &&
+    isBlockedBotUserAgent(context.request.headers.get('user-agent'))
+  ) {
+    return new Response(
+      'Automated crawling is not permitted on this site. See /robots.txt\n',
+      {
+        status: 403,
+        headers: {
+          'Content-Type': 'text/plain; charset=UTF-8',
+          'Cache-Control': 'no-store',
+          'X-Robots-Tag': 'noindex, nofollow, noarchive, nosnippet, noimageindex',
+          'Strict-Transport-Security': 'max-age=31536000',
+          'X-Content-Type-Options': 'nosniff',
+          'X-Frame-Options': 'SAMEORIGIN',
+          'Referrer-Policy': 'strict-origin-when-cross-origin',
+        },
+      },
+    );
+  }
   const canonical = canonicalPath(url.pathname);
   if (canonical !== null) {
     // One hop for www plus slash/case/alias normalization together,
@@ -234,6 +275,7 @@ export async function onRequest(context) {
     status: 404,
     headers: {
       'Content-Type': 'text/html; charset=UTF-8',
+      'X-Robots-Tag': 'noindex, nofollow, noarchive, nosnippet, noimageindex',
       'Cache-Control': 'public, max-age=0, must-revalidate',
       'Strict-Transport-Security': 'max-age=31536000',
       'X-Content-Type-Options': 'nosniff',
