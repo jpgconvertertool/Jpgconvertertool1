@@ -1,33 +1,113 @@
 # robots.txt for https://jpgconvertertool.com/
-# Directives for search engines and AI research crawlers
+# No automated crawling is permitted on this site.
+# This applies to search engines, AI/LLM crawlers, and every other bot.
 
 User-agent: *
-Allow: /
+Disallow: /
 
-# Sitemap Index
-Sitemap: https://jpgconvertertool.com/sitemap.xml
+# Search engines
+User-agent: Googlebot
+Disallow: /
 
-# Emerging AI & LLM Machine-Readable Index
-# Specification: https://llmstxt.org/
-Allow: /llms.txt
+User-agent: Googlebot-Image
+Disallow: /
 
-# Explicit allowances for leading AI indexing agents
+User-agent: Googlebot-News
+Disallow: /
+
+User-agent: Googlebot-Video
+Disallow: /
+
+User-agent: Mediapartners-Google
+Disallow: /
+
+User-agent: AdsBot-Google
+Disallow: /
+
+User-agent: Bingbot
+Disallow: /
+
+User-agent: msnbot
+Disallow: /
+
+User-agent: YandexBot
+Disallow: /
+
+User-agent: DuckDuckBot
+Disallow: /
+
+User-agent: Baiduspider
+Disallow: /
+
+User-agent: Applebot
+Disallow: /
+
+# AI / LLM crawlers
+User-agent: Google-Extended
+Disallow: /
+
 User-agent: GPTBot
-Allow: /
-Allow: /llms.txt
+Disallow: /
+
+User-agent: OAI-SearchBot
+Disallow: /
+
+User-agent: ChatGPT-User
+Disallow: /
 
 User-agent: ClaudeBot
-Allow: /
-Allow: /llms.txt
+Disallow: /
 
-User-agent: Google-Extended
-Allow: /
+User-agent: Claude-User
+Disallow: /
 
-User-agent: PerplexityBot
-Allow: /
+User-agent: Claude-SearchBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
 
 User-agent: CCBot
-Allow: /
+Disallow: /
+
+User-agent: PerplexityBot
+Disallow: /
+
+User-agent: Perplexity-User
+Disallow: /
 
 User-agent: Applebot-Extended
-Allow: /
+Disallow: /
+
+User-agent: Amazonbot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+User-agent: Meta-ExternalFetcher
+Disallow: /
+
+User-agent: FacebookBot
+Disallow: /
+
+User-agent: cohere-ai
+Disallow: /
+
+User-agent: Diffbot
+Disallow: /
+
+User-agent: ImagesiftBot
+Disallow: /
+
+User-agent: Omgilibot
+Disallow: /
+
+User-agent: Timpibot
+Disallow: /
+
+User-agent: YouBot
+Disallow: /
