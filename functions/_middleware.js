@@ -76,6 +76,7 @@ const STATIC_PATHS = new Set([
   '/index',
   '/index.html',
   '/llms.txt',
+  '/og-image.png',
   '/robots.txt',
   '/sitemap.xml',
   // Yandex verification file; the extensionless form is what the
