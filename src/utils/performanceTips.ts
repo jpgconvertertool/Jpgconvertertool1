@@ -356,32 +356,6 @@ const FORMAT_ADVICE_MAP: Record<string, Partial<FormatPerformanceAdvice>> = {
     codeSnippet: '<img src="scan.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="Scanned document" />'
   },
 
-  'raw-to-jpg': {
-    formatName: 'DSLR RAW to JPG',
-    headline: 'High-Bitrate Photography to Crisp Web Asset',
-    recommendedQuality: 85,
-    recommendedTargetKb: 120,
-    recommendedStripExif: true,
-    recommendedPresetLabel: 'Retina Ready (< 120KB, Q85%)',
-    savingsEstimate: '98% smaller than 40MB RAW',
-    tips: [
-      {
-        vital: 'LCP',
-        badgeColor: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20',
-        title: 'Web Delivery Compression',
-        advice: 'Canon CR2, Nikon NEF, and Sony ARW files cannot be displayed natively in web browsers. Flat JPG rendering at 85% gives professional clarity under 120KB.',
-        metricTarget: 'LCP < 2.5s'
-      },
-      {
-        vital: 'Payload',
-        badgeColor: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20',
-        title: 'Full EXIF Stripping',
-        advice: 'Camera RAW files embed proprietary camera maker tags and high-res thumbnail previews. Stripping EXIF saves up to 100KB per file.',
-        metricTarget: 'Save up to 100KB'
-      }
-    ],
-    codeSnippet: '<img src="photo.jpg" width="1600" height="1066" loading="lazy" decoding="async" alt="Professional photography" />'
-  }
 };
 
 /**

@@ -2,10 +2,28 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { KEYWORD_CLUSTERS } from '../data/seoArchitectureData.ts';
 import { ALL_TOOL_PAGES } from '../components/SemanticInternalLinks.tsx';
+import { FORMAT_SEO_MAP } from '../data/formatSeoDetails.ts';
 
-test('ALL_TOOL_PAGES covers all 30 keyword clusters with zero orphan pages', () => {
-  assert.equal(ALL_TOOL_PAGES.length, 30);
-  assert.equal(KEYWORD_CLUSTERS.length, 30);
+// Routes retired 2026-12-28 (Batch 2 tool truth): no reliable
+// in-browser decoder exists for PSD, camera RAW, Excel, HTML or
+// JPEG 2000/JPF, so they must not reappear in any directory or map.
+const RETIRED_ROUTES = ['psd-to-jpg', 'raw-to-jpg', 'excel-to-jpg', 'html-to-jpg', 'jpf-to-jpg'];
+
+test('ALL_TOOL_PAGES covers the live tool pages with zero orphan pages', () => {
+  assert.equal(ALL_TOOL_PAGES.length, 26);
+  assert.equal(KEYWORD_CLUSTERS.length, 25);
+
+  // Every listed tool is a real route (no links to retired 404s),
+  // and no retired route is listed anywhere.
+  for (const tool of ALL_TOOL_PAGES) {
+    assert.ok(tool.id in FORMAT_SEO_MAP, `Tool ${tool.id} has no route metadata`);
+    assert.ok(!RETIRED_ROUTES.includes(tool.id), `Retired route ${tool.id} still listed`);
+  }
+  for (const cluster of KEYWORD_CLUSTERS) {
+    for (const retired of RETIRED_ROUTES) {
+      assert.ok(!cluster.proposedUrl.endsWith(`/${retired}`), `Cluster still targets retired ${retired}`);
+    }
+  }
 
   // Every tool has non-empty title, anchor text, description, and intent
   for (const tool of ALL_TOOL_PAGES) {
@@ -26,7 +44,7 @@ test('Every format page has semantic internal links preventing orphan pages', ()
   assert.ok(ids.includes('heic-to-pdf'));
   assert.ok(ids.includes('png-to-pdf'));
   assert.ok(ids.includes('merge-jpg'));
-  assert.ok(ids.includes('html-to-jpg'));
+  assert.ok(ids.includes('video-to-jpg'));
   assert.ok(ids.includes('compress-webp'));
   assert.ok(ids.includes('pdf-to-jpg'));
   assert.ok(ids.includes('tiff-to-pdf'));

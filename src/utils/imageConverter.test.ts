@@ -3,9 +3,17 @@ import assert from 'node:assert/strict';
 import {
   calculateAspectRatioFit,
   calculateScaleDimensions,
+  centerCropRect,
+  clampVideoFrameTime,
   formatBytes,
+  getOutputFilename,
   getOutputJpgFilename,
+  isLossyOutputFormat,
   isSupportedImageFormat,
+  mergeSideBySideLayout,
+  outputFormatForRoute,
+  outputMimeType,
+  resolveOutputDimensions,
   estimateInitialQualityForTargetKB,
   detectRealFileTypeFromBytes
 } from './imageConverter.ts';
@@ -46,7 +54,12 @@ test('isSupportedImageFormat recognizes supported image and document extensions'
   assert.equal(isSupportedImageFormat('test.png'), true);
   assert.equal(isSupportedImageFormat('test.heic'), true);
   assert.equal(isSupportedImageFormat('document.pdf'), true);
-  assert.equal(isSupportedImageFormat('camera.cr2'), true);
+  assert.equal(isSupportedImageFormat('scan.tiff'), true);
+  assert.equal(isSupportedImageFormat('document.docx'), true);
+  // No reliable in-browser decoder: never claimed as supported.
+  assert.equal(isSupportedImageFormat('camera.cr2'), false);
+  assert.equal(isSupportedImageFormat('design.psd'), false);
+  assert.equal(isSupportedImageFormat('archive.jpf'), false);
   assert.equal(isSupportedImageFormat('clip.mp4'), true);
   assert.equal(isSupportedImageFormat('archive.zip'), false);
 });
@@ -82,4 +95,76 @@ test('detectRealFileTypeFromBytes accurately identifies real file types and dist
   const heicBytes = new Uint8Array([0, 0, 0, 24, 0x66, 0x74, 0x79, 0x70, 0x68, 0x65, 0x69, 0x63]);
   assert.equal(detectRealFileTypeFromBytes(heicBytes).format, 'heic');
   assert.equal(detectRealFileTypeFromBytes(heicBytes).mime, 'image/heic');
+});
+
+test('outputFormatForRoute returns the format actually encoded per route', () => {
+  assert.equal(outputFormatForRoute('webp-to-png'), 'png');
+  assert.equal(outputFormatForRoute('compress-webp'), 'webp');
+  assert.equal(outputFormatForRoute('heic-to-pdf'), 'pdf');
+  assert.equal(outputFormatForRoute('tiff-to-pdf'), 'pdf');
+  assert.equal(outputFormatForRoute('png-to-jpg'), 'jpg');
+  assert.equal(outputFormatForRoute('universal'), 'jpg');
+  assert.equal(outputFormatForRoute('video-to-jpg'), 'jpg');
+  assert.equal(outputMimeType('png'), 'image/png');
+  assert.equal(outputMimeType('webp'), 'image/webp');
+  assert.equal(outputMimeType('jpg'), 'image/jpeg');
+  assert.equal(isLossyOutputFormat('png'), false);
+  assert.equal(isLossyOutputFormat('webp'), true);
+});
+
+test('getOutputFilename extension matches the encoded format', () => {
+  assert.equal(getOutputFilename('photo.webp', 'png'), 'photo.png');
+  assert.equal(getOutputFilename('photo.webp', 'webp'), 'photo.webp');
+  assert.equal(getOutputFilename('scan.tiff', 'pdf'), 'scan.pdf');
+});
+
+test('resolveOutputDimensions honors exact passport size 600x600', () => {
+  // Non-square input must still produce exactly 600x600 (center-cropped).
+  assert.deepEqual(resolveOutputDimensions(1200, 800, 600, 600), { width: 600, height: 600, exact: true });
+  assert.deepEqual(resolveOutputDimensions(400, 900, 600, 600), { width: 600, height: 600, exact: true });
+  // Smaller-than-target input is upscaled to the exact preset.
+  assert.deepEqual(resolveOutputDimensions(300, 300, 600, 600), { width: 600, height: 600, exact: true });
+  // One dimension: proportional. None: source size.
+  assert.deepEqual(resolveOutputDimensions(1200, 800, 600, ''), { width: 600, height: 400, exact: false });
+  assert.deepEqual(resolveOutputDimensions(1200, 800, '', 400), { width: 600, height: 400, exact: false });
+  assert.deepEqual(resolveOutputDimensions(1200, 800, '', ''), { width: 1200, height: 800, exact: false });
+});
+
+test('centerCropRect crops the long side symmetrically', () => {
+  assert.deepEqual(centerCropRect(1200, 800, 600, 600), { sx: 200, sy: 0, sw: 800, sh: 800 });
+  assert.deepEqual(centerCropRect(400, 900, 600, 600), { sx: 0, sy: 250, sw: 400, sh: 400 });
+  assert.deepEqual(centerCropRect(800, 800, 600, 600), { sx: 0, sy: 0, sw: 800, sh: 800 });
+});
+
+test('mergeSideBySideLayout stitches at a common height in order', () => {
+  const layout = mergeSideBySideLayout([
+    { width: 100, height: 50 },
+    { width: 200, height: 100 },
+    { width: 50, height: 100 },
+  ]);
+  assert.equal(layout.height, 100);
+  assert.equal(layout.width, 200 + 200 + 50);
+  assert.deepEqual(layout.placements.map((p) => p.x), [0, 200, 400]);
+  assert.deepEqual(layout.placements.map((p) => p.width), [200, 200, 50]);
+});
+
+test('mergeSideBySideLayout scales down beyond canvas limits', () => {
+  const layout = mergeSideBySideLayout(
+    [{ width: 10000, height: 5000 }, { width: 10000, height: 5000 }],
+    16000,
+    8000
+  );
+  assert.ok(layout.width <= 16000);
+  assert.ok(layout.height <= 8000);
+  assert.equal(layout.placements.length, 2);
+});
+
+test('clampVideoFrameTime stays inside the real duration', () => {
+  assert.equal(clampVideoFrameTime(2, 10), 2);
+  assert.equal(clampVideoFrameTime(0, 10), 0);
+  assert.ok(clampVideoFrameTime(10, 10) < 10);
+  assert.ok(clampVideoFrameTime(999, 10) < 10);
+  assert.equal(clampVideoFrameTime(-1, 10), 0);
+  assert.equal(clampVideoFrameTime(5, 0), 0);
+  assert.equal(clampVideoFrameTime(Number.NaN, 10), 0);
 });

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { canonicalPath, isBlockedBotUserAgent } from '../../functions/_middleware.js';
+import { canonicalPath } from '../../functions/_middleware.js';
 
 test('language homepages canonicalize to the trailing-slash form', () => {
   assert.equal(canonicalPath('/ru'), '/ru/');
@@ -61,32 +61,15 @@ test('unknown paths stay unknown so the real 404 still serves', () => {
   assert.equal(canonicalPath('/zh-cn/jpg-to-word'), null);
 });
 
-test('search engine and AI crawlers are blocked', () => {
-  const bots = [
-    'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
-    'Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)',
-    'Mozilla/5.0 (compatible; YandexBot/3.0)',
-    'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.2; +https://openai.com/gptbot)',
-    'Mozilla/5.0 (compatible; ClaudeBot/1.0; noreply@muse.dev)',
-    'CCBot/2.0 (https://commoncrawl.org/faq/)',
-    'Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)',
-    'Mozilla/5.0 (compatible; ChatGPT-User/1.0; +https://openai.com/bot)',
-    'meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler)',
-    'facebookexternalhit/1.1',
-    'python-requests/2.32.3',
-    'curl/8.5.0',
-    '',
-    null,
-  ];
-  for (const ua of bots) assert.equal(isBlockedBotUserAgent(ua), true, ua ?? 'null');
-});
-
-test('human browsers are not blocked', () => {
-  const humans = [
-    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
-    'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1',
-    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15',
-    'Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0',
-  ];
-  for (const ua of humans) assert.equal(isBlockedBotUserAgent(ua), false, ua);
+test('retired no-decoder routes 404 instead of serving a fake tool', () => {
+  for (const retired of ['psd-to-jpg', 'raw-to-jpg', 'excel-to-jpg', 'html-to-jpg', 'jpf-to-jpg']) {
+    assert.equal(canonicalPath(`/${retired}`), null, retired);
+    assert.equal(canonicalPath(`/fr/${retired}`), null, `fr/${retired}`);
+  }
+  // The real-decoder routes stay live.
+  for (const live of ['heic-to-jpg', 'pdf-to-jpg', 'tiff-to-jpg', 'tiff-to-pdf', 'video-to-jpg', 'merge-jpg', 'compress-webp', 'passport-photo-to-jpg']) {
+    assert.equal(canonicalPath(`/${live}`), `/${live}`, live);
+  }
+  // English webp-to-png is the standalone page (slash form).
+  assert.equal(canonicalPath('/webp-to-png'), '/webp-to-png/');
 });

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { FORMAT_SEO_MAP, getFormatSeoMetadata } from '../data/formatSeoDetails.ts';
 import { KEYWORD_CLUSTERS, GSC_TOP_QUERIES } from '../data/seoArchitectureData.ts';
 
-test('FORMAT_SEO_MAP covers all 26 tool format spokes with optimized metadata', () => {
+test('FORMAT_SEO_MAP covers all live tool format spokes with optimized metadata', () => {
   const formatKeys = Object.keys(FORMAT_SEO_MAP);
   assert.ok(formatKeys.length >= 26, `Expected at least 26 formats, got ${formatKeys.length}`);
 
@@ -51,8 +51,12 @@ test('High-impression GSC queries are properly mapped to dedicated format spokes
   const mergeJpg = getFormatSeoMetadata('merge-jpg');
   assert.ok(mergeJpg.gscQueries.includes('multiple jpg to single jpg converter'));
 
-  const htmlJpg = getFormatSeoMetadata('html-to-jpg');
-  assert.ok(htmlJpg.gscQueries.includes('convert html page to jpg'));
+  const videoJpg = getFormatSeoMetadata('video-to-jpg');
+  assert.ok(videoJpg.gscQueries.includes('video to jpg'));
+
+  const webpPng = getFormatSeoMetadata('webp-to-png');
+  assert.equal(webpPng.id, 'webp-to-png');
+  assert.ok(webpPng.title.includes('WebP to PNG'));
 
   const compressWebp = getFormatSeoMetadata('compress-webp');
   assert.ok(compressWebp.gscQueries.includes('compress webp'));
@@ -69,4 +73,12 @@ test('gif-to-jpg has dedicated SEO metadata (not the universal fallback)', () =>
   assert.ok(gif.gscQueries.includes('gif to jpg'));
   assert.ok(gif.title.includes('GIF to JPG'));
   assert.equal(gif.canonicalUrl, 'https://jpgconvertertool.com/gif-to-jpg');
+});
+
+test('retired no-decoder routes have no SEO metadata entry', () => {
+  for (const retired of ['psd-to-jpg', 'raw-to-jpg', 'excel-to-jpg', 'html-to-jpg', 'jpf-to-jpg']) {
+    assert.ok(!(retired in FORMAT_SEO_MAP), `Retired route ${retired} still in FORMAT_SEO_MAP`);
+    // Unknown/retired ids fall back to the universal hub, never a fake tool page.
+    assert.equal(getFormatSeoMetadata(retired).id, 'universal');
+  }
 });
