@@ -207,7 +207,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({
           <section className="space-y-3 pt-2">
             <h2 className="text-lg font-bold text-neutral-900 dark:text-white">How We Test &amp; Verify Output</h2>
             <p className="text-sm text-neutral-700 dark:text-neutral-300">
-              Every converter is tested against real files before release and after engine changes: sRGB color profile preservation, JPEG quality benchmarks at 70/80/90/92%, format coverage across JPG, PNG, WebP, HEIC, AVIF, GIF, TIFF, PSD, BMP, SVG and PDF in current Chrome, Edge, Firefox and Safari, transparency handling (alpha preserved for PNG/WebP, flattened onto white for JPG/PDF), and the zero-upload Network tab check re-run on every release. Full details in{' '}
+              Every converter is tested against real files before release and after engine changes: sRGB color profile preservation, JPEG quality benchmarks at 70/80/90/92%, format coverage across JPG, PNG, WebP, HEIC, AVIF, GIF, TIFF, BMP, SVG, PDF and Word in current Chrome, Edge, Firefox and Safari, transparency handling (alpha preserved for PNG/WebP, flattened onto white for JPG/PDF), and the zero-upload Network tab check re-run on every release. Full details in{' '}
               <a href="https://jpgconvertertool.com/methodology/" className="text-red-600 dark:text-red-400 font-semibold hover:underline">our conversion methodology</a>.
             </p>
           </section>
@@ -566,7 +566,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({
             <div className="p-4 rounded-lg bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 space-y-1.5">
               <span className="font-bold text-neutral-900 dark:text-white block">Format &amp; Feature Requests</span>
               <p className="text-neutral-600 dark:text-neutral-400">
-                Need a new camera RAW profile, document conversion, or custom size preset? Let us know and we'll add it.
+                Need a format we do not support yet, a document conversion, or a custom size preset? Let us know and we'll look into it.
               </p>
             </div>
             <div className="p-4 rounded-lg bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 space-y-1.5">

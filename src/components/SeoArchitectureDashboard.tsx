@@ -30,10 +30,10 @@ const COMMON_CONVERSION_TASKS = [
   { task: 'Compress photo for visa or passport', output: 'Under 50 KB JPG', path: '/compress-jpg' },
   { task: 'Convert PNG with transparent background', output: 'White or Custom BG', path: '/png-to-jpg' },
   { task: 'Extract pages from PDF document', output: 'High-DPI JPG Pages', path: '/pdf-to-jpg' },
-  { task: 'Convert high-resolution camera RAW', output: 'Web-ready JPEG', path: '/raw-to-jpg' },
+  { task: 'Convert iPhone HEIC photo to PDF', output: 'Single PDF File', path: '/heic-to-pdf' },
   { task: 'Combine multi-page TIFF scans', output: 'Single PDF File', path: '/tiff-to-pdf' },
   { task: 'Convert Microsoft Word document', output: 'Clean Page Images', path: '/word-to-jpg' },
-  { task: 'Convert Photoshop design file', output: 'Flattened JPG', path: '/psd-to-jpg' },
+  { task: 'Merge multiple JPG photos', output: 'Single Stitched JPG', path: '/merge-jpg' },
   { task: 'Save WhatsApp media files', output: 'Universal JPG', path: '/whatsapp-to-jpg' },
   { task: 'Fix Windows JFIF image format', output: 'True JPEG Image', path: '/jfif-to-jpg' }
 ];
@@ -671,14 +671,14 @@ export const SeoArchitectureDashboard: React.FC = () => {
               </div>
             </div>
 
-            {/* Specialized Graphic & Camera RAW Formats */}
+            {/* Specialized Graphic & Camera Formats */}
             <div className="pl-4 sm:pl-8 border-l-2 border-dashed border-neutral-300 dark:border-neutral-800 space-y-3">
               <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-500">
-                Specialized Graphic &amp; Camera RAW Formats
+                Specialized Graphic &amp; Camera Formats
               </span>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono">
-                {['/webp-to-jpg', '/raw-to-jpg', '/psd-to-jpg', '/svg-to-jpg', '/jfif-to-jpg', '/jpf-to-jpg', '/whatsapp-to-jpg', '/tiff-to-jpg'].map((p, i) => (
+                {['/webp-to-jpg', '/heic-to-jpg', '/avif-to-jpg', '/svg-to-jpg', '/jfif-to-jpg', '/oip-to-jpg', '/whatsapp-image-to-jpg', '/tiff-to-jpg'].map((p, i) => (
                   <div key={i} className="p-2 rounded bg-neutral-100/70 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-850 text-neutral-700 dark:text-neutral-300 truncate">
                     {p}
                   </div>

@@ -104,6 +104,7 @@ export const Header: React.FC<HeaderProps> = ({
     { code: 'nl', name: 'Nederlands', flag: '🇳🇱' },
     { code: 'pt', name: 'Português', flag: '🇧🇷' },
     { code: 'ru', name: 'Русский', flag: '🇷🇺' },
+    { code: 'ar', name: 'العربية', flag: '🇸🇦' },
     { code: 'da', name: 'Dansk', flag: '🇩🇰' },
     { code: 'sv', name: 'Svenska', flag: '🇸🇪' },
     { code: 'nb', name: 'Norsk (Bokmål)', flag: '🇳🇴' },
@@ -130,7 +131,6 @@ export const Header: React.FC<HeaderProps> = ({
         { id: 'heic-to-jpg', label: 'HEIC to JPG', desc: u('desc_heic-to-jpg') },
         { id: 'webp-to-jpg', label: 'WebP to JPG', desc: u('desc_webp-to-jpg') },
         { id: 'tiff-to-jpg', label: 'TIFF to JPG', desc: u('desc_tiff-to-jpg') },
-        { id: 'psd-to-jpg', label: 'PSD to JPG', desc: u('desc_psd-to-jpg') },
         { id: 'gif-to-jpg', label: 'GIF to JPG', desc: u('desc_gif-to-jpg') },
       ],
     },
@@ -145,7 +145,6 @@ export const Header: React.FC<HeaderProps> = ({
         { id: 'heic-to-pdf', label: 'HEIC to PDF', desc: u('desc_heic-to-pdf') },
         { id: 'word-to-jpg', label: 'Word to JPG', desc: u('desc_word-to-jpg') },
         { id: 'jpg-to-word', label: 'JPG to Word OCR', desc: u('desc_jpg-to-word') },
-        { id: 'html-to-jpg', label: 'HTML to JPG', desc: u('desc_html-to-jpg') },
       ],
     },
     {

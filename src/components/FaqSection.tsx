@@ -50,11 +50,11 @@ const FAQ_CARDS: FaqCard[] = [
     title: 'Formats',
     question: 'Which formats can I convert?',
     answer:
-      'Most things a phone, camera or scanner produces: PNG, HEIC and HEIF from iPhones, WebP, TIFF scans, PSD files, camera RAW (CR2, NEF, ARW), BMP, JFIF, AVIF, SVG, Word documents (DOCX), multi-page PDFs, and still frames from MP4 or WebM video. One thing worth knowing: JPG has no transparency, so a transparent PNG gets a solid background colour instead. You can pick that colour before you convert.',
+      'Most things a phone, camera or scanner produces: PNG, HEIC and HEIF from iPhones, WebP, TIFF scans, BMP, JFIF, AVIF, SVG, Word documents (DOCX), multi-page PDFs, and still frames from MP4 or WebM video. One thing worth knowing: JPG has no transparency, so a transparent PNG gets a solid background colour instead. You can pick that colour before you convert.',
     highlights: [
       'Photos: PNG, HEIC, WebP, AVIF, BMP, GIF, JFIF',
       'Documents: PDF, Word (DOCX), TIFF',
-      'Camera & design files: HEIC, RAW, PSD',
+      'Camera files: HEIC, HEIF, AVIF',
     ],
   },
   {

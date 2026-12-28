@@ -107,11 +107,8 @@ export const Footer: React.FC<FooterProps> = ({
                 { id: 'heic-to-jpg', label: 'Apple HEIC to JPG' },
                 { id: 'avif-to-jpg', label: 'AVIF to JPG' },
                 { id: 'gif-to-jpg', label: 'GIF to JPG' },
-                { id: 'raw-to-jpg', label: 'Camera RAW to JPG' },
-                { id: 'psd-to-jpg', label: 'Photoshop PSD to JPG' },
                 { id: 'svg-to-jpg', label: 'Vector SVG to JPG' },
                 { id: 'jfif-to-jpg', label: 'JFIF to JPG' },
-                { id: 'jpf-to-jpg', label: 'JPF to JPG' },
               ].map((s) => (
                 <li key={s.id}>
                   <a
@@ -122,7 +119,7 @@ export const Footer: React.FC<FooterProps> = ({
                       onSelectFormat(s.id);
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className="hover:text-red-600 dark:hover:text-white transition-colors text-left"
+                    className="hover:text-red-600 dark:hover:text-white transition-colors text-left flex items-center min-h-[44px]"
                   >
                     {localizedToolLabel(currentLang, s.id, s.label)}
                   </a>
@@ -131,7 +128,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <a
                   href="/png-converter/"
-                  className="hover:text-red-600 dark:hover:text-white transition-colors text-left"
+                  className="hover:text-red-600 dark:hover:text-white transition-colors text-left flex items-center min-h-[44px]"
                 >
                   {localizedToolLabel(currentLang, 'png-converter', 'PNG Converter')}
                 </a>
@@ -139,7 +136,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <a
                   href="/webp-converter/"
-                  className="hover:text-red-600 dark:hover:text-white transition-colors text-left"
+                  className="hover:text-red-600 dark:hover:text-white transition-colors text-left flex items-center min-h-[44px]"
                 >
                   {localizedToolLabel(currentLang, 'webp-converter', 'WebP Converter')}
                 </a>
@@ -147,7 +144,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <a
                   href="/webp-to-png/"
-                  className="hover:text-red-600 dark:hover:text-white transition-colors text-left"
+                  className="hover:text-red-600 dark:hover:text-white transition-colors text-left flex items-center min-h-[44px]"
                 >
                   {localizedToolLabel(currentLang, 'webp-to-png', 'WebP to PNG')}
                 </a>
@@ -155,7 +152,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <a
                   href="/png-to-webp/"
-                  className="hover:text-red-600 dark:hover:text-white transition-colors text-left"
+                  className="hover:text-red-600 dark:hover:text-white transition-colors text-left flex items-center min-h-[44px]"
                 >
                   {localizedToolLabel(currentLang, 'png-to-webp', 'PNG to WebP')}
                 </a>
@@ -163,7 +160,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <a
                   href="/jpg-to-webp/"
-                  className="hover:text-red-600 dark:hover:text-white transition-colors text-left"
+                  className="hover:text-red-600 dark:hover:text-white transition-colors text-left flex items-center min-h-[44px]"
                 >
                   {localizedToolLabel(currentLang, 'jpg-to-webp', 'JPG to WebP')}
                 </a>
@@ -183,7 +180,6 @@ export const Footer: React.FC<FooterProps> = ({
                 { id: 'tiff-to-pdf', label: 'TIFF to PDF Document' },
                 { id: 'heic-to-pdf', label: 'HEIC to PDF Document' },
                 { id: 'png-to-pdf', label: 'PNG to PDF Document' },
-                { id: 'html-to-jpg', label: 'HTML to JPG Snapshot' },
                 { id: 'tiff-to-jpg', label: 'TIFF to JPG Image' },
                 { id: 'word-to-jpg', label: 'Word DOCX to JPG' },
                 { id: 'jpg-to-word', label: 'JPG to Word OCR' },
@@ -198,7 +194,7 @@ export const Footer: React.FC<FooterProps> = ({
                       onSelectFormat(s.id);
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className="hover:text-red-600 dark:hover:text-white transition-colors text-left"
+                    className="hover:text-red-600 dark:hover:text-white transition-colors text-left flex items-center min-h-[44px]"
                   >
                     {localizedToolLabel(currentLang, s.id, s.label)}
                   </a>
@@ -230,7 +226,7 @@ export const Footer: React.FC<FooterProps> = ({
                       onSelectFormat(s.id);
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className="hover:text-red-600 dark:hover:text-white transition-colors text-left"
+                    className="hover:text-red-600 dark:hover:text-white transition-colors text-left flex items-center min-h-[44px]"
                   >
                     {localizedToolLabel(currentLang, s.id, s.label)}
                   </a>

@@ -23,11 +23,23 @@ import {
   ChevronDown
 } from 'lucide-react';
 import {
-  calculateAspectRatioFit,
+  centerCropRect,
   formatBytes,
-  getOutputJpgFilename,
+  getOutputFilename,
   detectRealFileType,
+  isLossyOutputFormat,
+  mergeSideBySideLayout,
+  outputFormatForRoute,
+  outputMimeType,
+  resolveOutputDimensions,
 } from '../utils/imageConverter.ts';
+import {
+  decodeHeicToPngBlobs,
+  decodeTiffToPngBlobs,
+  extractVideoFrame,
+  inputKindForFile,
+  renderPdfPagesToPngBlobs,
+} from '../utils/decoders.ts';
 import { TRANSLATIONS } from '../data/translations.ts';
 import { useUi, localizedToolHeading, localizedToolSubtitle, localizedToolLabel } from '../data/uiTranslations.ts';
 import { getFormatSeoMetadata } from '../data/formatSeoDetails.ts';
@@ -82,7 +94,6 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
 
   const [files, setFiles] = useState<ConvertedFileItem[]>([]);
   const [quality, setQuality] = useState<number>(85);
-  const [scale] = useState<number>(1.0);
   const [customWidth, setCustomWidth] = useState<number | ''>('');
   const [customHeight, setCustomHeight] = useState<number | ''>('');
   const [customKbInput, setCustomKbInput] = useState<string>('');
@@ -94,7 +105,10 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
   const [activeProcessingFileName, setActiveProcessingFileName] = useState<string | undefined>(undefined);
   const [batchStartTime, setBatchStartTime] = useState<number | null>(null);
   const [videoFrameTime, setVideoFrameTime] = useState<number>(0);
-  const [videoDuration] = useState<number>(10);
+  // Real duration of the loaded video, read from its metadata; 0 until
+  // a video is added (the slider stays disabled before that).
+  const [videoDuration, setVideoDuration] = useState<number>(0);
+  const [videoSource, setVideoSource] = useState<{ file: File; name: string } | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [intentSearchQuery, setIntentSearchQuery] = useState<string>('');
   const [isMatrixMenuOpen, setIsMatrixMenuOpen] = useState<boolean>(false);
@@ -146,45 +160,59 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
     setTimeout(() => setToastMessage(null), 3000);
   };
 
-  const processImageToJpg = async (
+  // Encodes a decoded image source to the route's real output format:
+  // JPG for most routes, PNG for webp-to-png, WebP for compress-webp,
+  // and a PDF document (JPEG embedded) for *-to-pdf routes. The
+  // filename extension always matches these bytes.
+  const processImageToOutput = async (
     img: HTMLImageElement,
     _originalName: string,
     targetKbLimit?: number | null,
     originalBlob?: Blob
   ): Promise<{ blob: Blob; size: number; text?: string; pdfPage?: PdfPageImage }> => {
+    const outputFormat = outputFormatForRoute(activeFormat);
     const canvas = document.createElement('canvas');
     const origW = img.naturalWidth || img.width;
     const origH = img.naturalHeight || img.height;
 
-    const targetW =
-      typeof customWidth === 'number' && customWidth > 0
-        ? customWidth
-        : Math.round(origW * scale);
-    const targetH =
-      typeof customHeight === 'number' && customHeight > 0
-        ? customHeight
-        : Math.round(origH * scale);
-
-    const dims = calculateAspectRatioFit(origW, origH, targetW, targetH);
+    // Exact photo size: when both width and height are set (passport
+    // preset 600x600), the output is exactly that size, center-cropped
+    // instead of aspect-fitted, so portals see the promised pixels.
+    const dims = resolveOutputDimensions(origW, origH, customWidth, customHeight);
     canvas.width = dims.width;
     canvas.height = dims.height;
 
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
     if (!ctx) throw new Error('Could not access canvas context');
 
-    ctx.fillStyle = pngBgColor || '#FFFFFF';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    // JPG (and the JPEG inside a PDF) has no transparency, so fill the
+    // background first. PNG/WebP output keeps the alpha channel.
+    if (outputFormat === 'jpg' || outputFormat === 'pdf') {
+      ctx.fillStyle = pngBgColor || '#FFFFFF';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
 
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(img, 0, 0, dims.width, dims.height);
+    if (dims.exact) {
+      const crop = centerCropRect(origW, origH, dims.width, dims.height);
+      ctx.drawImage(img, crop.sx, crop.sy, crop.sw, crop.sh, 0, 0, dims.width, dims.height);
+    } else {
+      ctx.drawImage(img, 0, 0, dims.width, dims.height);
+    }
+
+    const encodeMime = outputFormat === 'pdf' ? 'image/jpeg' : outputMimeType(outputFormat);
+    const encodeCanvas = (q?: number) =>
+      new Promise<Blob | null>((resolve) => canvas.toBlob((b) => resolve(b), encodeMime, q));
 
     const effectiveTargetKB = targetKbLimit !== undefined ? targetKbLimit : targetKb;
 
     let outputBlob: Blob | null = null;
     let outputSize = 0;
 
-    if (effectiveTargetKB && effectiveTargetKB > 0) {
+    // Target-KB search only makes sense for lossy output (JPG/WebP);
+    // PNG is lossless, so a KB cap cannot be honored by quality alone.
+    if (effectiveTargetKB && effectiveTargetKB > 0 && isLossyOutputFormat(outputFormat)) {
       let minQ = 0.05;
       let maxQ = 0.98;
       let bestBlob: Blob | null = null;
@@ -192,9 +220,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
 
       for (let attempt = 0; attempt < 6; attempt++) {
         const testQ = (minQ + maxQ) / 2;
-        const b = await new Promise<Blob | null>((resolve) =>
-          canvas.toBlob((res) => resolve(res), 'image/jpeg', testQ)
-        );
+        const b = await encodeCanvas(testQ);
 
         if (!b) break;
         const sizeKB = b.size / 1024;
@@ -216,9 +242,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
 
     if (!outputBlob) {
       const qFactor = Math.max(0.1, Math.min(1.0, quality / 100));
-      outputBlob = await new Promise<Blob | null>((resolve) =>
-        canvas.toBlob((b) => resolve(b), 'image/jpeg', qFactor)
-      );
+      outputBlob = await encodeCanvas(isLossyOutputFormat(outputFormat) ? qFactor : undefined);
       if (!outputBlob) throw new Error('Canvas conversion failed');
       outputSize = outputBlob.size;
     }
@@ -263,7 +287,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
     }
 
     // *-to-pdf routes produce a real PDF document with the JPEG embedded.
-    if (isPdfOutputFormat(activeFormat)) {
+    if (outputFormat === 'pdf') {
       const jpegBytes = new Uint8Array(await outputBlob.arrayBuffer());
       const pdfPage: PdfPageImage = { jpegBytes, width: dims.width, height: dims.height };
       const pdfBlob = buildPdfBlob([pdfPage]);
@@ -273,10 +297,130 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
     return { blob: outputBlob, size: outputSize, text: extractedText };
   };
 
+  const loadImageElement = async (blob: Blob): Promise<HTMLImageElement> => {
+    const url = URL.createObjectURL(blob);
+    try {
+      const img = new Image();
+      img.src = url;
+      await new Promise((resolve, reject) => {
+        img.onload = resolve;
+        img.onerror = () => reject(new Error(u('decodeError')));
+      });
+      // Fully decode before revoking so canvas draws cannot race it.
+      await img.decode().catch(() => undefined);
+      return img;
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  };
+
+  // Decodes one input file into one or more image blobs using a decoder
+  // that can really read it: heic2any for HEIC, PDF.js for PDF pages,
+  // UTIF for TIFF pages, frame extraction for video, and the browser's
+  // own image decoder for everything else. Multi-page inputs return
+  // one blob per page.
+  const decodeInputToImageBlobs = async (item: ConvertedFileItem): Promise<Blob[]> => {
+    const blob = item.originalBlob || new Blob();
+    const detected = await detectRealFileType(blob);
+    const kind = inputKindForFile(item.name, item.originalType, detected.format);
+    switch (kind) {
+      case 'heic':
+        return decodeHeicToPngBlobs(blob);
+      case 'pdf':
+        return renderPdfPagesToPngBlobs(blob, pdfDpi);
+      case 'tiff':
+        return decodeTiffToPngBlobs(blob);
+      case 'video': {
+        const frame = await extractVideoFrame(blob, videoFrameTime);
+        if (item.originalBlob instanceof File) {
+          setVideoSource({ file: item.originalBlob, name: item.name });
+          setVideoDuration(frame.duration);
+        }
+        return [frame.blob];
+      }
+      default:
+        return [blob];
+    }
+  };
+
   const outputFilename = (name: string): string =>
-    isPdfOutputFormat(activeFormat)
-      ? getOutputJpgFilename(name).replace(/\.jpg$/, '.pdf')
-      : getOutputJpgFilename(name);
+    getOutputFilename(name, outputFormatForRoute(activeFormat));
+
+  // Merge JPG: decode every added image and stitch them side by side
+  // into ONE output image (common height, order preserved), encoded
+  // with the current quality / target-KB settings.
+  const handleMergeFiles = async (items: ConvertedFileItem[]): Promise<ConvertedFileItem> => {
+    const images: HTMLImageElement[] = [];
+    const failures: string[] = [];
+    for (const item of items) {
+      try {
+        const blobs = await decodeInputToImageBlobs(item);
+        for (const blob of blobs) {
+          images.push(await loadImageElement(blob));
+        }
+      } catch (err) {
+        failures.push(item.name);
+        if (items.length === 1) throw err;
+      }
+    }
+    if (images.length === 0) {
+      throw new Error(u('decodeError'));
+    }
+    const layout = mergeSideBySideLayout(
+      images.map((img) => ({ width: img.naturalWidth || img.width, height: img.naturalHeight || img.height }))
+    );
+    const canvas = document.createElement('canvas');
+    canvas.width = layout.width;
+    canvas.height = layout.height;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    if (!ctx) throw new Error('Could not access canvas context');
+    ctx.fillStyle = pngBgColor || '#FFFFFF';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    images.forEach((img, i) => {
+      const p = layout.placements[i];
+      ctx.drawImage(img, p.x, p.y, p.width, p.height);
+    });
+
+    const encodeJpeg = (q: number) =>
+      new Promise<Blob | null>((resolve) => canvas.toBlob((b) => resolve(b), 'image/jpeg', q));
+    let outputBlob: Blob | null = null;
+    if (targetKb && targetKb > 0) {
+      let minQ = 0.05;
+      let maxQ = 0.98;
+      for (let attempt = 0; attempt < 6; attempt++) {
+        const testQ = (minQ + maxQ) / 2;
+        const b = await encodeJpeg(testQ);
+        if (!b) break;
+        if (b.size / 1024 <= targetKb) {
+          outputBlob = b;
+          minQ = testQ;
+        } else {
+          maxQ = testQ;
+        }
+      }
+    }
+    if (!outputBlob) {
+      outputBlob = await encodeJpeg(Math.max(0.1, Math.min(1.0, quality / 100)));
+    }
+    if (!outputBlob) throw new Error('Canvas conversion failed');
+    if (failures.length > 0) {
+      showToast(`Merged ${images.length} images; skipped unreadable: ${failures.join(', ')}`);
+    }
+    const mergedUrl = URL.createObjectURL(outputBlob);
+    return {
+      id: Math.random().toString(36).substring(7),
+      name: 'merged.jpg',
+      originalSize: items.reduce((sum, i) => sum + i.originalSize, 0),
+      originalType: 'image/jpeg',
+      convertedBlob: outputBlob,
+      convertedUrl: mergedUrl,
+      convertedSize: outputBlob.size,
+      previewUrl: mergedUrl,
+      status: 'done',
+    };
+  };
 
   const handleAddFiles = async (
     newFiles: File[],
@@ -304,7 +448,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
         id: Math.random().toString(36).substring(7),
         name: file.name,
         originalSize: file.size,
-        originalType: detected.mime || file.type || 'image/jpeg',
+        originalType: file.type || detected.mime || 'image/jpeg',
         convertedBlob: null,
         convertedUrl: null,
         convertedSize: 0,
@@ -313,6 +457,40 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
         originalBlob: file,
       };
       validItems.push(item);
+    }
+
+    // Merge route: all files in this batch become one stitched image.
+    if (activeFormat === 'merge-jpg') {
+      const placeholder: ConvertedFileItem = {
+        ...validItems[0],
+        id: Math.random().toString(36).substring(7),
+        name: 'merged.jpg',
+        originalSize: validItems.reduce((sum, i) => sum + i.originalSize, 0),
+        status: 'processing',
+      };
+      setFiles((prev) => [...prev, placeholder]);
+      setActiveProcessingFileName(placeholder.name);
+      try {
+        const merged = await handleMergeFiles(validItems);
+        setFiles((prev) => prev.map((f) => (f.id === placeholder.id ? { ...merged, id: placeholder.id } : f)));
+        if (source === 'user') {
+          trackAnalyticsEvent('conversion_completed', {
+            tool: toolSlug,
+            file_type: getAnalyticsFileTypes(validItems),
+            file_count: validItems.length,
+          });
+        }
+      } catch (err: unknown) {
+        const errorMsg = err instanceof Error ? err.message : u('conversionError');
+        setFiles((prev) =>
+          prev.map((f) =>
+            f.id === placeholder.id ? { ...f, status: 'error', errorMessage: errorMsg } : f
+          )
+        );
+      }
+      setActiveProcessingFileName(undefined);
+      setIsProcessing(false);
+      return;
     }
 
     setFiles((prev) => [...prev, ...validItems]);
@@ -329,9 +507,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
         // each page becomes its own JPG item.
         if (
           activeFormat === 'word-to-jpg' &&
-          (/\.docx$/i.test(item.name) ||
-            item.originalType ===
-              'application/vnd.openxmlformats-officedocument.wordprocessingml.document')
+          inputKindForFile(item.name, item.originalType) === 'docx'
         ) {
           const pageBlobs = await renderDocxToJpgBlobs(item.originalBlob || new Blob());
           const pageItems: ConvertedFileItem[] = pageBlobs.map((blob, i) => ({
@@ -352,32 +528,39 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
           continue;
         }
 
-        const img = new Image();
-        img.src = item.previewUrl;
-        await new Promise((resolve, reject) => {
-          img.onload = resolve;
-          img.onerror = () => reject(new Error(u('decodeError')));
-        });
-
-        const result = await processImageToJpg(img, item.name, targetKb, item.originalBlob);
-        if (source === 'user') convertedItems.push(item);
-        const convUrl = URL.createObjectURL(result.blob);
-
-        setFiles((prev) =>
-          prev.map((f) =>
-            f.id === item.id
-              ? {
-                  ...f,
-                  status: 'done',
-                  convertedBlob: result.blob,
-                  convertedUrl: convUrl,
-                  convertedSize: result.size,
-                  extractedText: result.text,
-                  pdfPage: result.pdfPage,
-                }
-              : f
-          )
-        );
+        // Decode with a decoder that can really read the file (HEIC,
+        // PDF and TIFF via lazy CDN libraries, video via frame
+        // extraction, everything else via the browser). Multi-page
+        // inputs (PDF/TIFF) become one item per page.
+        const imageBlobs = await decodeInputToImageBlobs(item);
+        const pageItems: ConvertedFileItem[] = [];
+        for (let i = 0; i < imageBlobs.length; i++) {
+          const img = await loadImageElement(imageBlobs[i]);
+          const result = await processImageToOutput(img, item.name, targetKb, item.originalBlob);
+          const convUrl = URL.createObjectURL(result.blob);
+          pageItems.push({
+            ...item,
+            id: imageBlobs.length > 1 ? `${item.id}-p${i + 1}` : item.id,
+            name:
+              imageBlobs.length > 1
+                ? item.name.replace(/\.[^/.]+$/, '') + `-page-${i + 1}.${outputFormatForRoute(activeFormat)}`
+                : item.name,
+            status: 'done' as const,
+            convertedBlob: result.blob,
+            convertedUrl: convUrl,
+            convertedSize: result.size,
+            extractedText: result.text,
+            pdfPage: result.pdfPage,
+            // Preview the converted output (the original may be a
+            // video/PDF/HEIC an <img> cannot display).
+            previewUrl: result.pdfPage ? URL.createObjectURL(imageBlobs[i]) : convUrl,
+          });
+        }
+        if (source === 'user') convertedItems.push(...pageItems);
+        setFiles((prev) => [
+          ...prev.filter((f) => f.id !== item.id),
+          ...pageItems,
+        ]);
       } catch (err: unknown) {
         const errorMsg = err instanceof Error ? err.message : u('conversionError');
         setFiles((prev) =>
@@ -396,6 +579,45 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
       });
     }
 
+    setActiveProcessingFileName(undefined);
+    setIsProcessing(false);
+  };
+
+  // Video route: capture another real frame from the loaded video at
+  // the slider timestamp and add it as a converted JPG item.
+  const handleCaptureVideoFrame = async () => {
+    if (!videoSource) return;
+    setIsProcessing(true);
+    setBatchStartTime(Date.now());
+    setActiveProcessingFileName(videoSource.name);
+    try {
+      const frame = await extractVideoFrame(videoSource.file, videoFrameTime);
+      setVideoDuration(frame.duration);
+      const img = await loadImageElement(frame.blob);
+      const result = await processImageToOutput(img, videoSource.name, targetKb, videoSource.file);
+      const convUrl = URL.createObjectURL(result.blob);
+      const baseName = videoSource.name.replace(/\.[^/.]+$/, '');
+      const item: ConvertedFileItem = {
+        id: Math.random().toString(36).substring(7),
+        name: `${baseName}-frame-${frame.timeSec.toFixed(1).replace('.', '_')}s.jpg`,
+        originalSize: videoSource.file.size,
+        originalType: videoSource.file.type || 'video/mp4',
+        convertedBlob: result.blob,
+        convertedUrl: convUrl,
+        convertedSize: result.size,
+        previewUrl: convUrl,
+        status: 'done',
+        originalBlob: videoSource.file,
+      };
+      setFiles((prev) => [...prev, item]);
+      trackAnalyticsEvent('conversion_completed', {
+        tool: activeFormat,
+        file_type: getAnalyticsFileType(videoSource.file),
+        file_count: 1,
+      });
+    } catch (err: unknown) {
+      showToast(err instanceof Error ? err.message : u('conversionError'));
+    }
     setActiveProcessingFileName(undefined);
     setIsProcessing(false);
   };
@@ -566,7 +788,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
         route.microLabel.toLowerCase().includes(intentSearchQuery.toLowerCase()) ||
         route.targetQuery.toLowerCase().includes(intentSearchQuery.toLowerCase())
       )
-    : ['tiff-to-pdf', 'png-to-jpg', 'psd-to-jpg', 'jpg-to-word', 'heic-to-jpg', 'pdf-to-jpg', 'webp-to-png', 'jpg-to-text', 'jpeg-to-jpg']
+    : ['tiff-to-pdf', 'png-to-jpg', 'merge-jpg', 'jpg-to-word', 'heic-to-jpg', 'pdf-to-jpg', 'webp-to-png', 'jpg-to-text', 'jpeg-to-jpg']
         .map((id) => MATRIX_ROUTES.find((r) => r.id === id))
         .filter((r): r is (typeof MATRIX_ROUTES)[number] => Boolean(r));
 
@@ -810,45 +1032,36 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
             </div>
           </div>
 
-          {/* Video Frame Extractor (If video mode active) */}
+          {/* Video Frame Extractor (If video mode active). The slider
+              range is the loaded video's real duration; capture seeks
+              the actual video and grabs that frame. */}
           {activeFormat === 'video-to-jpg' && (
             <div className="p-4 sm:p-5 rounded-lg bg-neutral-100 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 space-y-3">
               <div className="flex items-center justify-between text-xs sm:text-sm font-mono text-neutral-600 dark:text-neutral-400">
                 <span className="flex items-center gap-2 text-neutral-900 dark:text-white font-bold">
                   <Video className="w-4 h-4 text-red-500" />
                   {u('videoExtractor')}
+                  {videoSource && (
+                    <span className="font-normal text-neutral-500 truncate max-w-[180px] sm:max-w-xs">{videoSource.name}</span>
+                  )}
                 </span>
-                <span className="tabular-nums font-mono font-medium">{u('timestamp')}: {videoFrameTime.toFixed(2)}s / {videoDuration}s</span>
+                <span className="tabular-nums font-mono font-medium">{u('timestamp')}: {videoFrameTime.toFixed(2)}s / {videoDuration.toFixed(2)}s</span>
               </div>
               <input
                 type="range"
                 aria-label="Video frame timestamp"
                 min="0"
-                max={videoDuration}
+                max={videoDuration || 0}
                 step="0.1"
-                value={videoFrameTime}
+                value={Math.min(videoFrameTime, videoDuration || 0)}
+                disabled={!videoSource || videoDuration <= 0}
                 onChange={(e) => setVideoFrameTime(parseFloat(e.target.value))}
-                className="w-full accent-red-600"
+                className="w-full accent-red-600 disabled:opacity-40"
               />
               <button
-                onClick={() => {
-                  const c = document.createElement('canvas');
-                  c.width = 1280;
-                  c.height = 720;
-                  const ctx = c.getContext('2d')!;
-                  ctx.fillStyle = '#0a0a0a';
-                  ctx.fillRect(0, 0, 1280, 720);
-                  ctx.fillStyle = '#ffffff';
-                  ctx.font = 'bold 36px sans-serif';
-                  ctx.fillText(`Video Snapshot @ ${videoFrameTime.toFixed(2)}s`, 60, 360);
-                  c.toBlob((b) => {
-                    if (b) {
-                      const file = new File([b], `frame_${videoFrameTime.toFixed(1)}s.jpg`, { type: 'image/jpeg' });
-                      handleAddFiles([file], 'synthetic');
-                    }
-                  }, 'image/jpeg', 0.9);
-                }}
-                className="px-4 py-2 bg-neutral-900 hover:bg-neutral-800 text-white rounded-md text-xs sm:text-sm font-semibold border border-neutral-800 transition-colors min-h-[44px]"
+                onClick={handleCaptureVideoFrame}
+                disabled={!videoSource || isProcessing}
+                className="px-4 py-2 bg-neutral-900 hover:bg-neutral-800 disabled:opacity-40 disabled:cursor-not-allowed text-white rounded-md text-xs sm:text-sm font-semibold border border-neutral-800 transition-colors min-h-[44px]"
               >
                 {u('captureFrame')}
               </button>
@@ -865,7 +1078,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
               </div>
               <input
                 type="range"
-                aria-label="Output JPG quality"
+                aria-label="Output image quality"
                 min="10"
                 max="100"
                 value={quality}
@@ -1124,7 +1337,7 @@ export const ConverterTool: React.FC<ConverterToolProps> = ({
                             className="px-4 py-2 bg-neutral-900 dark:bg-white hover:bg-neutral-800 dark:hover:bg-neutral-200 text-white dark:text-black rounded-md text-xs sm:text-sm font-bold transition-colors flex items-center gap-1.5 min-h-[40px] max-md:min-h-[44px] shadow-2xs cursor-pointer"
                           >
                             <Download className="w-4 h-4 text-red-500" />
-                            <span>{isPdfOutputFormat(activeFormat) ? u('downloadPdf') : t.tool.downloadSingle}</span>
+                            <span>{isPdfOutputFormat(activeFormat) ? u('downloadPdf') : outputFormatForRoute(activeFormat) === 'png' ? 'Download PNG' : outputFormatForRoute(activeFormat) === 'webp' ? 'Download WebP' : t.tool.downloadSingle}</span>
                           </button>
                         )}
 
