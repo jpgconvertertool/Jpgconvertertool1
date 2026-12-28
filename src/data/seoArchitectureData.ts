@@ -225,34 +225,6 @@ export const KEYWORD_CLUSTERS: KeywordCluster[] = [
     features: ['Bulk WebP conversion', 'Retains original pixel aspect ratio', 'Quality slider', 'Instant download']
   },
   {
-    id: 'CL-11',
-    name: 'Camera RAW to JPG (CR2 / NEF)',
-    primaryKeyword: 'raw to jpg converter',
-    supportingKeywords: ['cr2 to jpg converter', 'nef to jpg converter', 'canon cr2 to jpg', 'nikon nef to jpg'],
-    searchIntent: 'Transactional / Tool',
-    recommendedPageType: 'Dedicated Tool Spoke',
-    proposedUrl: 'https://jpgconvertertool.com/raw-to-jpg',
-    volumeTier: '>100 / mo',
-    kd: 'Easy (19)',
-    priority: 'P2',
-    description: 'Converts professional DSLR camera RAW image formats from Canon (.CR2), Nikon (.NEF), and Sony (.ARW) into web-ready JPGs.',
-    features: ['Embedded JPEG preview extraction', 'Bayer pattern debayering', 'Full resolution export', 'Batch photography workflow']
-  },
-  {
-    id: 'CL-12',
-    name: 'PSD to JPG Converter',
-    primaryKeyword: 'psd to jpg converter',
-    supportingKeywords: ['psd to jpg', 'psd files to jpg', 'photoshop to jpg'],
-    searchIntent: 'Transactional / Tool',
-    recommendedPageType: 'Dedicated Tool Spoke',
-    proposedUrl: 'https://jpgconvertertool.com/psd-to-jpg',
-    volumeTier: '<100 / mo',
-    kd: 'Easy (12)',
-    priority: 'P2',
-    description: 'Renders Adobe Photoshop (.psd) files into flattened, compact JPG images without needing Adobe Photoshop installed.',
-    features: ['PSD composite image parser', 'High-res layer flattening', 'Quality adjustment', 'Zero software download required']
-  },
-  {
     id: 'CL-13',
     name: 'SVG to JPG Converter',
     primaryKeyword: 'svg to jpg converter',
@@ -295,20 +267,6 @@ export const KEYWORD_CLUSTERS: KeywordCluster[] = [
     features: ['One-click header repair', 'Batch JFIF renaming & re-encoding', 'Preserves original quality', 'Instant download']
   },
   {
-    id: 'CL-16',
-    name: 'JPF / JPEG 2000 to JPG',
-    primaryKeyword: 'jpf to jpg converter',
-    supportingKeywords: ['jpf to jpg', 'jpeg 2000 to jpg', 'jp2 to jpg'],
-    searchIntent: 'Transactional / Tool',
-    recommendedPageType: 'Dedicated Tool Spoke',
-    proposedUrl: 'https://jpgconvertertool.com/jpf-to-jpg',
-    volumeTier: '<100 / mo',
-    kd: 'Easy (7)',
-    priority: 'P2',
-    description: 'Converts specialized JPEG 2000 Part 2 (.jpf) and medical/archival imaging files to standard JPG.',
-    features: ['Wavelet decompression', 'Standard sRGB re-encoding', 'Wide browser compatibility', 'Zero data leaks']
-  },
-  {
     id: 'CL-17',
     name: 'OIP / Bing Image to JPG',
     primaryKeyword: 'oip to jpg',
@@ -321,20 +279,6 @@ export const KEYWORD_CLUSTERS: KeywordCluster[] = [
     priority: 'P2',
     description: 'Extracts and restores Bing Image Search cached thumbnail files (`OIP.*`) to standard full-compatibility JPGs.',
     features: ['Direct drag & drop for OIP files', 'Restores full image headers', 'Fast batch conversion', 'Instant JPG output']
-  },
-  {
-    id: 'CL-18',
-    name: 'Office Suite (Excel & PPT to JPG)',
-    primaryKeyword: 'excel to jpg converter',
-    supportingKeywords: ['ppt to jpg converter', 'excel to jpg', 'ppt to jpg', 'powerpoint slides to jpg'],
-    searchIntent: 'Transactional / Tool',
-    recommendedPageType: 'Dedicated Tool Spoke',
-    proposedUrl: 'https://jpgconvertertool.com/excel-to-jpg',
-    volumeTier: '<100 / mo',
-    kd: 'Easy (12)',
-    priority: 'P2',
-    description: 'Renders spreadsheet tables (.xlsx) and presentation slide decks (.pptx) into individual high-definition JPG slides.',
-    features: ['Slide-by-slide extraction', 'High DPI resolution', 'Batch ZIP download', 'Preserves presentation formatting']
   },
   {
     id: 'CL-19',
@@ -422,20 +366,6 @@ export const KEYWORD_CLUSTERS: KeywordCluster[] = [
     priority: 'P1',
     description: 'Combines multiple JPG photos into a single continuous vertical or grid image canvas without uploads.',
     features: ['Vertical & horizontal stitching', 'Custom grid layouts', 'Maintains original sharpness', 'Zero server uploads']
-  },
-  {
-    id: 'CL-25',
-    name: 'HTML to JPG Web Snapshot Spoke',
-    primaryKeyword: 'convert html page to jpg',
-    supportingKeywords: ['html to jpg', 'convert html to jpg', 'web to jpg tool', 'html code to jpg'],
-    searchIntent: 'Transactional / Tool',
-    recommendedPageType: 'Dedicated Tool Spoke',
-    proposedUrl: 'https://jpgconvertertool.com/html-to-jpg',
-    volumeTier: '>100 / mo',
-    kd: 'Easy (9)',
-    priority: 'P2',
-    description: 'Renders HTML code, web markup, and styled components into crisp JPG screenshots directly in the browser.',
-    features: ['Client-side DOM rasterization', 'Custom viewport resolution', 'Preserves CSS styling', 'Instant JPG output']
   },
   {
     id: 'CL-26',
@@ -539,7 +469,6 @@ export const GSC_TOP_QUERIES: GscQueryStat[] = [
   { query: 'png to jpg', impressions: 11, position: 67.09, category: 'Format Spoke', recommendedUrl: 'https://jpgconvertertool.com/png-to-jpg' },
   { query: 'jpg to word', impressions: 8, position: 79.75, category: 'Reverse Spoke', recommendedUrl: 'https://jpgconvertertool.com/jpg-to-word' },
   { query: 'word to jpg', impressions: 7, position: 86.14, category: 'Format Spoke', recommendedUrl: 'https://jpgconvertertool.com/word-to-jpg' },
-  { query: 'psd to jpg', impressions: 3, position: 59.00, category: 'Format Spoke', recommendedUrl: 'https://jpgconvertertool.com/psd-to-jpg' },
   { query: 'most visited online tools 2026', impressions: 4, position: 2.00, category: 'Authority', recommendedUrl: 'https://jpgconvertertool.com/about' },
   { query: 'jpeg to word converter 中文', impressions: 2, position: 4.00, category: 'Multilingual Spoke', recommendedUrl: 'https://jpgconvertertool.com/zh-tw/jpg-to-word' },
   { query: 'jpg size calculator', impressions: 2, position: 10.00, category: 'Calculator', recommendedUrl: 'https://jpgconvertertool.com/compress-jpg' }

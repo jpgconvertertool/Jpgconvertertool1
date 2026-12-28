@@ -195,10 +195,10 @@ export const FORMAT_SEO_MAP: Record<string, FormatSeoMetadata> = {
     id: 'video-to-jpg',
     title: 'Video to JPG Converter - Extract High-Res Frames to JPG',
     description:
-      'Extract crystal-clear still photos and video frames from MP4, MOV, and WebM videos at exact timestamps. 100% local.',
+      'Extract crystal-clear still photos and video frames from MP4 and WebM videos at exact timestamps. 100% local, no uploads.',
     h1: 'Extract Video Frames to High-Res JPG Photos',
     subtitle:
-      'Capture full-resolution still pictures from MP4, WebM, and MOV videos at any exact second.',
+      'Capture full-resolution still pictures from MP4 and WebM videos at any exact second.',
     primaryKeyword: 'video to jpg',
     gscQueries: [
       'video to jpg',
@@ -212,7 +212,7 @@ export const FORMAT_SEO_MAP: Record<string, FormatSeoMetadata> = {
     id: 'webp-to-jpg',
     title: 'WebP to JPG Converter - Convert Modern WebP to JPG Online',
     description:
-      'Convert Google WebP images to universally accepted JPG format with zero quality loss. Fast, free, and completely private.',
+      'Convert Google WebP images to universally accepted JPG format at high quality. Fast, free, and completely private.',
     h1: 'Convert Modern WebP to Standard JPG',
     subtitle:
       'Turn web-optimized Google WebP files into universally compatible JPEG images with true colors.',
@@ -223,23 +223,6 @@ export const FORMAT_SEO_MAP: Record<string, FormatSeoMetadata> = {
       'convert webp to jpg'
     ],
     canonicalUrl: 'https://jpgconvertertool.com/webp-to-jpg',
-    category: 'images'
-  },
-  'psd-to-jpg': {
-    id: 'psd-to-jpg',
-    title: 'PSD to JPG Converter Online Free - No Photoshop Needed',
-    description:
-      'Convert Photoshop PSD files to JPG in your browser, no Photoshop needed. Get a flattened, shareable JPG in seconds. Free, private, no uploads.',
-    h1: 'Convert Photoshop PSD Files to JPG',
-    subtitle:
-      'Open a layered Photoshop file and save it as a clean, shareable JPG, without Photoshop.',
-    primaryKeyword: 'psd to jpg',
-    gscQueries: [
-      'psd to jpg',
-      'psd to jpg converter',
-      'convert psd to jpg'
-    ],
-    canonicalUrl: 'https://jpgconvertertool.com/psd-to-jpg',
     category: 'images'
   },
   'webp-to-png': {
@@ -409,24 +392,6 @@ export const FORMAT_SEO_MAP: Record<string, FormatSeoMetadata> = {
     canonicalUrl: 'https://jpgconvertertool.com/whatsapp-image-to-jpg',
     category: 'optimization'
   },
-  'raw-to-jpg': {
-    id: 'raw-to-jpg',
-    title: 'RAW to JPG Converter - Convert DSLR Camera Photos to JPG',
-    description:
-      'Convert uncompressed Canon, Nikon, and Sony camera RAW files to high-resolution JPG images directly on your device.',
-    h1: 'Convert DSLR Camera RAW Photos to JPG',
-    subtitle:
-      'Transforms uncompressed Canon (CR2), Nikon (NEF), and Sony camera RAW files to high-resolution JPEGs.',
-    primaryKeyword: 'raw to jpg',
-    gscQueries: [
-      'raw to jpg',
-      'cr2 to jpg',
-      'nef to jpg',
-      'convert dslr photo to jpg'
-    ],
-    canonicalUrl: 'https://jpgconvertertool.com/raw-to-jpg',
-    category: 'images'
-  },
   'svg-to-jpg': {
     id: 'svg-to-jpg',
     title: 'SVG to JPG Converter - Convert Vector Graphics to High-Res JPG',
@@ -461,23 +426,6 @@ export const FORMAT_SEO_MAP: Record<string, FormatSeoMetadata> = {
     canonicalUrl: 'https://jpgconvertertool.com/avif-to-jpg',
     category: 'images'
   },
-  'jpf-to-jpg': {
-    id: 'jpf-to-jpg',
-    title: 'JPF to JPG Converter - Convert JPEG 2000 (JPF) to Standard JPG',
-    description:
-      'Convert specialized JPEG 2000 (.jpf, .jp2) archival images to standard JPG format directly in your browser.',
-    h1: 'Convert JPEG 2000 (JPF) to Standard JPG',
-    subtitle:
-      'Converts specialized JPEG 2000 images into standard, shareable JPG photos with full color preservation.',
-    primaryKeyword: 'jpf to jpg',
-    gscQueries: [
-      'jpf to jpg',
-      'jpeg 2000 to jpg',
-      'jp2 to jpg'
-    ],
-    canonicalUrl: 'https://jpgconvertertool.com/jpf-to-jpg',
-    category: 'images'
-  },
   'oip-to-jpg': {
     id: 'oip-to-jpg',
     title: 'OIP to JPG Converter - Restore Bing Image Search Thumbnails to JPG',
@@ -494,23 +442,6 @@ export const FORMAT_SEO_MAP: Record<string, FormatSeoMetadata> = {
     ],
     canonicalUrl: 'https://jpgconvertertool.com/oip-to-jpg',
     category: 'images'
-  },
-  'excel-to-jpg': {
-    id: 'excel-to-jpg',
-    title: 'Excel & Office to JPG Converter - Convert Tables to High-Res JPG',
-    description:
-      'Convert spreadsheet tables and office documents into crisp, high-definition JPG images for easy presentation and sharing.',
-    h1: 'Convert Office Sheets & Slides to JPG',
-    subtitle:
-      'Renders spreadsheet tables (.xlsx) and presentation slide decks (.pptx) into individual high-definition JPG slides.',
-    primaryKeyword: 'excel to jpg converter',
-    gscQueries: [
-      'excel to jpg converter',
-      'ppt to jpg converter',
-      'excel to jpg'
-    ],
-    canonicalUrl: 'https://jpgconvertertool.com/excel-to-jpg',
-    category: 'documents'
   },
   'heic-to-pdf': {
     id: 'heic-to-pdf',
@@ -552,10 +483,10 @@ export const FORMAT_SEO_MAP: Record<string, FormatSeoMetadata> = {
     id: 'merge-jpg',
     title: 'Merge Multiple JPG to Single JPG - Free Photo Stitcher',
     description:
-      'Merge multiple JPG photos into a single continuous image or contact sheet online. 100% private, free batch stitching with zero file uploads.',
+      'Merge multiple JPG photos side by side into a single image online. 100% private, free stitching with zero file uploads.',
     h1: 'Merge Multiple JPG to Single JPG',
     subtitle:
-      'Combines and collates multiple JPG pictures into a single continuous vertical or grid photo canvas without uploading files.',
+      'Combines multiple JPG pictures side by side into a single photo canvas without uploading files.',
     primaryKeyword: 'multiple jpg to single jpg converter',
     gscQueries: [
       'multiple jpg to single jpg converter',
@@ -566,32 +497,14 @@ export const FORMAT_SEO_MAP: Record<string, FormatSeoMetadata> = {
     canonicalUrl: 'https://jpgconvertertool.com/merge-jpg',
     category: 'optimization'
   },
-  'html-to-jpg': {
-    id: 'html-to-jpg',
-    title: 'HTML to JPG Converter - Convert Web Code to High-Res JPG',
-    description:
-      'Convert HTML web code, markup, and page snippets into sharp, high-resolution JPG images. 100% private client-side rendering with zero uploads.',
-    h1: 'Convert HTML Web Code to JPG Snapshot',
-    subtitle:
-      'Renders HTML markup and web code snippets into crisp, full-page JPG screenshots directly on your device.',
-    primaryKeyword: 'convert html page to jpg',
-    gscQueries: [
-      'convert html page to jpg',
-      'html to jpg',
-      'convert html to jpg',
-      'web to jpg tool'
-    ],
-    canonicalUrl: 'https://jpgconvertertool.com/html-to-jpg',
-    category: 'documents'
-  },
   'compress-webp': {
     id: 'compress-webp',
-    title: 'Compress WebP Images Online - Reduce File Size Fast & Free',
+    title: 'Compress WebP Images Online - Reduce WebP File Size Free',
     description:
-      'Compress Google WebP images to reduce file sizes by up to 80% with zero quality loss. 100% private in-browser optimization with batch ZIP download.',
+      'Compress Google WebP images to a target size in KB and keep them as WebP. 100% private in-browser optimization with batch ZIP download.',
     h1: 'Compress & Optimize WebP Images Online',
     subtitle:
-      'Shrinks modern WebP pictures to ultra-lightweight byte sizes for lightning-fast website performance and email attachments.',
+      'Shrinks modern WebP pictures to a target KB size, still in WebP format, for fast websites and email attachments.',
     primaryKeyword: 'compress webp',
     gscQueries: [
       'compress webp',

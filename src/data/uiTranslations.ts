@@ -87,17 +87,13 @@ const TOOL_FORMATS: Record<string, [string, string]> = {
   'avif-to-jpg': ['AVIF', 'JPG'],
   'gif-to-jpg': ['GIF', 'JPG'],
   'bmp-to-jpg': ['BMP', 'JPG'],
-  'raw-to-jpg': ['RAW', 'JPG'],
-  'psd-to-jpg': ['PSD', 'JPG'],
   'svg-to-jpg': ['SVG', 'JPG'],
   'jfif-to-jpg': ['JFIF', 'JPG'],
-  'jpf-to-jpg': ['JPF', 'JPG'],
   'oip-to-jpg': ['OIP', 'JPG'],
   'tiff-to-jpg': ['TIFF', 'JPG'],
   'tiff-to-pdf': ['TIFF', 'PDF'],
   'png-to-pdf': ['PNG', 'PDF'],
   'word-to-jpg': ['Word', 'JPG'],
-  'html-to-jpg': ['HTML', 'JPG'],
   'jpeg-to-jpg': ['JPEG', 'JPG'],
   'png-to-webp': ['PNG', 'WebP'],
   'jpg-to-webp': ['JPG', 'WebP'],
@@ -114,7 +110,6 @@ const SPECIAL_HEADING: Record<string, string> = {
   'pdf-to-jpg': 'pdfJpgHeading',
   'video-to-jpg': 'videoHeading',
   'whatsapp-image-to-jpg': 'whatsappHeading',
-  'excel-to-jpg': 'excelHeading',
 };
 
 const SPECIAL_SUBTITLE: Record<string, string> = {
@@ -184,8 +179,6 @@ export function localizedToolLabel(lang: string, toolId: string, fallback: strin
       return u('patLabelTo', { src: 'Video', dst: 'JPG' });
     case 'whatsapp-image-to-jpg':
       return u('patLabelTo', { src: 'WhatsApp', dst: 'JPG' });
-    case 'excel-to-jpg':
-      return u('patLabelTo', { src: 'Excel', dst: 'JPG' });
     case 'pdf-to-jpg':
       return u('patLabelTo', { src: 'PDF', dst: 'JPG' });
     default: {

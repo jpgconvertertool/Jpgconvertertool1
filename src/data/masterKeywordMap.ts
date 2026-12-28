@@ -122,7 +122,7 @@ export const MASTER_KEYWORD_MAP: MasterKeywordEntry[] = [
     targetPage: 'Universal Image Converter (Homepage)',
     url: 'https://jpgconvertertool.com/',
     status: 'Existing',
-    internalLinks: ['/heic-to-jpg', '/raw-to-jpg', '/compress-jpg'],
+    internalLinks: ['/heic-to-jpg', '/tiff-to-jpg', '/compress-jpg'],
     priority: 'P1',
     intentRationale: 'Photographic conversion intent. Links directly to mobile and camera format spokes.',
     impressions: 7,
@@ -511,20 +511,6 @@ export const MASTER_KEYWORD_MAP: MasterKeywordEntry[] = [
     intentRationale: 'Action query for timestamp video scrubbing and frame capture.',
     impressions: 2,
     avgPosition: 68.00,
-  },
-
-  // 8. PSD to JPG (CL-12)
-  {
-    query: 'psd to jpg',
-    semanticCluster: 'PSD to JPG Converter',
-    targetPage: 'Photoshop PSD to JPG Converter',
-    url: 'https://jpgconvertertool.com/psd-to-jpg',
-    status: 'Existing',
-    internalLinks: ['/', '/png-to-jpg', '/compress-jpg'],
-    priority: 'P2',
-    intentRationale: 'User needs to view/share Adobe Photoshop (.psd) files without having Photoshop installed.',
-    impressions: 3,
-    avgPosition: 59.00,
   },
 
   // 9. WebP to JPG (CL-10)
