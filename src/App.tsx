@@ -246,9 +246,9 @@ function AppContent() {
       'Batch ZIP download for multiple images',
       'Convert multi-page scanner TIFF into PDF',
       'Apple iPhone HEIC to JPG and PDF document conversion',
-      'Photoshop PSD and Camera RAW flattening',
+      'TIFF scan pages to JPG and PDF, video frame extraction',
       'WebP to transparent PNG and BMP/JFIF repair',
-      '17-language localization with Triple-to-Triple parity',
+      '20-language localization',
     ],
   };
 
