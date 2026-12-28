@@ -2,16 +2,16 @@
 
 > Free, private, in-browser image and document to JPG converter with zero file uploads, target KB size compression, and passport photo dimensions.
 
-JPGConverterTool is a privacy-first web application engineered to convert any image, document, and camera raw file into high-quality JPEG/JPG files directly on the user's device. No files are ever uploaded to remote servers. All image decoding, canvas rasterization, color profile preservation, EXIF stripping, and quantization take place locally inside modern web browsers.
+JPGConverterTool is a privacy-first web application engineered to convert supported image and document files into high-quality JPEG/JPG files directly on the user's device. No files are ever uploaded to remote servers. All image decoding, canvas rasterization, color profile preservation, EXIF stripping, and quantization take place locally inside modern web browsers.
 
 ## Core Capabilities & Features
 
-- **Universal Format Support**: Converts PNG, WebP, HEIC/HEIF (Apple iPhone), TIFF, PDF, Word (DOCX), PSD, BMP, GIF, AVIF, SVG, camera RAW, and video frames into standard JPEG/JPG images.
+- **Format Support**: Converts PNG, WebP, HEIC/HEIF (Apple iPhone), PDF, TIFF, Word (DOCX), BMP, GIF, AVIF, SVG, and video frames into standard JPEG/JPG images, using in-browser decoders where the browser alone cannot read the format.
 - **Exact Target File Size Limits**: Automatically calculates optimal compression quality factors to meet strict government and job application upload caps (e.g., under 30KB, under 50KB, under 100KB, under 150KB).
 - **Official Passport & Visa Photo Resizing**: Pre-configures exact pixel dimensions (such as 600x600 px for 2x2 inch US passports, 35x45 mm Schengen visas) with custom background color fill.
 - **Client-Side Privacy Guarantee**: 100% in-browser processing. Converted photos never leave the user's computer or mobile phone.
 - **Batch Processing & ZIP Export**: Convert dozens of files simultaneously and download them in a single uncompressed ZIP archive.
-- **Multilingual Support**: Available in 15 languages (English, Spanish, Portuguese, French, German, Indonesian, Vietnamese, Turkish, Russian, Italian, Dutch, Ukrainian, Arabic, Japanese, Traditional Chinese).
+- **Multilingual Support**: Available in 20 languages (English, French, German, Spanish, Italian, Dutch, Portuguese, Russian, Danish, Swedish, Norwegian, Turkish, Vietnamese, Thai, Korean, Traditional Chinese, Ukrainian, Indonesian, Japanese, Arabic).
 
 ## Primary Conversion Spokes & Target URLs
 
@@ -22,14 +22,12 @@ JPGConverterTool is a privacy-first web application engineered to convert any im
 - PDF to JPG: https://jpgconvertertool.com/pdf-to-jpg (document page extraction at 150/300 DPI)
 - TIFF to PDF: https://jpgconvertertool.com/tiff-to-pdf (scanner TIFF files merged into PDF)
 - TIFF to JPG: https://jpgconvertertool.com/tiff-to-jpg (high-resolution photo scans)
-- Compress JPG: https://jpgconvertertool.com/compress-jpg (lossless and perceptual size reduction)
+- Compress JPG: https://jpgconvertertool.com/compress-jpg (target-KB size reduction)
 - Word to JPG: https://jpgconvertertool.com/word-to-jpg (Microsoft Word DOCX to JPG pages)
 - JPG to Word (OCR): https://jpgconvertertool.com/jpg-to-word (text extraction from paperwork)
 - Passport Photo Resizer: https://jpgconvertertool.com/passport-photo-to-jpg (official portal dimensions)
 - HEIC to PDF: https://jpgconvertertool.com/heic-to-pdf
 - PNG to PDF: https://jpgconvertertool.com/png-to-pdf
-- PSD to JPG: https://jpgconvertertool.com/psd-to-jpg (Adobe Photoshop files)
-- HTML to JPG: https://jpgconvertertool.com/html-to-jpg
 - Merge JPGs: https://jpgconvertertool.com/merge-jpg
 - Compress WebP: https://jpgconvertertool.com/compress-webp
 - Video to JPG: https://jpgconvertertool.com/video-to-jpg (frame capture from MP4 / WebM)
@@ -37,10 +35,7 @@ JPGConverterTool is a privacy-first web application engineered to convert any im
 - BMP to JPG: https://jpgconvertertool.com/bmp-to-jpg
 - AVIF to JPG: https://jpgconvertertool.com/avif-to-jpg (modern AVIF images to JPG)
 - SVG to JPG: https://jpgconvertertool.com/svg-to-jpg (vector graphics rasterized to JPG)
-- Camera RAW to JPG: https://jpgconvertertool.com/raw-to-jpg (CR2, NEF, ARW and other RAW files)
-- Excel to JPG: https://jpgconvertertool.com/excel-to-jpg (spreadsheet sheets to JPG images)
 - JFIF to JPG: https://jpgconvertertool.com/jfif-to-jpg
-- JPF to JPG: https://jpgconvertertool.com/jpf-to-jpg (JPEG 2000 codestream images)
 - OIP to JPG: https://jpgconvertertool.com/oip-to-jpg
 - Batch JPG Converter: https://jpgconvertertool.com/batch-jpg-converter (convert many images at once, ZIP download)
 - WhatsApp Image to JPG: https://jpgconvertertool.com/whatsapp-image-to-jpg
